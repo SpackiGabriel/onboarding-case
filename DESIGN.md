@@ -12,7 +12,7 @@ One synthetic rent roll with four doubts (a decimal comma that may be 8 % or 0.0
 | | World | Defining interaction | Final blind score | Main risk |
 |---|---|---|---|---|
 | Chladni plate | slate plate, bone sand, one red line; WebGL2 | sweep frequency; sand settles into real columns/rows/owners; unsettled grains = the doubts | ≈7.0 | density of left column; light theme; real-GPU perf unmeasured |
-| Darkroom | amber safelight print / contact sheet; WebGL fog | hold to develop; rows emerge in order of certainty | ≈6.6 (see critiques) | layout around the print; mobile |
+| Darkroom | amber safelight print / contact sheet; WebGL fog | hold to develop; rows emerge in order of certainty | ≈6.6 (polish pass after, not re-scored) | layout around the print; mobile |
 | Weighted sentence | Swiss type poster; variable-font weight | ask a question; answering words swell; doubtful phrases trace to cells | ≈6.3 | reads as a form once answering |
 
 ## Recommendation: Chladni plate, with two borrowings
