@@ -1,0 +1,191 @@
+window.UNFOLD_T={
+"ui": {
+"folded": "The sheet is now one sentence.",
+"excerpt": "Source cells for this question",
+"accept": "Accept all proposed readings",
+"toLight": "Light",
+"toDark": "Dark",
+"toLightLong": "Switch to the light theme",
+"toDarkLong": "Switch to the dark theme",
+"unresolvedHint": "(open doubt; activate to answer)",
+"traceCap": "Source",
+"traceIdle": "Click any underlined phrase to see the cells it comes from.",
+"traceFrom": "comes from",
+"traceCells": "source cells",
+"emptyCell": "(empty)",
+"openN": "{n} doubts open.",
+"allDone": "All four answered.",
+"done": "done",
+"use": "Use this reading",
+"change": "Change my answer",
+"reopen": "Reopen",
+"reopened": "Question reopened.",
+"acceptedAll": "All proposed readings accepted. The answer is below the sentence.",
+"undone": "Back to the unresolved sheet.",
+"countedOnce": "counted once",
+"you": "you",
+"keptSay": "Kept. Simulated: nothing was sent."
+},
+"focus": {
+"all": "Everything, evenly.",
+"money": "Showing how much comes in.",
+"owner": "Showing who gets paid.",
+"cost": "Showing what it costs.",
+"trust": "Showing what you cannot trust yet."
+},
+"fmt": {
+"locale": "en-US",
+"cur": "USD"
+},
+"due": {
+"1": "the 1st",
+"5": "the 5th",
+"10": "the 10th"
+},
+"whitOv": {
+"same": "= one person",
+"two": "= two people"
+},
+"tok": {
+"units": {
+"raw": "Seven rows",
+"drop": "Six units",
+"keep": "Seven units"
+},
+"p1": " bring in ",
+"amount": {
+"raw": "{amount} a month",
+"drop": "{amount} a month",
+"keep": "{amount} a month"
+},
+"p2": " for ",
+"owners": {
+"raw": "two owners, maybe three",
+"same": "two owners",
+"two": "three owners"
+},
+"p3": ": ",
+"okonjo": "Okonjo Holdings",
+"p4": ", paid through ",
+"onekey": "one key",
+"p5": ", and ",
+"whit": "J. Whitlock",
+"p6": ", through ",
+"twokeys": {
+"raw": "two keys, maybe one person",
+"same": "two keys, one person",
+"two": "two keys, two people"
+},
+"p7": "; the fee reads ",
+"fee": {
+"raw": "0,08, maybe 8 percent",
+"pct": "8 percent, {fee} a month",
+"tiny": "0.08 percent, {fee} a month"
+},
+"p8": "; ",
+"dupc": {
+"raw": "A-102 twice, no idea why",
+"drop": "A-102 once, not twice",
+"keep": "A-102 twice, on purpose"
+},
+"p9": "; ",
+"due": {
+"raw": "three rows with no due day",
+"1": "rent due on {due}",
+"5": "rent due on {due}",
+"10": "rent due on {due}"
+},
+"p10": "."
+},
+"q": {
+"fee": {
+"chip": "0,08",
+"tag": "one value, asked alone",
+"title": "Is 0,08 eight percent?",
+"why": "The sheet writes decimals with a comma, so 0,08 is 0.08. Three cells say 8% outright; four say 0,08. If 0,08 were a percentage it would be 0.08 %, a hundred times smaller than its neighbours. Proposed: 8 percent.",
+"opts": [
+[
+"pct",
+"8 percent (proposed)"
+],
+[
+"tiny",
+"0.08 percent, exactly as written"
+]
+],
+"proposed": "pct",
+"said": {
+"pct": "Fee read as 8 percent.",
+"tiny": "Fee read as 0.08 percent."
+}
+},
+"dup": {
+"chip": "A-102",
+"tag": "one value, asked alone",
+"title": "Is A-102 on the sheet twice?",
+"why": "Rows 3 and 4 match in every cell: same unit, tenant, key and rent. Proposed: count it once, and keep both rows on the sheet.",
+"opts": [
+[
+"drop",
+"Count it once (proposed)"
+],
+[
+"keep",
+"Two leases: count both"
+]
+],
+"proposed": "drop",
+"said": {
+"drop": "A-102 counted once.",
+"keep": "A-102 counted twice."
+}
+},
+"due": {
+"chip": "due day",
+"tag": "bulk: one answer for 3 rows",
+"title": "Three rows have no due day.",
+"why": "B-202, C-301 and C-302 are empty. A due day is safe to share, so one answer fills all three. The filled cells say 5, 05, 05 and “day 10”. Proposed: the 5th, the commonest.",
+"opts": [
+[
+"5",
+"The 5th (proposed)"
+],
+[
+"10",
+"The 10th"
+],
+[
+"1",
+"The 1st"
+]
+],
+"proposed": "5",
+"said": {
+"5": "Due day set to the 5th for three rows.",
+"10": "Due day set to the 10th for three rows.",
+"1": "Due day set to the 1st for three rows."
+}
+},
+"whit": {
+"chip": "Whitlock",
+"tag": "one value, asked alone",
+"title": "J. Whitlock has two payout keys. One person or two?",
+"why": "Same name; PK-9022 on two rows, PK-7310 on one. This is a warning, not a blocker: payouts split by key either way. Proposed: one person with two keys.",
+"opts": [
+[
+"same",
+"One person, two keys (proposed)"
+],
+[
+"two",
+"Two different people"
+]
+],
+"proposed": "same",
+"said": {
+"same": "J. Whitlock read as one person.",
+"two": "J. Whitlock read as two people."
+}
+}
+}
+};

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unfold: mostre a resposta antes da conta</title>
+<meta name="description" content="Um ensaio interativo independente de Gabriel Spacki. Uma planilha sintética bagunçada vira uma única frase cujo peso tipográfico mostra o que se sabe e o que não se sabe.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('unfold-sentence-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="index.html">
+<style>.t-hero{--hero-size-m:30vw}</style>
+</head>
+<body>
+<a class="sr" href="#sentence">Ir para a frase</a>
+<header class="bar">
+  <p class="mark"><b>Unfold</b></p>
+  <p class="by-line mid"><span><b>Gabriel Spacki</b> · <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a></span></p>
+  <nav aria-label="Idioma e tema">
+    <span class="lang" role="group" aria-label="Idioma"><a href="index.html" hreflang="en" lang="en">EN</a><a href="pt.html" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT</a></span>
+    <button type="button" id="theme"></button>
+  </nav>
+</header>
+<main>
+<section class="poster" aria-labelledby="h1" id="top">
+  <div class="head">
+    <h1 class="title" id="h1" aria-label="Mostre a resposta antes do cadastro.">
+      <span class="t-line t-small" aria-hidden="true">Mostre a</span>
+      <span class="t-line t-hero" aria-hidden="true">resposta</span>
+      <span class="t-line t-small" aria-hidden="true">antes do <span class="t-out">cadastro.</span></span>
+    </h1>
+    <div class="lede">
+      <p class="subline">Sete linhas. Uma frase. Quatro dúvidas.</p>
+      <div class="ctarow"><a class="go" href="#sentence" id="fold">Dobre a planilha em uma frase <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </div>
+  <div class="hero-sheet" id="hero-slot">
+    <div class="sheetbox big" id="sheetbox">
+      <p class="teaser">Dobrada, ela diz: “Sete linhas rendem R$ 13.520 por mês para dois proprietários, talvez três…”</p>
+      <p class="sheetnote"><span class="swatch" aria-hidden="true"></span>As células hachuradas são as quatro dúvidas.</p>
+      <div class="sheet-wrap" tabindex="0" role="region" aria-label="A planilha, intacta.">
+        <table class="sheet">
+          <caption>Planilha sintética de aluguéis. Suas respostas aparecem como notas ao lado das células, nunca dentro delas. Notas até agora: <span id="overlay-n">0</span></caption>
+          <thead><tr><th scope="col" class="">Linha</th><th scope="col" class="">A · Unid.</th><th scope="col" class="m0">B · nome inquilino</th><th scope="col" class="m0">C · PROPRIETÁRIO</th><th scope="col" class="">D · Chave de repasse</th><th scope="col" class="n m0">E · Aluguel/mês</th><th scope="col" class="">F · taxa</th><th scope="col" class="">G · Venc.</th></tr></thead>
+          <tbody><tr id="r2"><th scope="row" class="n">2</th><td id="c-a2"><span class="o">A-101</span></td><td id="c-b2" class="m0"><span class="o">Mara Ellison</span></td><td id="c-c2" class="m0"><span class="o">Okonjo Holdings</span></td><td id="c-d2"><span class="o">PK-4471</span></td><td id="c-e2" class="n m0"><span class="o">1.850,00</span></td><td id="c-f2" class="dirty" data-q="fee"><span class="o">0,08</span></td><td id="c-g2"><span class="o">5</span></td></tr><tr id="r3"><th scope="row" class="n">3</th><td id="c-a3"><span class="o">A-102</span></td><td id="c-b3" class="m0"><span class="o">Dev Rao</span></td><td id="c-c3" class="m0"><span class="o">Okonjo Holdings</span></td><td id="c-d3"><span class="o">PK-4471</span></td><td id="c-e3" class="n m0"><span class="o">1.920,00</span></td><td id="c-f3"><span class="o">8%</span></td><td id="c-g3"><span class="o">05</span></td></tr><tr id="r4"><th scope="row" class="n">4</th><td id="c-a4" class="dirty" data-q="dup"><span class="o">A-102</span></td><td id="c-b4" class="m0 dirty" data-q="dup"><span class="o">Dev Rao</span></td><td id="c-c4" class="m0 dirty" data-q="dup"><span class="o">Okonjo Holdings</span></td><td id="c-d4" class="dirty" data-q="dup"><span class="o">PK-4471</span></td><td id="c-e4" class="n m0 dirty" data-q="dup"><span class="o">1.920,00</span></td><td id="c-f4" class="dirty" data-q="dup"><span class="o">8%</span></td><td id="c-g4" class="dirty" data-q="dup"><span class="o">05</span></td></tr><tr id="r5"><th scope="row" class="n">5</th><td id="c-a5"><span class="o">B-201</span></td><td id="c-b5" class="m0"><span class="o">Lien Tran</span></td><td id="c-c5" class="m0"><span class="o">J. Whitlock</span></td><td id="c-d5" class="dirty" data-q="whit"><span class="o">PK-9022</span></td><td id="c-e5" class="n m0"><span class="o">2.400,00</span></td><td id="c-f5" class="dirty" data-q="fee"><span class="o">0,08</span></td><td id="c-g5"><span class="o">dia 10</span></td></tr><tr id="r6"><th scope="row" class="n">6</th><td id="c-a6"><span class="o">B-202</span></td><td id="c-b6" class="m0"><span class="o">Tomas Berg</span></td><td id="c-c6" class="m0"><span class="o">J. Whitlock</span></td><td id="c-d6" class="dirty" data-q="whit"><span class="o">PK-7310</span></td><td id="c-e6" class="n m0"><span class="o">2.150,00</span></td><td id="c-f6" class="dirty" data-q="fee"><span class="o">0,08</span></td><td id="c-g6" class="dirty" data-q="due"><span class="o empty">(vazio)</span></td></tr><tr id="r7"><th scope="row" class="n">7</th><td id="c-a7"><span class="o">C-301</span></td><td id="c-b7" class="m0"><span class="o">Sana Idowu</span></td><td id="c-c7" class="m0"><span class="o">Okonjo Holdings</span></td><td id="c-d7"><span class="o">PK-4471</span></td><td id="c-e7" class="n m0"><span class="o">1700</span></td><td id="c-f7"><span class="o">8 %</span></td><td id="c-g7" class="dirty" data-q="due"><span class="o empty">(vazio)</span></td></tr><tr id="r8"><th scope="row" class="n">8</th><td id="c-a8"><span class="o">C-302</span></td><td id="c-b8" class="m0"><span class="o">Ines Parra</span></td><td id="c-c8" class="m0"><span class="o">J. Whitlock</span></td><td id="c-d8" class="dirty" data-q="whit"><span class="o">PK-9022</span></td><td id="c-e8" class="n m0"><span class="o">1.580,00</span></td><td id="c-f8" class="dirty" data-q="fee"><span class="o">0,08</span></td><td id="c-g8" class="dirty" data-q="due"><span class="o empty">(vazio)</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="stage" aria-label="Pergunte">
+  <div class="sent-col">
+    <div class="pin">
+    <fieldset class="seg"><legend>Pergunte à frase</legend><div class="row"><label class="opt"><input type="radio" name="focus" value="all" checked><span data-n="0">Tudo, por igual</span></label><label class="opt"><input type="radio" name="focus" value="money"><span data-n="1">Quanto entra?</span></label><label class="opt"><input type="radio" name="focus" value="owner"><span data-n="2">Quem recebe?</span></label><label class="opt"><input type="radio" name="focus" value="cost"><span data-n="3">Quanto custa?</span></label><label class="opt"><input type="radio" name="focus" value="trust"><span data-n="4">No que ainda não posso confiar?</span></label></div><select id="focus-sel" aria-label="Pergunte à frase"><option value="all">Tudo, por igual</option><option value="money">Quanto entra?</option><option value="owner">Quem recebe?</option><option value="cost">Quanto custa?</option><option value="trust">No que ainda não posso confiar?</option></select></fieldset>
+    <p class="key" aria-hidden="true"><i class="k-b">Negrito</i> responde à sua pergunta. <i class="k-t">Fino</i> não foi perguntado. <i class="k-o">Sublinhado ondulado</i> marca uma das quatro dúvidas: clique para responder.</p>
+    <p class="key-short" aria-hidden="true">Sublinhado ondulado = uma das quatro dúvidas. Toque.</p>
+    <p class="sentence" id="sentence" role="group" aria-label="A planilha lida como uma frase. Cada trecho sublinhado é um botão que o liga às células de origem." data-focus="all"></p>
+    </div>
+  </div>
+  <div class="card-col">
+    <section class="resolve" aria-labelledby="left">
+      <h3 id="left"></h3>
+      <ul class="chips" id="chips"></ul>
+      <div id="qbox"></div>
+      <p class="note">As respostas são uma camada por cima. A planilha abaixo nunca é editada, então qualquer resposta pode ser desfeita. <button type="button" class="lnk" id="undo">Recomeçar</button></p>
+    </section>
+
+    <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p></div>
+    <button type="button" class="lnk back" id="unfold">Desdobrar de volta na planilha</button>
+  </div>
+  <section class="insight" id="insight" hidden aria-labelledby="ins-h">
+    <div class="ins-fig">
+      <p class="secno"><span id="ins-h">A resposta</span></p>
+      <span class="num" id="ins-num"></span>
+      <p class="lbl">saem para os proprietários todo mês depois de uma taxa de <b id="ins-fee"></b>.</p>
+    </div>
+    <div class="ins-detail" id="ins-detail">
+      <ul id="ins-list"></ul>
+      <p class="tagm"><span class="lab dem">Demonstração</span>Modelo sobre números sintéticos: aritmética sobre as células abaixo, não a medição de nada.</p>
+    </div>
+  </section>
+
+    <section class="hand" id="hand" hidden aria-labelledby="hand-h">
+      <div id="h-idle">
+        <h3 id="hand-h">Quer guardar isto?</h3>
+        <p class="lead">Sua frase, suas quatro respostas e a planilha ficariam com você. É só para isso que serve uma conta aqui.</p>
+        <button type="button" class="bigkeep" id="keep"><span>Guardar este trabalho</span></button>
+        <p class="note">Nada é enviado a lugar nenhum. Isto só mostra o momento.</p>
+      </div>
+      <form id="h-ask" hidden autocomplete="off">
+        <label class="mail"><span>E-mail. Simulado: nada sai desta página.</span><input id="mail" type="email" placeholder="voce@exemplo.com" required></label>
+        <div class="btns"><button class="btn" type="submit">Guardar (simulado)</button></div>
+      </form>
+      <div id="h-kept" hidden>
+        <h3><span id="kept-name"></span><em> guarda isto.</em></h3>
+        <p class="lead">Mesma frase, mesmas respostas, mesma planilha. Só a margem ganhou um nome.</p>
+        <ul class="ledger"><li><span>respostas levadas junto</span><b id="kept-n">0</b></li><li><span>células de origem alteradas</span><b>0</b></li><li><span>bytes enviados, guardados ou rastreados</span><b>0</b></li></ul>
+        <p class="stamp">Entrega simulada. Nenhuma conta existe.</p>
+        <div class="btns"><button type="button" class="btn ghost" id="back">Desfazer a entrega</button></div>
+      </div>
+    </section>
+
+  <div class="src-slot" id="src-slot"></div>
+</section>
+
+<details class="inv" id="investigation">
+  <summary><h2>Investigação</h2><span class="cap">abra se quiser <span class="plus" aria-hidden="true"></span></span></summary>
+  <div class="body">
+    <p>Nada aqui é necessário para usar a peça. Cada afirmação traz um rótulo.</p>
+    <section><h3>Achados de psicologia que moldaram a peça</h3>
+      <div class="tbl" tabindex="0" role="region" aria-label="Achados de psicologia que moldaram a peça"><table><caption>De docs/research/psychology.md (levantamento de 2026-12-12). A profundidade de leitura varia; a tabela completa a declara. Nenhum destes mede esta peça.</caption><thead><tr><th scope="col">Achado</th><th scope="col">Fonte</th><th scope="col">Força</th><th scope="col">Ressalva</th><th scope="col">Uso aqui</th></tr></thead><tbody><tr><td>A carga extrínseca prejudica o aprendizado a partir de instrução.</td><td>Sweller 2010, Educ Psychol Rev 22:123-138<br><a href="https://doi.org/10.1007/s10648-010-9128-5" rel="noopener">doi:10.1007/s10648-010-9128-5</a></td><td>Forte para carga extrínseca; o construto de carga germânica é contestado.</td><td>Estudos de instrução, não de onboarding ou conversão. A divisão em três cargas é uma heurística.</td><td>Hipótese: uma frase e uma pergunta por vez removem etapas extrínsecas.</td></tr><tr><td>Divulgação em dois níveis: resposta primeiro, origem sob demanda.</td><td>Nielsen 2006 (NN/g); Springer &amp; Whittaker 2020, ACM TiiS 10(4)<br><a href="https://doi.org/10.1145/3374218" rel="noopener">doi:10.1145/3374218</a></td><td>Heurística de praticante; misto no estudo, que achou que transparência pode reduzir a precisão percebida ao revelar erros.</td><td>Domínio estreito. Não passar de dois níveis sem evidência.</td><td>Hipótese: a frase é o nível um, as células rastreadas são o nível dois.</td></tr><tr><td>Viés de automação: pessoas confiam demais em automação imperfeita.</td><td>Parasuraman &amp; Manzey 2010, Human Factors 52(3)<br><a href="https://doi.org/10.1177/0018720810376055" rel="noopener">doi:10.1177/0018720810376055</a></td><td>Forte, em revisão de aviação, medicina e outras áreas.</td><td>A complacência cresce sob múltiplas tarefas, em novatos e especialistas.</td><td>Projeto: toda palavra leva às células; nada é afirmado sem origem.</td></tr><tr><td>Aversão a algoritmos: ver um algoritmo errar reduz a confiança mais rápido que ver uma pessoa errar.</td><td>Dietvorst, Simmons &amp; Massey 2015, JEP: General 144(1)<br><a href="https://doi.org/10.1037/xge0000033" rel="noopener">doi:10.1037/xge0000033</a></td><td>Misto. Uma revisão de 61 artigos encontra dependência de expectativas, autonomia e incentivos.</td><td>Tarefas de previsão, não planilhas.</td><td>Projeto: toda proposta pode ser trocada; o padrão é visível, não silencioso.</td></tr><tr><td>Iniciativa mista: pergunte de forma direcionada quando houver dúvida sobre o objetivo.</td><td>Horvitz 1999, CHI &#x27;99<br><a href="https://doi.org/10.1145/302979.303030" rel="noopener">doi:10.1145/302979.303030</a></td><td>Princípios de projeto de um sistema, não um efeito controlado. Só os princípios 1 e 2 foram lidos.</td><td>Apenas evidência de praticante.</td><td>Projeto: quatro perguntas, cada uma com resposta proposta.</td></tr><tr><td>Valor antes do cadastro obrigatório.</td><td>Budiu 2014, NN/g login walls; Acquisti et al. 2015, Science 347<br><a href="https://doi.org/10.1126/science.aaa1465" rel="noopener">doi:10.1126/science.aaa1465</a></td><td>Praticante (NN/g, sem tamanhos de amostra); misto na literatura de privacidade (trechos lidos).</td><td>Necessidades de segurança podem justificar um limite anterior. Esta demo não é garantia de segurança.</td><td>Hipótese: a resposta chega antes da entrega, e a entrega é claramente simulada.</td></tr><tr><td>Tarefas inacabadas são mais lembradas (Zeigarnik).</td><td>Ghibellini &amp; Meier 2025, meta-análise<br><a href="https://doi.org/10.1057/s41599-025-05000-w" rel="noopener">doi:10.1057/s41599-025-05000-w</a></td><td>Contestado: sem vantagem de memória; apenas tendência a retomar.</td><td>Os autores dizem que o efeito de memória é difícil de replicar.</td><td>Não usado. Sem tensão fabricada; desfazer está sempre disponível.</td></tr></tbody></table></div></section>
+    <section><h3>A tipografia como instrumento</h3><p><span class="lab">Hipótese</span>Peso, largura e contorno carregam duas coisas: quais palavras respondem à pergunta escolhida e quais ainda são palpite. Esta codificação é hipótese de design do autor. Nenhum estudo lido para este projeto testa se o peso comunica certeza. A cor nunca é o único canal: palavras não resolvidas também são anunciadas a leitores de tela como não resolvidas, e os mesmos fatos estão na tabela.</p></section>
+    <section><h3>Mecanismos que a peça empresta</h3><p>De docs/research/soleira-public-safe.md: paráfrase de como um produto de referência privado se comporta. Sem código, números ou dados de clientes. Nada aqui afirma resultados.</p><ul class="mech"><li><span class="lab ">Observado na fonte</span>Uma leitura é proposta primeiro; o modelo não copia os dados.</li><li><span class="lab ">Observado na fonte</span>Uma verificação separada pode recusar a proposta contra a origem, e as relações entre planilhas são medidas por código.</li><li><span class="lab ">Inferido</span>Uma proposta só é confiável depois que o código concorda, não por ser fluente.</li><li><span class="lab ">Observado na fonte</span>Um campo vazio vira uma pergunta respondida para todas as linhas; um valor errado é perguntado linha a linha.</li><li><span class="lab ">Observado na fonte</span>Ambiguidade como 0,08 ser fração ou percentual é detectada por regras, não pela confiança do modelo.</li><li><span class="lab ">Observado na fonte</span>As respostas ficam numa camada por cima; a célula original nunca é alterada, então podem ser desfeitas.</li><li><span class="lab ">Observado na fonte</span>Prováveis duplicatas e mesmo nome com destinos de repasse diferentes são avisos, não bloqueios.</li><li><span class="lab ">Justificativa histórica</span>O resultado passou de um painel denso para apresentar a própria operação, em cenas de propósito único.</li></ul><p><span class="lab dem">Demonstração</span>Aqui, tudo isto é Demonstração: as verificações são pequenas regras escritas à mão sobre sete linhas sintéticas, no navegador.</p></section>
+    <section><h3>O que isto não prova</h3><ul class="lim"><li>Nada aqui foi testado com pessoas. Não há resultado de compreensão, usabilidade, velocidade ou conversão, e nenhum é sugerido.</li><li>Os números vêm de sete linhas inventadas. O resultado é aritmética, não medição.</li><li>As verificações são roteirizadas para esta planilha. Não são um leitor geral de planilhas e não demonstram precisão de modelo.</li><li>O produto de referência aceita um upload real antes do cadastro e guarda linhas no servidor por um tempo. Esta demo não envia nada, então não diz nada sobre essa troca.</li><li>Peso e contorno como código de certeza não foi testado. Pode ser mais lento de ler que rótulos simples.</li><li>A entrega é simulada: sem conta, sem armazenamento, sem rede. Só a escolha de tema fica salva no navegador.</li></ul></section>
+  </div>
+</details>
+<section class="about" aria-label="O que é isto">
+  <section aria-labelledby="what"><h2 id="what">O que é isto</h2><p>Um ensaio interativo independente sobre uma ideia: um produto pode devolver valor a partir da planilha bagunçada da própria pessoa antes de pedir um cadastro. A história inteira é uma frase cujo peso tipográfico mostra o que se sabe e o que ainda é palpite.</p></section>
+  <section aria-labelledby="who"><h2 id="who">Autor</h2><p class="who">Gabriel Spacki</p><p>Projeto independente, inspirado em um onboarding real. Dados sintéticos, sem upload, sem analytics. <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Código no GitHub</a></p></section>
+  <section aria-labelledby="stk"><h2 id="stk">Feito com</h2><p class="stack">Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa</p></section>
+</section>
+</main>
+<footer class="foot"><span>Gabriel Spacki · projeto independente, não é um produto</span><span>Fontes: Archivo e Martian Mono, SIL Open Font License 1.1 (ver fonts/)</span><a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a></footer>
+<div id="status" class="sr" role="status" aria-live="polite"></div>
+<script src="i18n-pt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
