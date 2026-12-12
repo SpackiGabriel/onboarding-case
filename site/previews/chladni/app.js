@@ -127,7 +127,8 @@ function renderMode() {
   if (key !== lastKey) {
     lastKey = key;
     const [a, b, c, v] = S.modes[key];
-    modeEl.textContent = a; readingEl.textContent = b;
+    const nx = ['columns', 'rows', 'owners'].find(k => !state.found[k]);
+    modeEl.textContent = a; readingEl.textContent = (key === 'idle' && nx) ? S.find.replace('{res}', resName(nx).toLowerCase()) : b;
     checkEl.textContent = '';
     if (c) { const t = document.createElement('b'); t.className = 'verdict'; t.dataset.v = v; t.textContent = S.verdicts[v]; checkEl.append(t, ' ' + c); }
     modeEl.style.visibility = 'visible';
@@ -141,7 +142,7 @@ function renderMode() {
   plateEl.style.setProperty('--wc', w[0].toFixed(2)); plateEl.style.setProperty('--wr', w[2].toFixed(2)); plateEl.style.setProperty('--wo', w[3].toFixed(2));
   // owner labels follow the split
   const sp = ownerSplit(state.f), own = params.own;
-  showRent = ITEM_KEYS.every(k => state.answers[k]) && state.view === 'insight';
+  showRent = !narrow.matches && ITEM_KEYS.every(k => state.answers[k]) && state.view === 'insight';
   if (showRent) { rentBy = {}; reading(state.answers).keys.forEach(k => { rentBy[k.key] = k.rent; }); }
   $$('.lab.own li').forEach((li, i) => {
     const okafor = i < 2, ni = i < 2 ? 0 : i - 1;
@@ -172,7 +173,8 @@ function renderUI() {
   const unanswered = ITEM_KEYS.filter(k => !state.answers[k]);
   const answered = ITEM_KEYS.length - unanswered.length;
   // tune buttons
-  $$('.tune button').forEach(b => { const k = b.dataset.res; b.dataset.found = String(state.found[k]); b.setAttribute('aria-pressed', String(currentKey() === k)); });
+  const nextRes = ['columns', 'rows', 'owners'].find(k => !state.found[k]);
+  $$('.tune button').forEach(b => { const k = b.dataset.res; b.dataset.next = String(k === nextRes); b.dataset.found = String(state.found[k]); b.setAttribute('aria-pressed', String(currentKey() === k)); });
   // notches
   const nh = $('#notches');
   nh.innerHTML = KEYS.filter(k => state.found[k]).map(k => `<i class="${k === 'decoy' ? 'no' : ''}" style="--v:${((RES[k].f - F_MIN) / (F_MAX - F_MIN)).toFixed(4)}"></i>`).join('');
@@ -342,6 +344,6 @@ if (reduced) {
   state.f = 112; freq.value = 112; syncParams(); renderUI();
   start();
   // a first, noisy look. If nobody touches the dial, demonstrate one settle after a few seconds.
-  setTimeout(() => { if (!touched && !tween && !drag) tuneTo(RES.columns.f, 2200); }, 4200);
+  setTimeout(() => { if (!touched && !tween && !drag) { retireHint(); tuneTo(RES.columns.f, 2200); } }, 4200);
 }
 window.__plate = { state, params, sim, settle, tuneTo, setFreq, renderUI, get order() { return state.order; }, kind: sim.kind, checks: checks() };
