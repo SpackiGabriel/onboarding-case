@@ -15,12 +15,12 @@
     },
     "title": "A rent roll, settling.",
     "first_screen_hint": "Drag the dial.",
-    "dial_label": "Tune",
     "dial_aria": "Tuning dial. Arrow keys tune. Page Up and Page Down jump to the next resonance.",
     "readout": {
       "columns": "{n} columns",
       "rows": "{n} rows",
-      "owners": "{names} names, {keys} keys"
+      "owners": "{names} names, {keys} keys",
+      "owners_answered": "{n} owners"
     },
     "columns": {
       "A": "Unit",
@@ -45,7 +45,7 @@
         "undo": "Undo E7"
       },
       "due": {
-        "prompt": "Due is empty in F7, F8 and F11. One answer covers them.",
+        "prompt": "Due day is empty in F7, F8 and F11. Which day?",
         "options": {
           "1": "Day 1",
           "5": "Day 5",
@@ -73,7 +73,7 @@
     },
     "overlay_note": "Kept beside the sheet. The cell is unchanged.",
     "answer": {
-      "template": "{owners} owners, {units} units: {rent} rent a month, about {fee} in fees."
+      "template": "{owners} owners, {units} units. Rent a month: {rent}. Fees: about {fee}."
     },
     "engine_room": {
       "title": "The work",
@@ -103,7 +103,7 @@
         "rangeDueDay": "Due days in range",
         "rowWidth": "Every row has six cells",
         "oneKeyPerOwner": "One key per owner",
-        "validatePlan": "Plan refused: header cell expected in {cell}",
+        "validatePlan": "Refused: {cell} has no header.",
         "mergeExactRows": "{row} repeats {of}. Merged."
       },
       "steps_asked": {
@@ -115,7 +115,7 @@
       "close": "Close"
     },
     "handoff": {
-      "keep": "Keep it",
+      "keep": "Save this",
       "cancel": "Not now",
       "kept": "Simulated. Nothing was saved."
     },
@@ -211,9 +211,17 @@
       "engine_open": "Showing the work.",
       "engine_closed": "Work hidden."
     },
-    "result_line": "Asked {asked} things. Checked {checked} without asking.",
+    "result_line": "{asked} questions. {checked} checks.",
     "undo_chip": "{answer} · undo",
-    "merge_caption": "{row} repeats {of}. Merged."
+    "merge_caption": "{row} repeats {of}. Merged.",
+    "table_headers": {
+      "A": "Unit #",
+      "B": "owner name",
+      "C": "payout_key",
+      "D": "Rent/mo",
+      "E": "Fee",
+      "F": "due day"
+    }
   },
   "pt": {
     "masthead": {
@@ -229,14 +237,14 @@
       "engine": "Ver bastidores",
       "investigation": "Pesquisa"
     },
-    "title": "Planilha de aluguéis, tomando forma.",
+    "title": "Planilha de aluguéis, se ajeitando.",
     "first_screen_hint": "Arraste o botão.",
-    "dial_label": "Sintonize",
     "dial_aria": "Seletor de sintonia. As setas sintonizam. Page Up e Page Down saltam para a próxima ressonância.",
     "readout": {
       "columns": "{n} colunas",
       "rows": "{n} linhas",
-      "owners": "{names} nomes, {keys} chaves"
+      "owners": "{names} nomes, {keys} chaves",
+      "owners_answered": "{n} proprietários"
     },
     "columns": {
       "A": "Unidade",
@@ -261,7 +269,7 @@
         "undo": "Desfazer E7"
       },
       "due": {
-        "prompt": "Vencimento vazio em F7, F8 e F11. Uma resposta vale para todas.",
+        "prompt": "Vencimento vazio em F7, F8 e F11. Qual dia?",
         "options": {
           "1": "Dia 1",
           "5": "Dia 5",
@@ -281,7 +289,7 @@
           "two": "Duas pessoas"
         },
         "result": {
-          "one": "Okafor vira um proprietário.",
+          "one": "Okafor vira um só proprietário.",
           "two": "Okafor segue como dois proprietários."
         },
         "undo": "Desfazer Okafor"
@@ -289,14 +297,14 @@
     },
     "overlay_note": "Fica ao lado da planilha. A célula não muda.",
     "answer": {
-      "template": "{owners} proprietários, {units} unidades: aluguel de {rent} por mês, cerca de {fee} em taxas."
+      "template": "{owners} proprietários, {units} unidades. Aluguel por mês: {rent}. Comissão: cerca de {fee}."
     },
     "engine_room": {
       "title": "Bastidores",
       "ledger": {
         "checks": {
-          "one": "{n} passou sem perguntar",
-          "other": "{n} passaram sem perguntar"
+          "one": "{n} conferida sem perguntar",
+          "other": "{n} conferidas sem perguntar"
         },
         "refused": {
           "one": "{n} recusada",
@@ -312,14 +320,14 @@
         }
       },
       "steps": {
-        "matchHeader": "Cabeçalhos conferem",
+        "matchHeader": "Cabeçalhos batem",
         "typeRent": "Aluguel é número",
         "shapeKey": "Chaves parecem chaves",
         "uniqueUnit": "Nenhuma unidade repetida",
         "rangeDueDay": "Vencimentos no intervalo",
         "rowWidth": "Toda linha tem seis células",
         "oneKeyPerOwner": "Uma chave por proprietário",
-        "validatePlan": "Plano recusado: falta cabeçalho em {cell}",
+        "validatePlan": "Recusado: {cell} está sem cabeçalho.",
         "mergeExactRows": "{row} repete {of}. Mesclada."
       },
       "steps_asked": {
@@ -331,7 +339,7 @@
       "close": "Fechar"
     },
     "handoff": {
-      "keep": "Manter",
+      "keep": "Salvar",
       "cancel": "Agora não",
       "kept": "Simulado. Nada foi salvo."
     },
@@ -427,8 +435,16 @@
       "engine_open": "Bastidores abertos.",
       "engine_closed": "Bastidores fechados."
     },
-    "result_line": "{asked} perguntas. {checked} conferidas sem perguntar.",
+    "result_line": "{asked} perguntas. {checked} conferências.",
     "undo_chip": "{answer} · desfazer",
-    "merge_caption": "{row} repete {of}. Mesclada."
+    "merge_caption": "{row} repete {of}. Mesclada.",
+    "table_headers": {
+      "A": "Unidade",
+      "B": "Proprietário",
+      "C": "Chave de repasse",
+      "D": "Aluguel/mês",
+      "E": "Taxa",
+      "F": "Vencimento"
+    }
   }
 }

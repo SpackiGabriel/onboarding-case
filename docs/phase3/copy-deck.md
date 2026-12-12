@@ -76,6 +76,10 @@ New or changed keys: `result_line`, `undo_chip`, `merge_caption`, `engine_room.s
 
 PT pass (humanizar): "placa" and "conta" no longer appear (handoff deleted); "rol" replaced by "planilha de aluguéis"; ledger uses "passaram sem perguntar", "recusadas", "mescladas". Column names follow the sheet: Unidade, Proprietário, Chave de repasse, Aluguel/mês, Taxa, Vencimento. The lint flags "tomando" in the title: it is the idiom "tomando forma", not gerundismo.
 
+## Round 3 (editorial critic 6.5/10)
+
+Applied: `result_line` is "{asked} questions. {checked} checks." (PT "perguntas / conferências"); due prompt ends in "Which day?"; the answer template now breaks at the number: "... Rent a month: {rent}. Fees: about {fee}." (PT "Comissão: cerca de {fee}", not "taxas"); handoff button "Save this" / "Salvar"; refusal reason "Refused: {cell} has no header."; PT title "Planilha de aluguéis, se ajeitando."; PT ledger and summary use one verb, "conferidas sem perguntar". `dial_label` deleted: the only visible prompt is the hint. New keys: `readout.owners_answered` ({n}, shown after the owner answer so the caption never says "5 names, 6 keys" beside a resolved answer), `table_headers.A-F` (the sheet's own headers as the visitor sees them; EN is as typed, PT is the clean translation, so the producer must make `matchHeader` accept both). PT owner result is "Okafor vira um só proprietário."
+
 ## Honest limits of this deck
 
 - The word budget is met by counting; whether it reads as human is a read-aloud judgement, not a lint result. The lint (below) catches banned words, contrast forms, long lists, dashes and semicolons. It cannot catch staging or tone.
@@ -105,13 +109,14 @@ PT pass (humanizar): "placa" and "conta" no longer appear (handoff deleted); "ro
 | `readout.columns` | 2 | 2 | 8 | ok |
 | `readout.rows` | 2 | 2 | 8 | ok |
 | `readout.owners` | 4 | 4 | 8 | ok |
+| `readout.owners_answered` | 2 | 2 | 8 | ok |
 | `decoy_refused` | 4 | 4 | 8 | ok |
 | `doubts.fee.prompt` | 8 | 7 | 18 | ok |
 | `doubts.fee.options.8` | 1 | 1 | 3 | ok |
 | `doubts.fee.options.0.08` | 1 | 1 | 3 | ok |
 | `doubts.fee.result.8` | 4 | 4 | 12 | ok |
 | `doubts.fee.result.0.08` | 4 | 4 | 12 | ok |
-| `doubts.due.prompt` | 12 | 12 | 18 | ok |
+| `doubts.due.prompt` | 11 | 9 | 18 | ok |
 | `doubts.due.options.1` | 2 | 2 | 3 | ok |
 | `doubts.due.options.5` | 2 | 2 | 3 | ok |
 | `doubts.due.options.empty` | 2 | 2 | 3 | ok |
@@ -121,10 +126,10 @@ PT pass (humanizar): "placa" and "conta" no longer appear (handoff deleted); "ro
 | `doubts.owner.prompt` | 11 | 11 | 18 | ok |
 | `doubts.owner.options.one` | 2 | 2 | 3 | ok |
 | `doubts.owner.options.two` | 2 | 2 | 3 | ok |
-| `doubts.owner.result.one` | 4 | 4 | 12 | ok |
+| `doubts.owner.result.one` | 4 | 5 | 12 | ok |
 | `doubts.owner.result.two` | 4 | 5 | 12 | ok |
 | `overlay_note` | 8 | 9 | 14 | ok |
-| `answer.template` | 12 | 14 | 20 | ok |
+| `answer.template` | 11 | 12 | 20 | ok |
 | `engine_room.ledger.checks.one` | 4 | 4 | 6 | ok |
 | `engine_room.ledger.checks.other` | 4 | 4 | 6 | ok |
 | `engine_room.ledger.refused.one` | 2 | 2 | 6 | ok |
@@ -140,7 +145,7 @@ PT pass (humanizar): "placa" and "conta" no longer appear (handoff deleted); "ro
 | `engine_room.steps.rangeDueDay` | 4 | 3 | 8 | ok |
 | `engine_room.steps.rowWidth` | 5 | 5 | 8 | ok |
 | `engine_room.steps.oneKeyPerOwner` | 4 | 4 | 8 | ok |
-| `engine_room.steps.validatePlan` | 7 | 6 | 8 | ok |
+| `engine_room.steps.validatePlan` | 5 | 5 | 8 | ok |
 | `engine_room.steps.mergeExactRows` | 4 | 4 | 8 | ok |
 | `engine_room.steps_asked.shapeFee` | 3 | 3 | 8 | ok |
 | `engine_room.steps_asked.blankDueDay` | 4 | 3 | 8 | ok |
@@ -172,13 +177,13 @@ PT pass (humanizar): "placa" and "conta" no longer appear (handoff deleted); "ro
 | `live.undone` | 2 | 2 | 10 | ok |
 | `live.engine_open` | 3 | 2 | 10 | ok |
 | `live.engine_closed` | 2 | 2 | 10 | ok |
-| `result_line` | 7 | 6 | 12 | ok |
+| `result_line` | 4 | 4 | 12 | ok |
 
 Placeholder parity (EN vs PT):
 ok
 
 Rule flags (word-level, em dash, semicolon, not-X-but-Y, triad):
-- pt `title` tu/gerund check: Planilha de aluguéis, tomando forma.
+- pt `title` tu/gerund check: Planilha de aluguéis, se ajeitando.
 
 Em dashes in all copy: 0. Failures (budget/parity/keys): 0.
 
@@ -189,17 +194,17 @@ Running word counts per beat (sum of all strings in the beat, EN / PT; budget is
 | title | 4 | 5 | 6 |
 | hint | 3 | 3 | 10 |
 | aria | 15 | 16 | 20 |
-| readout | 8 | 8 | 8 |
+| readout | 10 | 10 | 8 |
 | decoy | 4 | 4 | 8 |
-| doubt prompt | 31 | 30 | 18 |
+| doubt prompt | 30 | 27 | 18 |
 | option | 12 | 12 | 3 |
-| result | 36 | 37 | 12 |
+| result | 36 | 38 | 12 |
 | overlay note | 8 | 9 | 14 |
-| answer | 12 | 14 | 20 |
+| answer | 11 | 12 | 20 |
 | ledger | 20 | 20 | 6 |
-| step label | 49 | 44 | 8 |
+| step label | 47 | 43 | 8 |
 | button | 6 | 5 | 2 |
-| result screen | 11 | 10 | 12 |
+| result screen | 8 | 8 | 12 |
 | about purpose | 14 | 17 | 40 |
 | provenance | 8 | 11 | 25 |
 | evidence label | 4 | 4 | 6 |
@@ -207,7 +212,7 @@ Running word counts per beat (sum of all strings in the beat, EN / PT; budget is
 | not-item | 20 | 21 | 6 |
 | aria-live | 12 | 11 | 10 |
 
-First screen (wordmark, author, GitHub, About, lang, one theme label, title, hint, dial label): EN 15, PT 16, budget 35.
-Primary path total (everything met in a full run, longest result per doubt, placeholders = 1 word): EN 113, PT 116, budget 120.
+First screen (wordmark, author, GitHub, About, lang, one theme label, title, hint, dial label): EN 14, PT 15, budget 35.
+Primary path total (everything met in a full run, longest result per doubt, placeholders = 1 word): EN 108, PT 109, budget 120.
 ```
 <!-- REPORT:END -->

@@ -67,7 +67,7 @@ out(); out('Running word counts per beat (sum of all strings in the beat, EN / P
 out('| Beat | EN total | PT total | Max per string |'); out('|---|---:|---:|---:|')
 for b, (e, p, m) in beat_tot.items(): out(f'| {b} | {e} | {p} | {m} |')
 # first screen: chrome at load + title + hint + dial label
-fs = ['masthead.wordmark', 'masthead.author', 'masthead.github', 'masthead.about', 'masthead.lang', 'masthead.theme_dark', 'title', 'first_screen_hint', 'dial_label']
+fs = ['masthead.wordmark', 'masthead.author', 'masthead.github', 'masthead.about', 'masthead.lang', 'masthead.theme_dark', 'title', 'first_screen_hint']
 fe, fp = sum(words(en[k]) for k in fs), sum(words(pt[k]) for k in fs)
 out(); out(f'First screen (wordmark, author, GitHub, About, lang, one theme label, title, hint, dial label): EN {fe}, PT {fp}, budget 35.')
 if fe > 35 or fp > 35: fails += 1
