@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><meta name="robots" content="noindex">
+<title>Unfold · Darkroom — develop what is certain, ask only what is not</title><meta name="description" content="An interactive visual essay: a messy synthetic spreadsheet develops like a print, in order of certainty. Only what the sheet cannot vouch for is asked of the person. Synthetic data, no upload.">
+<link rel="alternate" hreflang="pt-BR" href="./pt.html">
+<script>(()=>{try{var u=new URL(location.href).searchParams.get('theme'),s=localStorage.getItem('unfold-theme'),v=function(x){return x==='light'||x==='dark'};document.documentElement.dataset.theme=v(u)?u:v(s)?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()</script>
+<link rel="preload" href="./fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./darkroom.css">
+</head><body>
+<a class="skip" href="#sheet">Skip to the sheet</a>
+<div class="room">
+<header class="bar">
+  <a class="mark" href="../">Unfold<small>Darkroom</small></a>
+  <nav aria-label="Page options">
+    <a data-lang href="./pt.html" hreflang="pt-BR" lang="pt-BR">PT-BR</a>
+    <button type="button" id="plain" aria-pressed="false"><span class="lg">Plain table</span><span class="sm">Plain</span></button>
+    <button type="button" id="theme"></button>
+    <button type="button" id="open-inv">Investigation</button>
+  </nav>
+</header>
+<main id="main">
+  <section class="copy" aria-labelledby="t">
+    <p class="kicker">Unfold · The Psychology of Getting Started</p>
+    <h1 id="t"><span>Develop what’s certain.</span> <em>Ask only what isn’t.</em></h1>
+    <p class="lead">A messy spreadsheet is already your picture. Hold the dial and it develops: what the sheet can vouch for comes up first. What it can’t waits in the fog for you.</p>
+    <p class="byline"><strong>Gabriel Spacki</strong> · <a href="https://github.com/SpackiGabriel/onboarding-case">GitHub: onboarding-case</a></p>
+  </section>
+  <aside class="about" aria-label="About this exhibit">
+    <p><b>What is this?</b> An independent visual essay on one idea: give value before asking for commitment. Inspired by Soleira’s spreadsheet-first onboarding. Frontend engineering · interaction design · WebGL/CSS · accessibility · research. All data is synthetic; nothing is uploaded.</p>
+  </aside>
+  <div class="tray" id="tray">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <figure class="paper" id="sheet">
+      <table>
+        <caption>Rent roll · synthetic · 18 rows</caption>
+        <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+        <thead><tr><th scope="col">Unit #</th><th scope="col">owner name</th><th scope="col">RENT (month)</th><th scope="col">fee</th><th scope="col">Payout Key</th><th scope="col">checks</th></tr></thead>
+        <tbody>
+<tr><td>A-101</td><td>Marlow Estates</td><td>1,850.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+<tr><td>A-102</td><td>Marlow Estates</td><td>1,900.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+<tr><td>A-103</td><td>Halden Rowe</td><td>1.420,00</td><td>8%</td><td>PK-2208</td><td></td></tr>
+<tr><td>C-303</td><td>J. Okafor</td><td>1,640.00</td><td>8%</td><td>PK-3310</td><td></td></tr>
+<tr><td>A-104</td><td>Halden Rowe</td><td>1,455.00</td><td>8%</td><td>PK-2208</td><td></td></tr>
+<tr><td>B-201</td><td>Ines Calloway</td><td>2,100.00</td><td>8%</td><td>PK-9013</td><td></td></tr>
+<tr><td>D-401</td><td>Ines Calloway</td><td>2,240.00</td><td></td><td>PK-9013</td><td></td></tr>
+<tr><td>B-202</td><td>Ines Calloway</td><td>2.150,00</td><td>8%</td><td>PK-9013</td><td></td></tr>
+<tr><td>B-203</td><td>Marlow Estates</td><td>1,780.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+<tr><td>C-304</td><td>Nils Aaberg</td><td>1,175.00</td><td>0,08</td><td>PK-5527</td><td></td></tr>
+<tr><td>B-204</td><td>Tove Brandt</td><td>1,260.00</td><td>8%</td><td>PK-6650</td><td></td></tr>
+<tr><td>C-301</td><td>Tove Brandt</td><td>1,310.00</td><td>8%</td><td>PK-6650</td><td></td></tr>
+<tr><td>D-402</td><td>Tove Brandt</td><td>1,330.00</td><td></td><td>PK-6650</td><td></td></tr>
+<tr><td>C-302</td><td>Halden Rowe</td><td>1,495.00</td><td>8%</td><td>PK-2208</td><td></td></tr>
+<tr><td>C-305</td><td>J. Okafor</td><td>1,690.00</td><td>8%</td><td>PK-3317</td><td></td></tr>
+<tr><td>D-403</td><td>Nils Aaberg</td><td>1,205.00</td><td></td><td>PK-5527</td><td></td></tr>
+<tr><td>a-102</td><td>Marlow Estates</td><td>1,900.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+<tr><td>D-404</td><td>Marlow Estates</td><td>1,810.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
+      </table>
+      <figcaption class="legend">checks = how many of six rules a row passes, read from its own cells: unit id · owner present · rent reads one way · fee reads one way · payout key belongs to one owner · not a repeat. Demonstration, synthetic data.</figcaption>
+      <p class="edge" aria-hidden="true"><span>UNFOLD 400</span><span>SAFE</span><span>7 ▸ 7A</span></p>
+    </figure>
+    <div class="dock" id="dock">
+      <div class="ctl">
+        <button type="button" class="dial" id="hold" aria-describedby="hold-help">Develop<small aria-hidden="true">hold</small></button>
+        <div class="scale"><div class="row"><label for="dev">Development</label><output id="dev-out" for="dev">00</output></div>
+          <input type="range" id="dev" min="0" max="100" step="1" value="0">
+          <div class="ends" aria-hidden="true"><span>undeveloped</span><span>developed</span></div></div>
+      </div>
+      <p class="sr" id="hold-help">Press and hold the dial, or hold Space or Enter. A quick tap advances a little. The slider does the same, in steps.</p>
+    </div>
+  </div>
+  <div id="stage-slot"><div class="stage" id="stage">
+    <p class="count" id="count"></p>
+    <section data-phase="hint"><h2>Rows come up in order of certainty.</h2><p>Each row is checked against six rules, read from its own cells. Waiting buys evidence; what stays foggy is what only you can settle.</p></section>
+    <section data-phase="ask" hidden><p class="qno"></p><h2 class="qprompt"></h2><ul class="qcells"></ul><p class="qwhy"></p><div class="qopts"></div><p class="qother" hidden></p></section>
+    <section data-phase="insight" hidden><h2>The first result</h2>
+      <p class="big"><span class="n-fees"></span><span class="cap">management fees due this month</span></p>
+      <p class="minor"><b class="n-rent"></b> · rent roll<br><span class="n-line"></span></p>
+      <p class="minor n-foot"></p>
+      <button type="button" class="btn main" id="keep">Keep this print: open an account (simulated)</button></section>
+    <section data-phase="fixed" hidden><h2>Fixed.</h2><p class="n-fixed"></p><button type="button" class="btn" id="reopen">Back to the darkroom</button></section>
+    <div class="ans" id="answers-wrap" hidden><h3>Your answers · an overlay, undoable</h3><ul id="answers"></ul></div>
+    <button type="button" class="lnk" id="again" hidden>Start over</button>
+  </div></div>
+</main>
+<div class="sr" role="status" aria-live="polite" id="status"></div>
+</div>
+
+<dialog id="inv" aria-labelledby="inv-t"><div class="inv">
+  <header><h2 id="inv-t">Investigation</h2><button type="button" class="btn" data-close>Close</button></header>
+  <p class="intro">Collapsed on purpose. The exhibit above is a demonstration; this is what it rests on, and what it does not show.</p>
+  <div class="tags"><span class="tag d">Demonstration · synthetic</span><span class="tag r">Research finding · cited</span><span class="tag h">Hypothesis · untested</span></div>
+  <details><summary>Psychology: what the research says<small>9 findings</small></summary><div class="body">
+<article class="f"><h3>Load that the presentation adds</h3><p>Load imposed by how material is presented, not by the task, is the best-supported lever in the table.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> strong for extraneous load in instruction; contested for germane load as a separate construct</p><p class="meta"><b>Caveat:</b> Learning-from-instruction studies, not onboarding or conversion. The three-way split is a heuristic, not a measurement.</p><p class="meta"><span class="lab h">Hypothesis</span>Spend load only on the task: no account or mapping screen before the first answer.</p><p class="meta"><b>Source:</b> Sweller 1988, <i>Cognitive Science</i> 12(2):257–285, <a href="https://doi.org/10.1207/s15516709cog1202_4">10.1207/s15516709cog1202_4</a>; Sweller 2010, <i>Educ Psychol Rev</i> 22:123–138, <a href="https://doi.org/10.1007/s10648-010-9128-5">10.1007/s10648-010-9128-5</a></p></article>
+<article class="f"><h3>Staged disclosure</h3><p>Show what is needed first and defer the rest; staged transparency helped people build a model, but revealing errors lowered perceived accuracy.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> practitioner (Nielsen); mixed (Springer &amp; Whittaker)</p><p class="meta"><b>Caveat:</b> Four studies in an emotion-analytics system. This exhibit never hides the audit: source cells stay in the table.</p><p class="meta"><span class="lab h">Hypothesis</span>Answer first, source cells on demand.</p><p class="meta"><b>Source:</b> Nielsen 2006, <a href="https://www.nngroup.com/articles/progressive-disclosure/">NN/g</a>; Springer &amp; Whittaker 2020, <i>ACM TiiS</i> 10(4), <a href="https://doi.org/10.1145/3374218">10.1145/3374218</a> (abstract read)</p></article>
+<article class="f"><h3>Endowed progress</h3><p>Pre-credited progress raised persistence in a loyalty-card field study.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> mixed: strong original field result, replication status unknown to me</p><p class="meta"><b>Caveat:</b> Loyalty cards, not onboarding. The exhibit credits only rows that are really developed and fakes none.</p><p class="meta"><span class="lab h">Hypothesis</span>Show real completed work, never invented progress.</p><p class="meta"><b>Source:</b> Nunes &amp; Drèze 2006, <i>J Consumer Res</i> 32(4):504–512, <a href="https://doi.org/10.1086/500480">10.1086/500480</a> (abstract only; the PDF fetch failed)</p></article>
+<article class="f"><h3>Unfinished tasks</h3><p>The memory advantage of unfinished tasks is not reliable; a tendency to resume them is better supported.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> contested (memory); mixed (resumption)</p><p class="meta"><b>Caveat:</b> The exhibit does not rely on the memory effect.</p><p class="meta"><span class="lab h">Hypothesis</span>Make the work resumable, not nagging.</p><p class="meta"><b>Source:</b> Ghibellini &amp; Meier 2025, <i>Humanit Soc Sci Commun</i> 12, <a href="https://doi.org/10.1057/s41599-025-05000-w">10.1057/s41599-025-05000-w</a> (abstract)</p></article>
+<article class="f"><h3>Value before registration</h3><p>Practitioner reports favour showing value before a forced login wall; privacy decisions are context-dependent and uncertain.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> practitioner (no sample sizes given); mixed</p><p class="meta"><b>Caveat:</b> Security needs can justify an earlier boundary. This exhibit has no sign-up or upload, so it cannot test the claim.</p><p class="meta"><span class="lab h">Hypothesis</span>State what is stored and simulated before asking for anything.</p><p class="meta"><b>Source:</b> Budiu 2014, <a href="https://www.nngroup.com/articles/login-walls/">NN/g login walls</a>; Acquisti, Brandimarte &amp; Loewenstein 2015, <i>Science</i> 347(6221):509–514, <a href="https://doi.org/10.1126/science.aaa1465">10.1126/science.aaa1465</a> (excerpts)</p></article>
+<article class="f"><h3>Spreadsheets are error-prone</h3><p>Spreadsheet errors are common; only cell-by-cell inspection was shown effective among the review techniques surveyed.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> mixed to strong (errors common)</p><p class="meta"><b>Caveat:</b> Abstract only. No error-rate percentages are used here.</p><p class="meta"><span class="lab h">Hypothesis</span>Check every proposal against the source cells.</p><p class="meta"><b>Source:</b> Panko 2008, <a href="https://arxiv.org/abs/0802.3457">arXiv:0802.3457</a> (abstract)</p></article>
+<article class="f"><h3>Algorithm aversion</h3><p>After seeing an algorithm err, people lose confidence in it faster than in a human; letting them modify its output raised use.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> mixed</p><p class="meta"><b>Caveat:</b> Forecasting tasks, not spreadsheet reading. The 61-article review finds the effect depends on expectations, autonomy and incentives.</p><p class="meta"><span class="lab h">Hypothesis</span>Answers are an overlay a person can undo.</p><p class="meta"><b>Source:</b> Dietvorst, Simmons &amp; Massey 2015, <i>JEP: General</i> 144(1):114–126, <a href="https://doi.org/10.1037/xge0000033">10.1037/xge0000033</a>; Dietvorst et al. 2018, <i>Management Science</i> 64(3):1155–1170, <a href="https://doi.org/10.1287/mnsc.2016.2643">10.1287/mnsc.2016.2643</a>; Burton, Stein &amp; Jensen 2020, <i>J Behav Decis Making</i> 33(2):220–239, <a href="https://doi.org/10.1002/bdm.2155">10.1002/bdm.2155</a></p></article>
+<article class="f"><h3>Automation bias</h3><p>People over-rely on imperfect automation and omit checks; training alone does not remove it.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> strong</p><p class="meta"><b>Caveat:</b> Aviation, medicine and similar domains, not rent rolls.</p><p class="meta"><span class="lab h">Hypothesis</span>A proposal is trusted only after code agrees with it, and the check is visible.</p><p class="meta"><b>Source:</b> Parasuraman &amp; Manzey 2010, <i>Human Factors</i> 52(3):381–410, <a href="https://doi.org/10.1177/0018720810376055">10.1177/0018720810376055</a> (abstract)</p></article>
+<article class="f"><h3>Mixed initiative</h3><p>Combine automation with direct manipulation; model uncertainty about the person’s goals and ask rather than guess.</p><p class="meta"><span class="lab">Research finding</span><b>Strength:</b> practitioner: design principles, not an effect study</p><p class="meta"><b>Caveat:</b> Only the first two principles were read; the rest are not claimed.</p><p class="meta"><span class="lab h">Hypothesis</span>Ask only about what the rules cannot settle.</p><p class="meta"><b>Source:</b> Horvitz 1999, CHI ’99, <a href="https://doi.org/10.1145/302979.303030">10.1145/302979.303030</a> (principles 1 and 2 read)</p></article>
+<p class="meta f" style="font:400 11.5px/1.5 var(--mono)">Deliberately not used: vendor time-to-value benchmarks (no methodology), “uncertainty is worse than known pain” (not stated in the paper it is attributed to), and any effect size I could only find in secondary summaries.</p></div></details>
+  <details><summary>Mechanism: what a spreadsheet-first onboarding does<small>8 steps</small></summary><div class="body"><p class="meta f" style="font:400 11.5px/1.5 var(--mono)">From the public-safe notes in docs/research/soleira-public-safe.md. Everything labelled observed was read in the reference implementation by the investigator. No code, figures, thresholds, timings or customer data are reproduced here.</p><ul class="plain">
+<li><b>A proposed reading of the sheet is a plan, not a copy of the data.</b> <span class="meta">(observed in source)</span><br><span class="meta"><span class="lab d">In this exhibit</span>The table you see is the source. Nothing is rewritten.</span></li>
+<li><b>Deterministic checks can refuse the proposal against the source cells.</b> <span class="meta">(observed in source)</span><br><span class="meta"><span class="lab d">In this exhibit</span>Six checks per row are computed by this page from the cells. The “checks” column is that count.</span></li>
+<li><b>Questions come from rules, not from model confidence.</b> <span class="meta">(observed in source)</span><br><span class="meta"><span class="lab d">In this exhibit</span>A row is held when a check fails. There is no confidence score anywhere on this page.</span></li>
+<li><b>An empty field becomes one bulk question where one answer is safe; a wrong or ambiguous value is asked one row at a time.</b> <span class="meta">(observed in source)</span><br><span class="meta"><span class="lab d">In this exhibit</span>Question 1 is bulk (three empty fees). Questions 2 to 4 are single.</span></li>
+<li><b>Answers are an overlay; the original cell is never altered.</b> <span class="meta">(observed in source)</span><br><span class="meta"><span class="lab d">In this exhibit</span>The struck original stays in the DOM beside your answer. Undo reverses it.</span></li>
+<li><b>Likely duplicates and same-name-different-payout people are surfaced before anything is written.</b> <span class="meta">(observed in source)</span><br><span class="meta"><span class="lab d">In this exhibit</span>Questions 3 and 4. Here they are asked; the reference shows them as warnings.</span></li>
+<li><b>The first result is chosen by fixed rules from the strongest evidence.</b> <span class="meta">(observed in source; analogy only)</span><br><span class="meta"><span class="lab d">In this exhibit</span>Here rows emerge by checks passed. This is not the reference’s scene logic.</span></li>
+<li><b>Creating an account takes ownership of the anonymous work in one step.</b> <span class="meta">(observed in source)</span><br><span class="meta"><span class="lab d">In this exhibit</span>Simulated. No account, storage or network exists in this exhibit.</span></li>
+</ul></div></details>
+  <details><summary>What this does not prove<small>limits</small></summary><div class="body"><ul class="plain">
+<li>Nothing here was measured on people. No claim about comprehension, speed, conversion, activation or retention follows from it.</li>
+<li>Certainty on this page is the share of six deterministic checks a row passes. It is not a model’s confidence, and the reference product does not show confidence either.</li>
+<li>One synthetic sheet of 18 rows. The totals are computed in your browser from that sheet and your answers: a model, not a measurement.</li>
+<li>Whether waiting visibly makes people trust a result more is a hypothesis I chose to dramatise. This exhibit cannot show it.</li>
+<li>Within a score band, the order rows emerge in is a fixed arbitrary stagger for visual rhythm. Only the band (how many checks pass) is meaningful.</li>
+<li>The handoff is a simulation. No upload, account, network request or analytics exists on this page.</li>
+<li>The darkroom is my metaphor. A different metaphor might communicate the same mechanism better; this one was not tested against another.</li>
+<li>Independently authored. No product code, screenshots, copy, data, figures or thresholds from the reference were used.</li>
+</ul></div></details>
+</div></dialog>
+<script type="application/json" id="i18n">{"ui":{"toLight":"Light","toDark":"Dark","toLightA":"Switch to light theme","toDarkA":"Switch to dark theme","askRow":"Ask about {unit}","qOf":"Question {i} of {n}","status":"{n} of {t} rows read","statusReady":"{n} read, {h} held for a question","valuetext":"{p} percent developed, {n} of {t} rows read","undo":"Undo","empty":"empty","originalWas":"original cell was","you":"you","line":"{l} leases · {k} payout keys · {o} owners","foot":"A model, computed in your browser from this synthetic sheet and your {a} answers. The original cells are unchanged.","leases":"{l} leases","keys":"{k} keys","fixedText":"In a real flow, this table and your {a} answers would now belong to an account. Here nothing was created, sent or stored."},"q":{"fee":{"kind":"bulk","short":"Empty fees","prompt":"{n} rows have no fee ({units}). One answer can safely fill all of them.","why":"Failed check: fee reads one way. The cell is empty.","cell":"fee: empty","opts":[{"id":"8","label":"8% (as the other {m} rows)","short":"8% on all"},{"id":"10","label":"10%","short":"10% on all"},{"id":"none","label":"Leave them empty","short":"left empty"}],"marks":{"8":"8%","10":"10%","none":"—"}},"ambig":{"kind":"one at a time","short":"“0,08”","prompt":"{unit} says “0,08”. Is that 8% or 0.08%?","why":"Failed check: fee reads one way. “0,08” fits both readings.","cell":"fee: “{fee}”","opts":[{"id":"8","label":"8%","short":"8%"},{"id":"0.08","label":"0.08%","short":"0.08%"}],"marks":{"8":"8%","0.08":"0.08%"}},"okafor":{"kind":"one at a time","short":"Two payout keys","prompt":"“J. Okafor” has two payout keys: {k1} on {u1}, {k2} on {u2}. One person or two?","why":"Failed check: a payout key belongs to one owner. Same name, different destination.","cell":"payout key {key}","opts":[{"id":"same","label":"One person: pay through {k1}","short":"one person"},{"id":"two","label":"Two people: keep both keys","short":"two people"}],"marks":{"same":"{k1}"}},"dup":{"kind":"one at a time","short":"Repeated unit","prompt":"“{unit}” looks like A-102 again, with the same owner and rent. Same lease or two?","why":"Failed checks: unit id pattern, and not a repeat.","cell":"unit “{unit}”","opts":[{"id":"once","label":"Same lease: count it once","short":"counted once"},{"id":"both","label":"Two leases: count both","short":"counted twice"}],"marks":{}}}}</script>
+<script src="./darkroom-gl.js"></script>
+<script src="./darkroom.js"></script>
+</body></html>
