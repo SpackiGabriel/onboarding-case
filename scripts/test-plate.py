@@ -128,7 +128,7 @@ try:
             check(t_ans['dt'] < 100 and t_ans['tag'] == 1 and t_ans['ans'] == '8', f'{tag} rule 7: answer acknowledged synchronously {t_ans}')
             until(pg, '!document.querySelector(".tags button")?.disabled')
             idle_ok(en['doubts']['fee']['result']['8'], 'fee answered')
-            check(pg.evaluate('document.querySelector(".tags button").getAttribute("aria-label")').startswith(en['doubts']['fee']['undo']), f'{tag} rule 9: undo is named for its referent')
+            check(en['doubts']['fee']['undo'] in pg.evaluate('document.querySelector(".tags button").getAttribute("aria-label")') and 'undo' in pg.evaluate('document.querySelector(".tags button").textContent'), f'{tag} rule 9: undo is named for its referent and visible')
             pg.locator('.tags button').first.click()
             check(pg.evaluate('__plate.overlay()') == before, f'{tag} rule 7: undo restores byte-identical overlay state')
             check(en['live']['undone'] in text(), f'{tag} undo echoed in persistent text')
@@ -156,7 +156,7 @@ try:
             pg.locator('#opts button').first.click()
             # the answer: one sentence and one number, labelled model
             until(pg, '!document.querySelector("#answer").hidden')
-            idle_ok(en['answer']['model'], 'answer')
+            idle_ok('Checked 15', 'answer')
             check(pg.evaluate('document.querySelector("#ans-num").textContent') == '14,495', f'{tag} answer number computed from the model')
             check(pg.evaluate('document.querySelectorAll("#doubt:not([hidden])").length') == 0, f'{tag} no doubt open once answered')
             # engine room: ledger computed from the model, source cells aligned under the sand
@@ -185,7 +185,7 @@ try:
                 check(a == c, f'{tag} rule 6: reduced motion plate is byte-identical 0.8 s apart')
             else:
                 import time; time.sleep(10)   # the one fixed idle wait: nothing may fade, advance or reset on its own
-                check(en['handoff']['kept'] in text() and en['answer']['model'] in text() and pg.evaluate('__plate.S.answers.owner') == 'one', f'{tag} rule 6: key text still present after 10 s idle')
+                check(en['handoff']['kept'] in text() and 'Checked 15' in text() and pg.evaluate('__plate.S.answers.owner') == 'one', f'{tag} rule 6: key text still present after 10 s idle')
             check(not errs, f'{tag} console clean {errs[:3]}')
             ctx.close()
 
@@ -210,7 +210,8 @@ try:
             else: flat.append(str(o))
         walk(COPY['pt'])
         known = set(flat)
-        stray = [l for l in lines if l not in known and not re.fullmatch(r'[\d\s.,#:A-Z-]+|\d+|Frequency \d+|Frequência \d+|Unit #|owner name|payout_key|Rent/mo|Fee|due day|PK-\d+|[A-Z]\d+|[A-Z]\. [A-Z][a-z]+', l) and not any(l == k.replace('{n}', '6') for k in known)]
+        rx = [re.compile('^' + re.sub(r'\\\{\w+\\\}', '.+', re.escape(k)) + '$') for k in flat if '{' in k]
+        stray = [l for l in lines if l not in known and not any(r.match(l) for r in rx) and not re.fullmatch(r'[\d\s.,#:A-Z-]+|\d+|Frequency \d+|Frequência \d+|Unit #|owner name|payout_key|Rent/mo|Fee|due day|PK-\d+|[A-Z]\d+|[A-Z]\. [A-Z][a-z]+', l) and not any(l == k.replace('{n}', '6') for k in known)]
         check(not stray, f'PT page shows only copy.json strings, stray: {stray[:5]}')
         ctx.close()
         browser.close()

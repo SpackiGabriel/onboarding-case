@@ -49,7 +49,7 @@ let L = { W: 1, H: 1, sx: 0, sy: 0, sw: 1, sh: 1 }, G = geom(L), narrow = false,
 const els = {
   title: $('#title'), sheetwrap: $('#sheetwrap'), sheet: $('#sheet'), mCols: $('#m-cols'), mRows: $('#m-rows'), mOwn: $('#m-own'),
   draw: $('#draw'), eng: $('#eng'), ring: $('#ring'), leader: $('#leader'), xmark: $('#xmark'),
-  doubt: $('#doubt'), q: $('#doubt-q'), opts: $('#opts'), tags: $('#tags'), answer: $('#answer'), account: $('#account'), ledger: $('#ledger'),
+  mnote: $('#mnote'), doubt: $('#doubt'), q: $('#doubt-q'), opts: $('#opts'), tags: $('#tags'), answer: $('#answer'), account: $('#account'), ledger: $('#ledger'),
   status: $('#status'), dial: $('#dial'), track: $('#track'), knob: $('#knob'), freq: $('#freq'), hz: $('#hz'), notches: $('#notches')
 };
 const live = Object.assign(document.createElement('p'), { className: 'sr', id: 'live' });
@@ -68,7 +68,7 @@ function applyCopy() {
   $('#b-more').setAttribute('aria-label', [t('masthead.github'), t('masthead.investigation'), t('masthead.lang'), t('masthead.theme_light'), t('masthead.sound_on')].join(', '));
   els.title.textContent = t('title'); $('.sheet caption').textContent = t('table_caption');
   $('#freq-d').textContent = t('dial_aria'); $('.dlab span').textContent = t('dial_label');
-  $('#ans-model').textContent = t('answer.model'); $('#a-engine').textContent = t('masthead.engine');
+  $('#a-engine').textContent = t('masthead.engine');
   $('#h-keep').textContent = t('handoff.keep'); $('#h-no').textContent = t('handoff.cancel');
   $('#led-h').textContent = t('engine_room.title'); $('#led-tag').textContent = t('evidence.demonstration'); $('#led-close').textContent = t('engine_room.close');
   $('#acc-tag').textContent = t('evidence.simulated');
@@ -109,14 +109,14 @@ function computeL() {
   const bottom = 132;
   let sx, sy, sw, sh;
   if (wide) {
-    sx = Math.round(W * (eng ? 0.04 : 0.05)); sy = MAST + (eng ? 46 : 30);
-    sw = Math.round(Math.min(W * (eng ? 0.54 : 0.64), W - sx - (eng ? 500 : 360))); sh = eng ? H - sy - 70 : H - sy - bottom;
+    sy = MAST + (eng ? 60 : 34);
+    if (eng) { sx = Math.round(W * 0.04); sw = Math.round(Math.min(W * 0.54, W - sx - 500)); sh = H - sy - 70; }
+    else { sw = Math.round(Math.min(W * 0.7, 1180)); sx = Math.round((W - sw) / 2); sh = H - sy - bottom; }
   } else {
-    sx = Math.round(pad); sw = W - sx - 26; sy = MAST + (vlab ? 86 : 44); sh = H - sy - bottom;
-    if (eng) { sy = MAST + 52; sh = Math.round((H - MAST) * 0.34); }
-    else if (openDoubt() && !allAnswered()) sh = Math.max(204, sh - doubtH - 32);
+    sx = Math.round(pad); sw = W - sx - 34; sy = MAST + (vlab ? 100 : 44); sh = H - sy - bottom;
+    if (openDoubt() && !allAnswered()) sh = Math.max(204, sh - doubtH - 32);
   }
-  L = { W, H, sx, sy, sw, sh, pad };
+  L = { W, H, sx, sy, sw, sh, pad, stw: wide ? Math.round(Math.min(190, (W - sw) / 2 - 8)) : 24 };
   G = geom(L);
 }
 function placeStatic() {
@@ -138,35 +138,44 @@ function placeOwn() {
   names.forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * xs[i]).toFixed(1)); li.style.setProperty('--y', hy.toFixed(1)); });
   keys.forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * own[i]).toFixed(1)); li.style.setProperty('--y', (hy + 22).toFixed(1)); li.classList.toggle('on', S.rev.own >= 1 && sp > 0.55 && !vlab); li.style.setProperty('--o', 1); });
 }
+const DBOX = 340;
+function doubtGeom() {
+  const k = openDoubt(); if (!k) return null;
+  const cells = DOUBTS[k].cells.map(([c, r]) => cellPx(c, r));
+  let x = cells[0].x; if (k === 'owner') x = L.sx + L.sw * ownLines(S.f, S.merge)[1];
+  const y0 = cells[0].y, y1 = cells[cells.length - 1].y, cy = (y0 + y1) / 2, r = 22;
+  const right = x + 84 + DBOX < L.W - L.pad, left = right ? x + 84 : x - 84 - DBOX;
+  const top = Math.min(Math.max(MAST + 30, cy - doubtH / 2), L.H - 150 - doubtH);
+  return { k, x, y0, y1, cy, r, left, right, top, side: right };
+}
 function placeDoubt() {
-  const k = openDoubt(); if (!k || S.engine) return;
-  const cells = DOUBTS[k].cells.map(([c, r]) => cellPx(c, r)); const cy = (cells[0].y + cells[cells.length - 1].y) / 2;
-  if (!narrow) {
-    const x0 = L.sx + L.sw + 44, w = L.W - x0 - L.pad;
-    els.doubt.style.setProperty('--dx', x0); els.doubt.style.setProperty('--dw', w);
-    els.doubt.style.setProperty('--dy', Math.round(Math.min(Math.max(MAST + 40, cy - doubtH / 2), L.H - 120 - doubtH)));
-  } else {
-    els.doubt.style.setProperty('--dy', Math.round(L.H - 150 - doubtH));
-  }
+  const g = doubtGeom(); if (!g || S.engine) return;
+  const d = els.doubt.style;
+  if (!narrow) { d.setProperty('--dx', g.left); d.setProperty('--dw', DBOX); d.setProperty('--dy', Math.round(g.top)); }
+  else d.setProperty('--dy', Math.round(L.H - 160 - doubtH));
 }
 function placeAnswer() {
   const a = els.answer; if (a.hidden) return;
-  if (!narrow) { a.style.setProperty('--ax', L.sx + 8); a.style.setProperty('--aw', Math.min(520, L.sw)); a.style.setProperty('--ay', Math.max(MAST + 40, L.H - 150 - a.offsetHeight)); }
-  else { a.style.setProperty('--ax', L.pad); a.style.setProperty('--aw', L.W - L.pad * 2); a.style.setProperty('--ay', Math.max(MAST + 20, L.H - 128 - a.offsetHeight)); }
-  const ac = els.account;
-  if (!ac.hidden) { if (!narrow) { ac.style.left = (L.sx + L.sw + 44 + 14) + 'px'; ac.style.top = (MAST + 40) + 'px'; ac.style.right = 'auto'; ac.style.width = Math.min(280, L.W - (L.sx + L.sw + 44 + 14) - L.pad) + 'px'; } else { ac.style.left = L.pad + 'px'; ac.style.top = Math.max(MAST + 20, L.H - 128 - a.offsetHeight - ac.offsetHeight - 14) + 'px'; ac.style.right = 'auto'; ac.style.width = (L.W - L.pad * 2) + 'px'; } }
+  const h = a.offsetHeight;
+  if (!narrow) { a.style.setProperty('--ax', L.sx + 8); a.style.setProperty('--aw', Math.min(520, L.sw)); a.style.setProperty('--ay', Math.max(MAST + 40, L.H - 150 - h)); }
+  else { a.style.setProperty('--ax', L.pad); a.style.setProperty('--aw', L.W - L.pad * 2 - 28); a.style.setProperty('--ay', Math.max(MAST + 20, L.H - 150 - h)); }
+  root.style.setProperty('--stw', L.stw);
 }
 function placeTags() {
-  $$('li', els.tags).forEach(li => {
+  const items = $$('li', els.tags), dock = narrow && !els.answer.hidden;
+  items.forEach((li, i) => {
     const k = li.dataset.item, cells = DOUBTS[k].cells.map(([c, r]) => cellPx(c, r)), p = cells[Math.floor(cells.length / 2)];
     let x = p.x; if (k === 'owner') x = L.sx + L.sw * ownLines(S.f, S.merge)[1];
-    li.style.setProperty('--x', x.toFixed(1)); li.style.setProperty('--y', p.y.toFixed(1)); li.classList.toggle('flip', x > L.W * 0.7);
+    let y = Math.min(Math.max(p.y, MAST + 30), L.H - 150);
+    if (dock) { x = L.pad + 6; y = els.answer.offsetTop - 24 - (items.length - 1 - i) * 34; li.classList.remove('flip'); }
+    else { const w = $('button', li).offsetWidth || 90; li.classList.toggle('flip', x + 14 + w > L.W - (S.handoff === 'kept' ? L.stw + 8 : L.pad)); }
+    li.style.setProperty('--x', x.toFixed(1)); li.style.setProperty('--y', y.toFixed(1));
   });
 }
 function placeLedger() {
-  const e = els.ledger; if (e.hidden) return;
-  if (!narrow) { const x0 = L.sx + L.sw + Math.round(L.sw * 0.17) + 28; e.style.setProperty('--lx', x0); e.style.setProperty('--ly', L.sy - 10); e.style.setProperty('--lw', L.W - x0 - L.pad); e.style.setProperty('--lh', L.H - L.sy - 10); }
-  else { const y = L.sy + L.sh + 40; e.style.setProperty('--lx', L.pad); e.style.setProperty('--ly', y); e.style.setProperty('--lw', L.W - L.pad * 2); e.style.setProperty('--lh', L.H - y - 8); }
+  const e = els.ledger; if (e.hidden) return; requestAnimationFrame(moreCue);
+  if (!narrow) { const x0 = L.sx + L.sw + Math.round(L.sw * 0.17) + 28; e.style.setProperty('--lx', x0); e.style.setProperty('--ly', L.sy - 14); e.style.setProperty('--lw', L.W - x0 - L.pad); e.style.setProperty('--lh', L.H - L.sy + 4); }
+  else { const y = Math.round(els.sheetwrap.getBoundingClientRect().bottom + 14); e.style.setProperty('--lx', L.pad); e.style.setProperty('--ly', y); e.style.setProperty('--lw', L.W - L.pad * 2); e.style.setProperty('--lh', L.H - y - 8); }
 }
 
 // ---------- svg overlay: ring, leader, engine drawing ----------
@@ -183,10 +192,10 @@ const cellRect = ref => { const { c, row } = parseRef(ref); return { x: L.sx + L
 let LED = ledger();
 function drawEngine() {
   const g = els.eng; g.textContent = '';
-  if (!S.engine) { showSvg(g, false); return; }
+  if (!S.engine || narrow) { showSvg(g, false); return; }
   showSvg(g, true);
   LETTERS.forEach((l, i) => g.append(svg('text', { x: L.sx + L.sw * COL_C[i], y: L.sy - 8, 'text-anchor': 'middle' }, l)));
-  g.append(svg('text', { x: L.sx + L.sw, y: L.sy - 24, 'text-anchor': 'end' }, t('engine_room.source_cells') || ''));
+  g.append(svg('text', { x: L.sx + L.sw, y: L.sy + L.sh + 22, 'text-anchor': 'end' }, t('engine_room.source_cells') || ''));
   for (const a of LED.asked) for (const tok of a.cells.split(' ')) for (const ref of expandCells(tok)) { const r = cellRect(ref); g.append(svg('rect', { class: 'cell', x: r.x + 1, y: r.y + 1, width: r.w - 2, height: r.h - 2 })); }
   for (const m of LED.merged) { const r = cellRect('A' + m.row); const y = r.y + r.h / 2; g.append(svg('line', { class: 'hatch', x1: L.sx, x2: L.sx + L.sw, y1: y, y2: y })); }
   if (!narrow && LED.refused.length) {
@@ -205,9 +214,9 @@ function drawDoubtRing() {
   const y0 = cells[0].y, y1 = cells[cells.length - 1].y, r = 22;
   showSvg(ring, true); showSvg(lead, true);
   ring.setAttribute('x', x - r); ring.setAttribute('y', y0 - r); ring.setAttribute('width', r * 2); ring.setAttribute('height', y1 - y0 + r * 2); ring.setAttribute('rx', r); ring.style.opacity = vis;
-  let d;
-  if (!narrow) { const bx = L.sx + L.sw + 44, cy = (y0 + y1) / 2, top = Math.min(Math.max(MAST + 40, cy - doubtH / 2), L.H - 120 - doubtH), my = Math.min(Math.max(cy, top + 20), top + doubtH - 20); d = `M${x + r},${cy} L${bx - 22},${cy} L${bx - 22},${my} L${bx - 8},${my}`; }
-  else { const by = L.H - 150 - doubtH - 6; d = `M${x},${y1 + r} L${x},${by}`; }
+  const g = doubtGeom(); let d;
+  if (!narrow) { const bx = g.side ? g.left - 14 : g.left + DBOX + 14, x0 = g.side ? x + r : x - r; d = `M${x0},${g.cy} L${bx},${g.cy}`; }
+  else { const by = L.H - 160 - doubtH - 6; d = `M${x},${y1 + r} L${x},${by}`; }
   lead.setAttribute('d', d); lead.style.opacity = vis;
 }
 const xmark = els.xmark;
@@ -238,7 +247,7 @@ function renderDoubt() {
     b.addEventListener('click', () => answer(k, o)); els.opts.append(b);
   }
   els.doubt.setAttribute('aria-labelledby', 'doubt-q'); els.doubt.hidden = false;
-  doubtH = els.doubt.offsetHeight || 150;
+  placeDoubt(); doubtH = els.doubt.offsetHeight || 150; if (narrow) relayout(); else placeDoubt();
   intro(els.q, els.opts);
   say(t('live.doubt', { prompt: d.prompt }));
 }
@@ -268,29 +277,31 @@ function renderTags(newKey) {
     const v = S.answers[k]; if (!v) continue;
     const li = document.createElement('li'); li.dataset.item = k;
     const b = document.createElement('button'); b.type = 'button';
-    const lab = C.doubts[k].options[v]; b.textContent = lab; b.setAttribute('aria-label', `${C.doubts[k].undo}: ${lab}`); b.title = C.doubts[k].undo;
+    const lab = C.doubts[k].options[v], chip = t('undo_chip', { answer: lab });
+    b.textContent = chip; b.setAttribute('aria-label', `${chip}. ${C.doubts[k].undo}`);
     b.addEventListener('click', () => undo(k)); li.append(b); els.tags.append(li);
     if (k === newKey) intro(li);
   }
   placeTags();
 }
+function premiseText() { return t('result_line', { asked: LED.asked.length, checked: LED.checks.n }); }
 function renderAnswer() {
   const show = allAnswered() && !S.engine; const was = !els.answer.hidden;
-  els.answer.hidden = !show; els.account.hidden = !(show && S.handoff === 'kept');
+  els.answer.hidden = !show; const kept = show && S.handoff === 'kept'; els.account.hidden = !kept;
   if (!show) { S.accT = 0; return; }
   const r = reading(S.answers);
   const tpl = C.answer.template.split('{rent}'), fill = s => s.replace('{owners}', r.owners).replace('{units}', r.units).replace('{fee}', nf.format(r.fee));
   $('#ans-pre').textContent = fill(tpl[0]); $('#ans-num').textContent = nf.format(r.rent); $('#ans-post').textContent = fill(tpl[1] || '');
-  $('#offer').hidden = S.handoff === 'kept';
-  $('#offer-t').hidden = S.handoff === 'declined'; $('#offer-t').textContent = t('handoff.line', { n: nAnswered() });
+  $('#premise-t').textContent = premiseText();
+  const off = $('#offer'); off.dataset.kept = kept ? '1' : '0';
   $('#h-no').hidden = S.handoff === 'declined';
-  if (!was) intro(els.answer, $('#ans-num'), $('#ans-model'));
-  if (S.handoff === 'kept') { $('#acc-t').textContent = t('handoff.kept'); S.accT = 1; } else S.accT = 0;
-  placeAnswer();
+  if (!was) intro(els.answer, $('#ans-num'), $('#premise-t'));
+  if (kept) { $('#acc-t').textContent = t('handoff.kept'); S.accT = 1; } else S.accT = 0;
+  placeAnswer(); placeTags();
 }
 $('#h-keep').addEventListener('click', () => {
   S.handoff = 'kept'; S.msg = null; S.dom = -2;
-  renderAnswer(); intro(els.account, $('#acc-tag')); els.freq.focus({ preventScroll: true });
+  els.account.classList.add('pre'); renderAnswer(); intro(els.account, $('#acc-tag')); els.freq.focus({ preventScroll: true }); requestAnimationFrame(() => requestAnimationFrame(() => els.account.classList.remove('pre')));
 });
 $('#h-no').addEventListener('click', () => { S.handoff = 'declined'; renderAnswer(); $('#h-keep').focus({ preventScroll: true }); });
 $('#a-engine').addEventListener('click', () => openEngine($('#a-engine')));
@@ -303,7 +314,7 @@ function openEngine(from) {
   renderLedger(); els.ledger.hidden = false; intro(els.ledger, els.sheetwrap, els.eng);
   els.doubt.hidden = true; els.answer.hidden = true; els.account.hidden = true;
   setStatus(t('live.engine_open')); say(t('live.engine_open'));
-  relayout(); els.ledger.focus({ preventScroll: true });
+  relayout(); els.ledger.focus({ preventScroll: true }); moreCue();
   if (reduced) requestSettle();
 }
 function closeEngine() {
@@ -321,10 +332,11 @@ $('#led-close').addEventListener('click', closeEngine);
 function renderLedger() {
   LED = ledger();
   const ul = $('#tally'); ul.textContent = '';
-  const kinds = [['checks', LED.checks.n, LED.checks.steps.map(s => ({ step: s.step, n: s.n, cells: s.cells.join(' ') }))],
-    ['refused', LED.refused.length, LED.refused.map(r => ({ step: r.step, n: 1, cells: r.cells, note: r.reason }))],
-    ['merged', LED.merged.length, LED.merged.map(m => ({ step: m.step, n: 1, cells: m.cells, note: '= ' + m.of }))],
-    ['asked', LED.asked.length, LED.asked.map(a => ({ step: a.step, n: 1, cells: a.cells }))]];
+  const lab = (step, vars = {}, asked = false) => t((asked ? 'engine_room.steps_asked.' : 'engine_room.steps.') + step, vars) || step;
+  const kinds = [['checks', LED.checks.n, LED.checks.steps.map(s => ({ step: s.step, n: s.n, cells: s.cells.join(' '), label: lab(s.step) }))],
+    ['refused', LED.refused.length, LED.refused.map(r => ({ step: r.step, n: 1, cells: r.cells, note: r.reason, label: lab(r.step, { cell: r.cells }) }))],
+    ['merged', LED.merged.length, LED.merged.map(m => ({ step: m.step, n: 1, cells: m.cells, note: m.of, label: lab(m.step, { row: 'A' + m.row, of: 'A' + m.of.match(/\d+/)[0] }) }))],
+    ['asked', LED.asked.length, LED.asked.map(a => ({ step: a.step, n: 1, cells: a.cells, label: lab(a.step, {}, true) }))]];
   for (const [kind, n, list] of kinds) {
     const li = document.createElement('li'); li.dataset.k = kind;
     const line = document.createElement('div'); line.className = 'ln';
@@ -335,18 +347,20 @@ function renderLedger() {
       const i = document.createElement('li'), btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
       btn.dataset.cells = s.cells;
       btn.innerHTML = '<span class="s"></span><span class="c"></span><span class="k"></span>';
-      $('.s', btn).textContent = s.step + (s.n > 1 ? ' ×' + s.n : ''); $('.c', btn).textContent = s.cells; $('.k', btn).textContent = s.note || '';
-      if (!s.note) $('.k', btn).remove();
-      btn.setAttribute('aria-label', `${s.step} ${s.cells}`);
+      $('.s', btn).textContent = s.label + (s.n > 1 ? ' ×' + s.n : ''); $('.c', btn).textContent = s.cells; $('.k', btn).textContent = s.step + (s.note ? ' · ' + s.note : '');
+      btn.setAttribute('aria-label', `${s.label} ${s.cells}`);
       btn.addEventListener('click', () => { const on = btn.getAttribute('aria-pressed') !== 'true'; $$('.steps button', ul).forEach(x => x.setAttribute('aria-pressed', 'false')); $$('.hl').forEach(e => e.classList.remove('hl')); btn.setAttribute('aria-pressed', String(on)); if (on) for (const tok of s.cells.split(' ')) for (const r of expandCells(tok)) $(`[data-ref="${r}"]`, els.sheet)?.classList.add('hl'); });
       i.append(btn); sl.append(i);
     }
     li.append(sl); ul.append(li);
   }
-  $$('.sheet td').forEach(td => td.classList.remove('ask'));
-  for (const a of LED.asked) for (const tok of a.cells.split(' ')) for (const r of expandCells(tok)) $(`td[data-ref="${r}"]`, els.sheet)?.classList.add('ask');
+  $$('.sheet tr').forEach(tr => tr.classList.remove('flag')); $$('.sheet td').forEach(td => td.classList.remove('ask'));
+  for (const m of LED.merged) $(`.sheet tr[data-row="${m.row}"]`)?.classList.add('flag');
+  for (const a of LED.asked) for (const tok of a.cells.split(' ')) for (const r of expandCells(tok)) { const td = $(`td[data-ref="${r}"]`, els.sheet); td?.classList.add('ask'); td?.parentElement.classList.add('flag'); }
 }
 
+function moreCue() { const e = els.ledger; e.dataset.more = (!e.hidden && e.scrollTop + e.clientHeight < e.scrollHeight - 6) ? '1' : '0'; }
+els.ledger.addEventListener('scroll', moreCue);
 // ---------- the dial: inertia, magnetic detents, direct manipulation ----------
 const SNAP = 11;
 const active = () => KEYS.filter(k => !(k === 'decoy' && S.seenDecoy));
@@ -437,23 +451,23 @@ function syncParams() {
   params.g = S.g; params.acc = S.acc; params.out = S.out; params.inA = 1 - 0.45 * S.g; params.kick = 1 - 0.5 * S.g;
   const sp = ownLines(f, S.merge); params.own = sp.map(G.X);
   params.cols = G.colX; params.rows = G.rowY; params.colE = G.colE; params.rowE = G.rowE;
-  params.rule = [G.topY, G.leftX, G.barY, (L.sx + L.sw + (narrow ? 14 : 44)) / L.W]; params.rect = G.rect;
+  params.rule = [G.topY, G.leftX, G.barY, (L.W - L.stw + 2) / L.W]; params.rect = G.rect;
   params.mix = [L.sw / (L.sw + 6 * L.sh), L.sh / (L.sh + 11 * L.sw), L.sw / (L.sw + 6 * L.sh), 8 * L.sh / (8 * L.sh + 13 * L.sw)];
   // hot cells: unsettled grains. Only the open doubt is bright; pending ones are quieter and inert.
   const open = S.engine ? null : openDoubt();
   const present = { fee: Math.min(1, params.w[0] * 1.4), due: Math.min(1, params.w[2] * 1.4), owner: Math.min(1, params.w[3] * 1.4) };
-  const hot = [];
+  const hot = []; const hs = narrow ? 0.62 : 1;
   const target = { fee: 0, due: 0, owner: 0 };
   for (const k of DOUBT_KEYS) {
     if (S.answers[k]) target[k] = 0; else if (S.found[DOUBTS[k].needs] || (k === 'fee' && false)) target[k] = k === open ? 1 : 0.4; else target[k] = 0;
     S.hotAmp[k] = reduced ? target[k] : S.hotAmp[k] + (target[k] - S.hotAmp[k]) * 0.2; if (Math.abs(S.hotAmp[k] - target[k]) < 0.004) S.hotAmp[k] = target[k];
   }
   const cx = (c, r, k) => [G.colX[c], G.rowY[r]];
-  const o = (k) => (k === open ? 1 : 0);
-  const [fc, fr] = FEE_CELL; hot.push([G.colX[fc], G.rowY[fr], S.hotAmp.fee * present.fee, o('fee') * present.fee]);
-  DOUBTS.due.cells.forEach(([c, r], i) => hot.push([G.colX[c], G.rowY[r], S.hotAmp.due * present.due, o('due') * present.due]));
+  const o = (k) => (k === open && !els.doubt.hidden && shownDoubt === k ? 1 : 0);
+  const [fc, fr] = FEE_CELL; hot.push([G.colX[fc], G.rowY[fr], S.hotAmp.fee * present.fee * hs, o('fee') * present.fee]);
+  DOUBTS.due.cells.forEach(([c, r], i) => hot.push([G.colX[c], G.rowY[r], S.hotAmp.due * present.due * hs, o('due') * present.due]));
   const ox = G.colX[2] * (1 - params.w[3]) + params.own[1] * params.w[3];
-  hot.push([ox, G.rowY[2], S.hotAmp.owner * present.owner, o('owner') * present.owner]);
+  hot.push([ox, G.rowY[2], S.hotAmp.owner * present.owner * hs, o('owner') * present.owner]);
   params.hot = hot;
   params.quiet = S.quiet; if (!S.touched && !S.found.columns) params.quiet = 1;
   // pointer
@@ -527,10 +541,38 @@ let titleSmall = false;
 function placeTitle() {
   const tt = els.title; tt.style.transform = 'none';
   const r = tt.getBoundingClientRect(), fs = parseFloat(getComputedStyle(tt).fontSize);
-  if (titleSmall) { const s = 19 / fs; tt.style.transform = `translate(${L.pad}px,${MAST + 12}px) scale(${s.toFixed(4)})`; }
+  if (titleSmall) { if (L.W < 700) tt.style.whiteSpace = 'nowrap'; const s = 19 / fs; tt.style.transform = `translate(${L.pad}px,${MAST + 12}px) scale(${s.toFixed(4)})`; }
   else { const x = Math.round(Math.max(L.pad, (L.W - r.width) / 2)), y = Math.round(Math.max(MAST + 16, L.H * 0.44 - r.height / 2)); tt.style.transform = `translate(${x}px,${y}px)`; }
 }
 
+// ---------- clearing halos: sand parts around type ----------
+function updateMasks() {
+  const out = []; const add = (r, pad = 8) => { if (r && r.width > 2 && r.height > 2 && out.length < 16) out.push([(r.left - pad) / L.W, (r.top - pad) / L.H, (r.right + pad) / L.W, (r.bottom + pad) / L.H]); };
+  const el = e => (e && !e.hidden ? e.getBoundingClientRect() : null);
+  if (S.engine) { add(el(els.ledger), 4); }
+  else {
+    add(el(els.doubt)); add(el(els.answer)); add(el(els.account), 0); add(el(els.mnote));
+    const sr = document.createRange(); sr.selectNodeContents(els.status); const st = sr.getBoundingClientRect(); if (els.status.textContent) add(st, 10);
+    add(els.track.getBoundingClientRect(), 4);
+    $$('li button', els.tags).forEach(b => add(b.getBoundingClientRect(), 4));
+  }
+  const m = new Array(64).fill(0); out.forEach((r, i) => { m[i * 4] = r[0]; m[i * 4 + 1] = r[1]; m[i * 4 + 2] = r[2]; m[i * 4 + 3] = r[3]; });
+  params.masks = m;
+}
+// the silent beat made visible: the repeated row is struck, with a caption at the row
+const strike = svg('g', { id: 'strike', class: 'strike', hidden: '' }); strike.append(svg('line', {}), svg('path', {})); els.draw.append(strike);
+function mergeNote() { const m = LED.merged[0]; if (!m) return ''; return t('merge_caption', { row: 'A' + m.row, of: 'A' + m.of.match(/\d+/)[0] }); }
+function drawMerge() {
+  const m = LED.merged[0], vis = m && S.found.rows && !S.engine ? smooth(0.5, 0.85, params.w[2]) : 0, note = els.mnote;
+  if (vis < 0.05) { showSvg(strike, false); note.hidden = true; return; }
+  const i = m.row - 2, y = L.sy + L.sh * (i + 1.5) / NROW, x0 = L.sx + L.sw * COL_EDGE[1], x1 = L.sx + L.sw, rh = L.sh / NROW;
+  showSvg(strike, true); strike.style.opacity = vis;
+  const [ln, pa] = strike.children; ln.setAttribute('x1', x0); ln.setAttribute('x2', x1); ln.setAttribute('y1', y); ln.setAttribute('y2', y);
+  pa.setAttribute('d', `M${x0 - 8},${y - rh} h-8 v${rh} h8`);
+  const first = note.hidden; note.hidden = false; note.textContent = mergeNote(); note.style.opacity = vis;
+  note.style.setProperty('--mx', Math.round(x0 + 14)); note.style.setProperty('--my', Math.round(y - rh * 0.62 - 12));
+  if (first && !note.dataset.new) intro(note);
+}
 // ---------- the persistent echo ----------
 let lastStatus = '';
 function setStatus(txt) { if (txt !== lastStatus) { lastStatus = txt; els.status.textContent = txt; } }
@@ -551,7 +593,7 @@ function updateStatus() {
   if (S.dom === 0 && S.found.columns) txt = t('readout.columns', { n: checks().columns });
   else if (S.dom === 1 && S.found.decoy) txt = S.xOn ? t('decoy_refused', { n: 7 }) : t('live.noise');
   else if (S.dom === 2 && S.found.rows) txt = t('readout.rows', { n: checks().rows });
-  else if (S.dom === 3 && S.found.owners) txt = t('readout.owners', { n: S.answers.owner === 'one' ? checks().owners : checks().owners });
+  else if (S.dom === 3 && S.found.owners) txt = t('readout.owners', { names: checks().owners, keys: 6, n: checks().owners });
   else if (S.dom >= 0) txt = ''; // a structure is forming: nothing to say until it has settled
   else txt = anyFound ? t('live.noise') : t('first_screen_hint');
   setStatus(txt);
@@ -569,7 +611,7 @@ function frameDom(force) {
     [[els.mCols, vis[0]], [els.mRows, vis[1]], [els.mOwn, vis[2]]].forEach(([ol, v]) => { const o = S.engine ? 0 : v; ol.style.setProperty('--o', o.toFixed(2)); $$('li', ol).forEach(li => li.style.setProperty('--o', o.toFixed(2))); });
   }
   if (params.w[3] > 0.02 || S.merge > 0.01) { placeOwn(); }
-  drawDoubtRing(); drawX();
+  drawDoubtRing(); drawX(); drawMerge();
 }
 function renderKnobFrame() { renderKnob(); }
 
@@ -584,6 +626,7 @@ function loop(tm) {
   if (n) {
     sim.draw(params); frameN++; renderKnob(); frameDom(); updateStatus(); updateAudio();
     if (tm - lastMeasure >= 105) { lastMeasure = tm; measure(false); }
+    if (frameN % 6 === 0) updateMasks();
     if (!dragging && Math.abs(+els.freq.value - Math.round(S.raw)) > 1 && !drag) els.freq.value = Math.round(S.raw);
   }
   slow = slow * 0.95 + dt * 0.05;
@@ -599,12 +642,12 @@ function requestSettle() { if (settleQ) return; settleQ = requestAnimationFrame(
 function settle(steps = 420) {
   S.quietT = S.quietTarget(); for (const k of ['quiet', 'merge', 'acc', 'g', 'out']) S[k] = S[k.length ? k + 'T' : k];
   S.f = magnet(S.raw); S.vel = 0;
-  syncParams(); for (let i = 0; i < steps; i++) sim.step(params);
+  updateMasks(); syncParams(); for (let i = 0; i < steps; i++) sim.step(params);
   sim.draw(params); measure(true); renderKnob(); frameDom(true); updateStatus(); placeOwn(); drawDoubtRing(); drawX();
 }
 
 // ---------- resize / relayout ----------
-function relayout() { computeL(); placeStatic(); placeTitle(); if (reduced) requestSettle(); }
+function relayout() { computeL(); placeStatic(); placeTitle(); updateMasks(); if (reduced) requestSettle(); }
 function resize() {
   const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -659,7 +702,7 @@ if (reduced) {
   // still states: no autonomous motion. The first beat is shown settled and every later beat is reached by keys or buttons.
   S.raw = RES.columns.f; S.f = S.raw; els.freq.value = S.raw; els.dial.dataset.invite = '0'; settle(); settleTitle();
 } else {
-  placeTitle(); els.title.style.opacity = 1; start();
+  placeTitle(); start();
   // rule 10: the structure offers itself. If nobody has touched the handle, it tunes to the first resonance once.
   const offer = tm => { if (S.touched) return; if (tm - S.t0 < 550) { requestAnimationFrame(offer); return; } tuneTo(RES.columns.f, true); }; requestAnimationFrame(offer);
 }

@@ -8,8 +8,8 @@ const PI = Math.PI;
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 // px values are converted to S units per frame (see unitsFor)
-export const PHYS = { kickPx: 2.1, damp: 0.8, pull: 0.011, floor: 0.13, linePx: 12, hotPx: 33, ptrPx: 78, padPx: 14 };
-export const unitsFor = S => ({ kick: PHYS.kickPx / S, lineW: PHYS.linePx / S, hotR: PHYS.hotPx / S, ptrR: PHYS.ptrPx / S, pad: PHYS.padPx / S });
+export const PHYS = { kickPx: 2.1, damp: 0.8, pull: 0.011, floor: 0.13, linePx: 12, hotPx: 33, ptrPx: 78, padPx: 14, haloPx: 30 };
+export const unitsFor = S => ({ kick: PHYS.kickPx / S, lineW: PHYS.linePx / S, hotR: PHYS.hotPx / S, ptrR: PHYS.ptrPx / S, pad: PHYS.padPx / S, halo: PHYS.haloPx / S });
 
 function seedState(n) {
   const r = mulberry32(SEED), a = new Float32Array(n * 4);
@@ -23,7 +23,7 @@ export function makeParams() {
     cols: new Array(6).fill(0.5), rows: new Array(11).fill(0.5), own: new Array(6).fill(0.5), colE: new Array(8).fill(0.5), rowE: new Array(13).fill(0.5),
     rule: [0.1, 0.1, 0.3, 0.9], mix: [0.1, 0.1, 0.1, 0.5], acc: 0, rect: [0, 0, 1, 1],
     hot: [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], ptr: [0, 0, 0],
-    quiet: 1, out: 1, inA: 1, kick: 1, dark: true, px: 1.5
+    masks: new Array(64).fill(0), quiet: 1, out: 1, inA: 1, kick: 1, dark: true, px: 1.5
   };
 }
 
@@ -32,8 +32,8 @@ precision highp float;
 layout(location=0) in vec4 aState;
 uniform vec2 uA; uniform vec4 uW; uniform float uG;
 uniform float uCols[6]; uniform float uRows[11]; uniform float uOwn[6]; uniform float uColE[8]; uniform float uRowE[13];
-uniform vec4 uRule; uniform vec4 uMix; uniform float uAcc; uniform vec4 uRect; uniform vec4 uHot[5]; uniform vec3 uPtr;
-uniform uint uFrame; uniform float uF; uniform vec4 uPhys; uniform vec4 uPhys2;
+uniform vec4 uRule; uniform vec4 uMix; uniform float uAcc; uniform vec4 uRect; uniform vec4 uHot[5]; uniform vec3 uPtr; uniform vec4 uMask[16];
+uniform uint uFrame; uniform float uF; uniform vec4 uPhys; uniform vec4 uPhys2; uniform float uHotMask;
 out vec4 vState;
 const float PI = 3.14159265;
 float n6(float x, float a[6]) { float b = 9.0; for (int i = 0; i < 6; i++) { float d = a[i] - x; if (abs(d) < abs(b)) b = d; } return b; }
@@ -100,7 +100,10 @@ void main() {
   vec2 r = vec2(float(a & 0xffffu), float(b & 0xffffu)) / 32767.5 - 1.0;
   r = r * abs(r);
   float rt = float((b >> 8) & 0xffffu) / 32767.5 - 1.0;
-  vec2 dvS = pull * uPhys.z + r * Aval * uPhys.x + push + tan * rt * inR * uPhys.x * 1.7;
+  // sand parts around type: a soft clearing halo behind every text block
+  vec2 mpush = vec2(0.0);
+  for (int i = 0; i < 16; i++) { vec4 m = uMask[i]; if (m.z > m.x) { vec2 dd = vec2(max(max(m.x - p.x, p.x - m.z), 0.0), max(max(m.y - p.y, p.y - m.w), 0.0)) * A; float dm = length(dd); float fm2 = 1.0 - smoothstep(0.0, uHotMask, dm); if (fm2 > 0.0) { vec2 c = (p - vec2(0.5 * (m.x + m.z), 0.5 * (m.y + m.w))) * A; mpush += normalize(c + vec2(1e-5)) * fm2; } } }
+  vec2 dvS = mpush * uPhys.x * 3.2 + pull * uPhys.z + r * Aval * uPhys.x + push + tan * rt * inR * uPhys.x * 1.7;
   v = v * uPhys.y + dvS / A;
   p += v;
   if (p.x < 0.0 || p.x > 1.0) { p.x = clamp(p.x, 0.0, 1.0); v.x *= -0.4; }
@@ -114,7 +117,7 @@ const DRAW_VS = `#version 300 es
 precision highp float;
 layout(location=0) in vec4 aState;
 uniform float uPx; uniform vec2 uA; uniform vec4 uRect; uniform vec4 uHot[5]; uniform float uHotR;
-uniform float uQuiet; uniform float uOut; uniform float uIn; uniform vec3 uInk; uniform vec3 uRedC; uniform float uDark;
+uniform float uQuiet; uniform float uOut; uniform float uIn; uniform vec4 uMask[16]; uniform float uHalo; uniform vec3 uInk; uniform vec3 uRedC; uniform float uDark;
 out vec4 vC;
 void main() {
   vec2 p = aState.xy;
@@ -127,6 +130,9 @@ void main() {
   float red = smoothstep(0.22, 0.5, ring);
   float inside = step(uRect.x, p.x) * step(p.x, uRect.z) * step(uRect.y, p.y) * step(p.y, uRect.w);
   float dim = mix(uQuiet, 1.0, smoothstep(0.12, 0.55, ring)) * mix(uOut, uIn, inside);
+  float clear = 1.0;
+  for (int i = 0; i < 16; i++) { vec4 m = uMask[i]; if (m.z > m.x) { vec2 dd = vec2(max(max(m.x - p.x, p.x - m.z), 0.0), max(max(m.y - p.y, p.y - m.w), 0.0)) * uA; clear *= smoothstep(0.0, uHalo, length(dd)); } }
+  dim *= clear;
   gl_PointSize = uPx * (0.8 + 0.9 * rr) * mix(mix(1.25, 1.0, uDark), 1.35, red);
   vec3 col = mix(uInk, uRedC, red);
   float a = mix(0.42, 0.97, calm) * (0.64 + 0.36 * rr);
@@ -159,8 +165,8 @@ function createGL(canvas, count) {
   const up = program(gl, UPDATE_VS, UPDATE_FS, ['vState']);
   const dr = program(gl, DRAW_VS, DRAW_FS);
   const U = {}, D = {};
-  for (const n of ['uA', 'uW', 'uG', 'uCols', 'uRows', 'uOwn', 'uColE', 'uRowE', 'uRule', 'uMix', 'uAcc', 'uRect', 'uHot', 'uPtr', 'uFrame', 'uF', 'uPhys', 'uPhys2']) U[n] = gl.getUniformLocation(up, n);
-  for (const n of ['uPx', 'uA', 'uRect', 'uHot', 'uHotR', 'uQuiet', 'uOut', 'uIn', 'uInk', 'uRedC', 'uDark']) D[n] = gl.getUniformLocation(dr, n);
+  for (const n of ['uA', 'uW', 'uG', 'uCols', 'uRows', 'uOwn', 'uColE', 'uRowE', 'uRule', 'uMix', 'uAcc', 'uRect', 'uHot', 'uPtr', 'uFrame', 'uF', 'uPhys', 'uPhys2', 'uMask', 'uHotMask']) U[n] = gl.getUniformLocation(up, n);
+  for (const n of ['uPx', 'uA', 'uRect', 'uHot', 'uHotR', 'uQuiet', 'uOut', 'uIn', 'uMask', 'uHalo', 'uInk', 'uRedC', 'uDark']) D[n] = gl.getUniformLocation(dr, n);
   const data = seedState(count);
   const bufs = [gl.createBuffer(), gl.createBuffer()], vaos = [gl.createVertexArray(), gl.createVertexArray()], tfs = [gl.createTransformFeedback(), gl.createTransformFeedback()];
   bufs.forEach((b, i) => {
@@ -182,7 +188,7 @@ function createGL(canvas, count) {
       gl.uniform4f(U.uRule, ...p.rule); gl.uniform4f(U.uMix, ...p.mix); gl.uniform1f(U.uAcc, p.acc); gl.uniform4f(U.uRect, ...p.rect);
       gl.uniform4fv(U.uHot, F32(p.hot.flat())); gl.uniform3f(U.uPtr, ...p.ptr);
       gl.uniform1ui(U.uFrame, frame++ >>> 0); gl.uniform1f(U.uF, p.f);
-      gl.uniform4f(U.uPhys, u.kick * p.kick, PHYS.damp, PHYS.pull, PHYS.floor); gl.uniform4f(U.uPhys2, u.lineW, u.hotR, u.ptrR, u.pad);
+      gl.uniform4f(U.uPhys, u.kick * p.kick, PHYS.damp, PHYS.pull, PHYS.floor); gl.uniform4f(U.uPhys2, u.lineW, u.hotR, u.ptrR, u.pad); gl.uniform4fv(U.uMask, F32(p.masks)); gl.uniform1f(U.uHotMask, u.halo);
       gl.enable(gl.RASTERIZER_DISCARD);
       gl.bindVertexArray(vaos[cur]); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tfs[1 - cur]);
       gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, n); gl.endTransformFeedback();
@@ -194,7 +200,7 @@ function createGL(canvas, count) {
       const u = unitsFor(p.S), ink = INK(p.dark), red = RED(p.dark);
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(dr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.uniform1f(D.uPx, p.px); gl.uniform2f(D.uA, p.A[0], p.A[1]); gl.uniform4f(D.uRect, ...p.rect); gl.uniform4fv(D.uHot, F32(p.hot.flat())); gl.uniform1f(D.uHotR, u.hotR);
+      gl.uniform1f(D.uPx, p.px); gl.uniform2f(D.uA, p.A[0], p.A[1]); gl.uniform4f(D.uRect, ...p.rect); gl.uniform4fv(D.uHot, F32(p.hot.flat())); gl.uniform1f(D.uHotR, u.hotR); gl.uniform4fv(D.uMask, F32(p.masks)); gl.uniform1f(D.uHalo, u.halo * 0.8);
       gl.uniform1f(D.uQuiet, p.quiet); gl.uniform1f(D.uOut, p.out); gl.uniform1f(D.uIn, p.inA); gl.uniform3f(D.uInk, ...ink); gl.uniform3f(D.uRedC, ...red); gl.uniform1f(D.uDark, p.dark ? 1 : 0);
       gl.bindVertexArray(vaos[cur]); gl.drawArrays(gl.POINTS, 0, n); gl.bindVertexArray(null);
       gl.disable(gl.BLEND);
@@ -294,6 +300,7 @@ function create2D(canvas, count) {
       for (let i = 0; i < n; i++) {
         const x = s[i * 4], y = s[i * 4 + 1]; let ring = 0;
         for (const h of p.hot) { if (h[3] > 0) { const qx = (x - h[0]) * p.A[0], qy = (y - h[1]) * p.A[1]; ring = Math.max(ring, Math.exp(-(qx * qx + qy * qy) / (u.hotR * u.hotR * 1.9)) * h[3]); } }
+        let masked = false; for (let k = 0; k < 64; k += 4) { const m = p.masks.slice(k, k + 4); if (m[2] > m[0] && x > m[0] - 0.012 && x < m[2] + 0.012 && y > m[1] - 0.02 && y < m[3] + 0.02) { masked = true; break; } } if (masked) continue;
         const inside = x >= R[0] && x <= R[2] && y >= R[1] && y <= R[3];
         bk[ring > 0.36 ? 2 : (!inside && p.out < 1 ? 3 : (p.quiet < 1 && ring < 0.3 ? 1 : 0))].push(i);
       }
