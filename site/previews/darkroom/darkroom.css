@@ -351,3 +351,88 @@ dialog::backdrop{background:rgb(0 0 0 / .72)}
 @media (min-width:900px){.paper{--rh:clamp(22px,calc((100svh - 440px) / 20),29px)}.dial{width:100px;height:100px;font-size:19px}.dial::before{inset:-7px}.cap{max-width:38ch}}
 @media (min-width:900px) and (max-height:880px){.paper{--rh:clamp(21px,calc((100svh - 400px) / 20),25px)}.dial{width:88px;height:88px;font-size:17px}}
 @media (max-width:899px){.lead{display:none}.paper{scroll-margin-top:6px}}
+
+/* ================= round 3 ================= */
+/* menu: inline on desktop, one button on small screens */
+.menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;min-height:30px;padding:0 14px;display:inline-flex;align-items:center;font:400 11.5px var(--mono)}
+.menu summary::-webkit-details-marker{display:none}
+.menu.inline summary{display:none}
+.menu .menubody{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.menu:not(.inline){position:relative}
+.menu:not(.inline) .menubody{position:absolute;right:0;top:36px;z-index:20;flex-direction:column;align-items:stretch;background:var(--bg);border:1px solid var(--line);padding:8px;min-width:200px}
+.menu:not(.inline) .menubody a,.menu:not(.inline) .menubody button{justify-content:flex-start;border-radius:2px}
+.menubody #plain{display:none}
+/* the dial lives beside the print, in the tray */
+@media (min-width:900px){
+  .tray{display:grid;grid-template-columns:minmax(0,1fr) 176px;align-items:center;column-gap:14px;padding:clamp(16px,2.2vw,34px) clamp(12px,2vw,30px)}
+  .paper{grid-column:1;width:100%;--rh:clamp(22px,calc((100svh - 330px) / 20),30px)}
+  .dock{grid-column:2;width:auto;padding:0;align-self:center}
+  .ctl{flex-direction:column;gap:14px;align-items:center;text-align:center}
+  .dial{width:152px;height:152px;font-size:26px}
+  .dial::before{inset:-9px}
+  .pct{justify-content:center;font-size:2rem}
+  .cap{display:block;max-width:none;font-size:12px}
+  .alt{text-align:left}
+  main:not([data-phase=hint]) .dial{width:104px;height:104px;font-size:17px}
+  main:not([data-phase=hint]) .dial span:first-child{font-size:1em}
+  .dial span:last-child{font-size:1.1em}
+}
+@media (min-width:900px) and (max-height:880px){.dial{width:132px;height:132px;font-size:22px}.cap{display:block}.paper{--rh:clamp(21px,calc((100svh - 300px) / 20),26px)}}
+/* stable hero, question block anchored beside the print */
+@media (min-width:900px){
+  h1,main[data-phase=ask] h1,main[data-phase=insight] h1,main[data-phase=fixed] h1{font-size:clamp(2.4rem,min(3.9vw,6.4svh),3.9rem);line-height:.98}
+  h1 span,h1 em,main[data-phase] h1 span,main[data-phase] h1 em{display:block}
+  main{grid-template-rows:auto 1fr auto}
+  #stage-slot{align-self:center}
+}
+/* question panel: one answer style, suggested default marked, visible progress */
+.steps{list-style:none;margin:.3rem 0 .5rem;padding:0;display:flex;gap:6px}
+.steps li{flex:1;border-top:3px solid var(--line)}
+.steps li.cur{border-color:var(--red)}.steps li.done{border-color:var(--tx2)}
+.steps button{background:none;border:0;padding:5px 0 0;min-height:32px;font:400 11px/1.25 var(--mono);color:var(--tx2);text-align:left;width:100%}
+.steps li.cur button{color:var(--tx);font-weight:500}.steps li.done button{color:var(--tx3);text-decoration:line-through}
+.qopts{flex-direction:column;gap:8px}
+.opt,.opt.primary{display:flex;flex-direction:column;align-items:flex-start;width:100%;flex:none;background:transparent;color:var(--tx);border:1px solid var(--line);border-left:4px solid var(--line);min-height:46px;padding:8px 14px;font:400 1.18rem/1.15 var(--serif)}
+.opt:hover,.opt.primary:hover{background:var(--panel);color:var(--tx);border-color:var(--tx)}
+.opt.rec{border-left-color:var(--red);border-color:var(--tx2);border-left-color:var(--red)}
+.opt small{font:400 11px var(--mono);color:var(--red-tx);letter-spacing:.02em;margin-top:2px}
+.btn.main{background:transparent;border:1px solid var(--tx);border-left:4px solid var(--red);color:var(--tx)}
+:root[data-theme="dark"] .btn.main{color:var(--tx)}
+.btn.main:hover{background:var(--panel);color:var(--tx);border-color:var(--tx)}
+.why summary{color:var(--tx);text-decoration:underline;text-underline-offset:.25em;font-size:12px}
+/* legibility floors */
+del{font-size:11px;margin-left:6px}
+ins{font-size:11.5px}
+.paper thead th:nth-child(6){font-size:11px}
+.paper td:nth-child(6){font-size:11.5px}
+.legend{font-size:11px}
+.edge{font-size:10.5px}
+.qcells{font-size:12px}.qno{font-size:11.5px!important}
+/* small screens */
+@media (max-width:899px){
+  .bar .mark small{display:none}
+  .dial{width:68px;height:68px;font-size:13px}
+  .dock{padding:8px clamp(14px,3vw,24px) calc(8px + env(safe-area-inset-bottom))}
+  .ctl{align-items:center;flex-direction:row}
+  main:not([data-phase=hint]) .ctl{display:flex}
+  main:not([data-phase=hint]) .dial{width:54px;height:54px;font-size:10px}
+  main:not([data-phase=hint]) .readout .cap,main:not([data-phase=hint]) .alt{display:none}
+  main:not([data-phase=hint]) .pct{font-size:1.2rem}
+  .readout .alt{display:none}
+  .dock .stage{max-height:46svh}
+  .opt,.opt.primary{min-height:44px;font-size:1.08rem}
+  .steps button{font-size:10px}
+  main[data-phase=ask] .stage h2.qprompt{font-size:1.35rem}
+  h1{font-size:clamp(1.9rem,9.4vw,3rem)}
+  .paper{--rh:24px}
+}
+@media (max-width:480px){
+  :root[data-theme="light"] .paper{padding-left:22px}
+  :root[data-theme="light"] .paper::before{width:14px;background-size:100% var(--rh),auto}
+  :root[data-theme="light"] .paper tbody tr td:first-child::before{display:none}
+  :root[data-theme="light"] .q{left:-20px}
+  del{display:none}
+  .paper td:nth-child(6){font-size:10.5px}
+  .paper{padding-left:26px}
+}
+.paper td:nth-child(5) del{display:none}

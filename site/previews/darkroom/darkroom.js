@@ -103,7 +103,7 @@
     const R = groupRows[g], q = T.q[g];
     const okRows = rows.filter((r) => r.checks.fee && r.fee === '8%').length;
     const vars = { n: R.length, units: unitsOf(g).join(', '), unit: R[0].unit, m: okRows, k1: R[0].key, k2: R[R.length - 1].key, u1: R[0].unit, u2: R[R.length - 1].unit };
-    return { prompt: fill(q.prompt, vars), why: fill(q.why, vars), cells: R.map((r) => `${r.unit} · ${r.owner} · ${fill(q.cell, { fee: r.fee, key: r.key, unit: r.unit })}`), opts: q.opts.map((o) => ({ id: o.id, label: fill(o.label, vars) })) };
+    return { prompt: fill(q.prompt, vars), why: fill(q.why, vars), cells: R.map((r) => `${r.unit} · ${r.owner} · ${fill(q.cell, { fee: r.fee, key: r.key, unit: r.unit })}`), opts: q.opts.map((o) => ({ id: o.id, rec: o.rec, label: fill(o.label, vars) })) };
   }
   function answer(g, id) {
     answers[g] = id; agitKick = 1;
@@ -117,6 +117,7 @@
     const phase = fixed ? 'fixed' : !ready() ? 'hint' : un.length ? 'ask' : 'insight';
     Object.entries(panes).forEach(([k, el]) => { el.hidden = k !== phase; });
     $('main').dataset.phase = phase;
+    const dd = phase === 'hint'; const sp = $$('span', dial); sp[0].textContent = dd ? T.dock.d1 : T.ui.dial1; sp[1].textContent = dd ? T.dock.d2 : T.ui.dial2; $('.cap').textContent = dd ? T.dock.cap : T.ui.capDone;
     if (phase === 'ask') {
       const g = un.includes(focusG) ? focusG : un[0]; focusG = g;
       const info = qInfo(g), el = panes.ask, idx = ORDER.indexOf(g) + 1;
@@ -124,10 +125,8 @@
       $('.qprompt', el).textContent = info.prompt;
       $('.qcells', el).innerHTML = info.cells.map((c) => `<li>${c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</li>`).join('');
       $('.qwhy', el).textContent = info.why;
-      const box = $('.qopts', el); box.replaceChildren(...info.opts.map((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.className = oi === 0 ? 'opt primary' : 'opt'; b.textContent = o.label; b.addEventListener('click', () => answer(g, o.id)); return b; }));
-      const others = un.filter((x) => x !== g);
-      const sw = $('.qother', el); sw.hidden = !others.length;
-      sw.replaceChildren(...others.map((x) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.textContent = T.q[x].short; b.addEventListener('click', () => { focusG = x; renderStage(true); }); return b; }));
+      const box = $('.qopts', el); box.replaceChildren(...info.opts.map((o) => { const b = document.createElement('button'); b.type = 'button'; b.className = o.rec ? 'opt rec' : 'opt'; const s1 = document.createElement('span'); s1.textContent = o.label; b.append(s1); if (o.rec) { const tg = document.createElement('small'); tg.textContent = T.ui.suggested; b.append(tg); } b.addEventListener('click', () => answer(g, o.id)); return b; }));
+      const st = $('.steps', el); st.replaceChildren(...ORDER.map((x, xi) => { const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.textContent = (xi + 1) + ' ' + T.q[x].short; const done = !!answers[x]; li.className = done ? 'done' : x === g ? 'cur' : ''; if (x === g) b.setAttribute('aria-current', 'step'); b.disabled = done; b.addEventListener('click', () => { focusG = x; renderStage(true); }); li.append(b); return li; }));
     }
     if (phase === 'insight') {
       const t = totals(), el = panes.insight;
@@ -288,7 +287,10 @@
   (document.fonts?.ready ?? Promise.resolve()).then(() => { measure(); requestFrame(); });
   addEventListener('resize', () => { measure(); requestFrame(); });
   renderTheme(); place(); renderStage(false); measure();
-  if (rm.matches) { setD(0.3); } else { autoTo = 0.3; }
+  if (rm.matches) { $('#step').hidden = false; $('.alt').open = true; }
+  $('#step').addEventListener('click', () => { setD(D + 0.1); afterChange(); requestFrame(); });
+  const menu = $('#menu'); const syncMenu = () => { menu.open = !mq.matches; menu.classList.toggle('inline', !mq.matches); }; syncMenu(); mq.addEventListener('change', syncMenu);
+  setD(0);
   applyDev(); requestFrame();
   window.__darkroom = { setD: (v) => { setD(v); applyDev(); requestFrame(); }, get D() { return D; } };
 })();

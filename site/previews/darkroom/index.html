@@ -12,11 +12,11 @@
 <div class="room">
 <header class="bar">
   <a class="mark" href="../">Unfold<small>Darkroom</small></a>
-  <nav aria-label="Page options">
+  <nav aria-label="Page options"><details class="menu" id="menu"><summary>Menu</summary><div class="menubody">
     <a data-lang href="./pt.html" hreflang="pt-BR" lang="pt-BR">PT-BR</a>
     <button type="button" id="theme"></button>
     <button type="button" id="open-inv">Evidence & research</button>
-  </nav>
+  </div></details></nav>
 </header>
 <main id="main">
   <section class="copy" aria-labelledby="t">
@@ -63,6 +63,7 @@
     <div class="dock" id="dock">
       <div class="ctl">
         <button type="button" class="dial" id="hold" aria-describedby="hold-help"><span>Hold to</span><span>develop</span></button>
+        <button type="button" class="btn" id="step" hidden>Step +10%</button>
         <div class="readout">
           <p class="pct"><output id="dev-out" for="dev">00</output><span>%</span></p>
           <p class="cap">Press and hold. Rows come up in order of certainty.</p>
@@ -80,7 +81,7 @@
   <div id="stage-slot"><div class="stage" id="stage">
     <p class="count" id="count"></p>
     <section data-phase="hint"><h2>Rows come up in order of certainty.</h2><p>Each row is checked against six rules, read from its own cells. Waiting buys evidence; what stays foggy is what only you can settle.</p></section>
-    <section data-phase="ask" hidden><p class="qno"></p><h2 class="qprompt"></h2><div class="qopts"></div><details class="why"><summary>Why this is asked</summary><ul class="qcells"></ul><p class="qwhy"></p></details><p class="qother" hidden></p></section>
+    <section data-phase="ask" hidden><p class="qno"></p><ol class="steps" aria-label="Questions"></ol><h2 class="qprompt"></h2><div class="qopts"></div><details class="why"><summary>Why is this asked?</summary><ul class="qcells"></ul><p class="qwhy"></p></details></section>
     <section data-phase="insight" hidden><h2>The first result</h2>
       <p class="big"><span class="n-fees"></span><span class="cap">management fees due this month</span></p>
       <p class="minor"><b class="n-rent"></b> · rent roll<br><span class="n-line"></span></p>
@@ -129,7 +130,7 @@
 <li>Independently authored. No product code, screenshots, copy, data, figures or thresholds from the reference were used.</li>
 </ul></div></details>
 </div></dialog>
-<script type="application/json" id="i18n">{"ui":{"toLight":"Light","toDark":"Dark","toLightA":"Switch to light theme","toDarkA":"Switch to dark theme","askRow":"Ask about {unit}","qOf":"Question {i} of {n}","status":"{n} of {t} rows read","statusReady":"{n} read, {h} held for a question","valuetext":"{p} percent developed, {n} of {t} rows read","undo":"Undo","empty":"empty","originalWas":"original cell was","you":"you","line":"{l} leases · {k} payout keys · {o} owners","foot":"A model, computed in your browser from this synthetic sheet and your {a} answers. The original cells are unchanged.","leases":"{l} leases","keys":"{k} keys","fixedText":"In a real flow, this table and your {a} answers would now belong to an account. Here nothing was created, sent or stored."},"q":{"fee":{"kind":"bulk","short":"Empty fees","prompt":"{n} rows have no fee ({units}). One answer can safely fill all of them.","why":"Failed check: fee reads one way. The cell is empty.","cell":"fee: empty","opts":[{"id":"8","label":"8% (as the other {m} rows)","short":"8% on all"},{"id":"10","label":"10%","short":"10% on all"},{"id":"none","label":"Leave them empty","short":"left empty"}],"marks":{"8":"8%","10":"10%","none":"—"}},"ambig":{"kind":"one at a time","short":"“0,08”","prompt":"{unit} says “0,08”. Is that 8% or 0.08%?","why":"Failed check: fee reads one way. “0,08” fits both readings.","cell":"fee: “{fee}”","opts":[{"id":"8","label":"8%","short":"8%"},{"id":"0.08","label":"0.08%","short":"0.08%"}],"marks":{"8":"8%","0.08":"0.08%"}},"okafor":{"kind":"one at a time","short":"Two payout keys","prompt":"“J. Okafor” has two payout keys: {k1} on {u1}, {k2} on {u2}. One person or two?","why":"Failed check: a payout key belongs to one owner. Same name, different destination.","cell":"payout key {key}","opts":[{"id":"same","label":"One person: pay through {k1}","short":"one person"},{"id":"two","label":"Two people: keep both keys","short":"two people"}],"marks":{"same":"{k1}"}},"dup":{"kind":"one at a time","short":"Repeated unit","prompt":"“{unit}” looks like A-102 again, with the same owner and rent. Same lease or two?","why":"Failed checks: unit id pattern, and not a repeat.","cell":"unit “{unit}”","opts":[{"id":"once","label":"Same lease: count it once","short":"counted once"},{"id":"both","label":"Two leases: count both","short":"counted twice"}],"marks":{}}}}</script>
+<script type="application/json" id="i18n">{"ui":{"dial1":"Developed","dial2":"re-expose","capDone":"Developed. Hold again to re-expose, or answer the questions.","suggested":"suggested: matches the other rows","toLight":"Light","toDark":"Dark","toLightA":"Switch to light theme","toDarkA":"Switch to dark theme","askRow":"Ask about {unit}","qOf":"Question {i} of {n}","status":"{n} of {t} rows read","statusReady":"{n} read, {h} held for a question","valuetext":"{p} percent developed, {n} of {t} rows read","undo":"Undo","empty":"empty","originalWas":"original cell was","you":"you","line":"{l} leases · {k} payout keys · {o} owners","foot":"A model, computed in your browser from this synthetic sheet and your {a} answers. The original cells are unchanged.","leases":"{l} leases","keys":"{k} keys","fixedText":"In a real flow, this table and your {a} answers would now belong to an account. Here nothing was created, sent or stored."},"q":{"fee":{"kind":"bulk","short":"Empty fees","prompt":"{n} rows have no fee ({units}). One answer can safely fill all of them.","why":"Failed check: fee reads one way. The cell is empty.","cell":"fee: empty","opts":[{"id":"8","rec":1,"label":"8% (as the other {m} rows)","short":"8% on all"},{"id":"10","label":"10%","short":"10% on all"},{"id":"none","label":"Leave them empty","short":"left empty"}],"marks":{"8":"8%","10":"10%","none":"—"}},"ambig":{"kind":"one at a time","short":"“0,08”","prompt":"{unit} says “0,08”. Is that 8% or 0.08%?","why":"Failed check: fee reads one way. “0,08” fits both readings.","cell":"fee: “{fee}”","opts":[{"id":"8","rec":1,"label":"8%","short":"8%"},{"id":"0.08","label":"0.08%","short":"0.08%"}],"marks":{"8":"8%","0.08":"0.08%"}},"okafor":{"kind":"one at a time","short":"Two payout keys","prompt":"“J. Okafor” has two payout keys: {k1} on {u1}, {k2} on {u2}. One person or two?","why":"Failed check: a payout key belongs to one owner. Same name, different destination.","cell":"payout key {key}","opts":[{"id":"same","label":"One person: pay through {k1}","short":"one person"},{"id":"two","label":"Two people: keep both keys","short":"two people"}],"marks":{"same":"{k1}"}},"dup":{"kind":"one at a time","short":"Repeated unit","prompt":"“{unit}” looks like A-102 again, with the same owner and rent. Same lease or two?","why":"Failed checks: unit id pattern, and not a repeat.","cell":"unit “{unit}”","opts":[{"id":"once","label":"Same lease: count it once","short":"counted once"},{"id":"both","label":"Two leases: count both","short":"counted twice"}],"marks":{}}},"dock":{"step":"Step +10%","d1":"Hold to","d2":"develop","cap":"Press and hold. Rows come up in order of certainty.","alt":"Step instead, or plain table","help":"Press and hold the dial, or hold Space or Enter. A quick tap advances a little. The slider does the same, in steps.","scale":"Development","a":"undeveloped","b":"developed"}}</script>
 <script src="./darkroom-gl.js"></script>
 <script src="./darkroom.js"></script>
 </body></html>
