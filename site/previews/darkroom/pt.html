@@ -14,9 +14,8 @@
   <a class="mark" href="../">Unfold<small>Darkroom</small></a>
   <nav aria-label="Opções da página">
     <a data-lang href="./index.html" hreflang="en" lang="en">EN</a>
-    <button type="button" id="plain" aria-pressed="false"><span class="lg">Tabela simples</span><span class="sm">Simples</span></button>
     <button type="button" id="theme"></button>
-    <button type="button" id="open-inv">Investigação</button>
+    <button type="button" id="open-inv">Evidência e pesquisa</button>
   </nav>
 </header>
 <main id="main">
@@ -24,10 +23,10 @@
     <p class="kicker">Unfold · A psicologia de começar</p>
     <h1 id="t"><span>Revele o que é certo.</span> <em>Pergunte só o que não é.</em></h1>
     <p class="lead">Uma planilha bagunçada já é a sua imagem. Segure o disco e ela se revela: o que a planilha consegue garantir aparece primeiro. O que ela não consegue espera na névoa por você.</p>
-    <p class="byline"><strong>Gabriel Spacki</strong> · <a href="https://github.com/SpackiGabriel/onboarding-case">GitHub: onboarding-case</a></p>
   </section>
   <aside class="about" aria-label="Sobre esta exposição">
-    <p><b>O que é isto?</b> Um ensaio visual independente sobre uma ideia: dar valor antes de pedir compromisso. Inspirado no onboarding da Soleira, que parte da planilha. Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa. Todos os dados são sintéticos; nada é enviado.</p>
+    <p class="who"><strong>Gabriel Spacki</strong> · <a href="https://github.com/SpackiGabriel/onboarding-case">GitHub: onboarding-case</a> · <button type="button" class="lnk" id="again" hidden>Recomeçar</button></p>
+    <details><summary>O que é isto? Um ensaio visual sobre valor antes de compromisso.</summary><p>Um ensaio visual independente sobre uma ideia: dar valor antes de pedir compromisso. Inspirado no onboarding da Soleira, que parte da planilha. Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa. Todos os dados são sintéticos; nada é enviado.</p></details>
   </aside>
   <div class="tray" id="tray">
     <canvas id="gl" aria-hidden="true"></canvas>
@@ -59,14 +58,21 @@
         <tfoot><tr><th scope="row">Total</th><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
       </table>
       <figcaption class="legend">testes = quantas de seis regras a linha cumpre, lidas das próprias células: id da unidade · proprietário presente · aluguel lido de um jeito só · taxa lida de um jeito só · chave de repasse de um só proprietário · não é repetida. Demonstração, dados sintéticos.</figcaption>
-      <p class="edge" aria-hidden="true"><span>UNFOLD 400</span><span>SAFE</span><span>7 ▸ 7A</span></p>
+      <div class="edge" aria-hidden="true"><span>UNFOLD 400 · SAFE</span><span class="wedge"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></span></div>
     </figure>
     <div class="dock" id="dock">
       <div class="ctl">
-        <button type="button" class="dial" id="hold" aria-describedby="hold-help">Revelar<small aria-hidden="true">segure</small></button>
-        <div class="scale"><div class="row"><label for="dev">Revelação</label><output id="dev-out" for="dev">00</output></div>
-          <input type="range" id="dev" min="0" max="100" step="1" value="0">
-          <div class="ends" aria-hidden="true"><span>sem revelar</span><span>revelado</span></div></div>
+        <button type="button" class="dial" id="hold" aria-describedby="hold-help"><span>Segure para</span><span>revelar</span></button>
+        <div class="readout">
+          <p class="pct"><output id="dev-out" for="dev">00</output><span>%</span></p>
+          <p class="cap">Segure o disco. As linhas surgem em ordem de certeza.</p>
+          <details class="alt"><summary>Passos, ou tabela simples</summary><div class="altbody">
+            <label for="dev">Revelação</label>
+            <input type="range" id="dev" min="0" max="100" step="1" value="0">
+            <div class="ends" aria-hidden="true"><span>sem revelar</span><span>revelado</span></div>
+            <button type="button" id="plain" class="lnk" aria-pressed="false">Tabela simples</button>
+          </div></details>
+        </div>
       </div>
       <p class="sr" id="hold-help">Segure o disco, ou segure Espaço ou Enter. Um toque rápido avança um pouco. O controle deslizante faz o mesmo, em passos.</p>
     </div>
@@ -74,7 +80,7 @@
   <div id="stage-slot"><div class="stage" id="stage">
     <p class="count" id="count"></p>
     <section data-phase="hint"><h2>As linhas surgem em ordem de certeza.</h2><p>Cada linha é conferida por seis regras, lidas das próprias células. Esperar compra evidência; o que fica na névoa só você resolve.</p></section>
-    <section data-phase="ask" hidden><p class="qno"></p><h2 class="qprompt"></h2><ul class="qcells"></ul><p class="qwhy"></p><div class="qopts"></div><p class="qother" hidden></p></section>
+    <section data-phase="ask" hidden><p class="qno"></p><h2 class="qprompt"></h2><div class="qopts"></div><details class="why"><summary>Por que isto é perguntado</summary><ul class="qcells"></ul><p class="qwhy"></p></details><p class="qother" hidden></p></section>
     <section data-phase="insight" hidden><h2>O primeiro resultado</h2>
       <p class="big"><span class="n-fees"></span><span class="cap">taxas de administração devidas no mês</span></p>
       <p class="minor"><b class="n-rent"></b> · rent roll<br><span class="n-line"></span></p>
@@ -82,14 +88,13 @@
       <button type="button" class="btn main" id="keep">Guardar esta cópia: abrir uma conta (simulado)</button></section>
     <section data-phase="fixed" hidden><h2>Fixado.</h2><p class="n-fixed"></p><button type="button" class="btn" id="reopen">Voltar à câmara escura</button></section>
     <div class="ans" id="answers-wrap" hidden><h3>Suas respostas · uma camada, reversível</h3><ul id="answers"></ul></div>
-    <button type="button" class="lnk" id="again" hidden>Recomeçar</button>
   </div></div>
 </main>
 <div class="sr" role="status" aria-live="polite" id="status"></div>
 </div>
 
 <dialog id="inv" aria-labelledby="inv-t"><div class="inv">
-  <header><h2 id="inv-t">Investigação</h2><button type="button" class="btn" data-close>Fechar</button></header>
+  <header><h2 id="inv-t">Evidência e pesquisa</h2><button type="button" class="btn" data-close>Fechar</button></header>
   <p class="intro">Recolhida de propósito. A exposição acima é uma demonstração; aqui está no que ela se apoia e o que ela não mostra.</p>
   <div class="tags"><span class="tag d">Demonstração · sintética</span><span class="tag r">Achado de pesquisa · citado</span><span class="tag h">Hipótese · não testada</span></div>
   <details><summary>Psicologia: o que a pesquisa diz<small>9 achados</small></summary><div class="body">

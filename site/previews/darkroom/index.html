@@ -14,9 +14,8 @@
   <a class="mark" href="../">Unfold<small>Darkroom</small></a>
   <nav aria-label="Page options">
     <a data-lang href="./pt.html" hreflang="pt-BR" lang="pt-BR">PT-BR</a>
-    <button type="button" id="plain" aria-pressed="false"><span class="lg">Plain table</span><span class="sm">Plain</span></button>
     <button type="button" id="theme"></button>
-    <button type="button" id="open-inv">Investigation</button>
+    <button type="button" id="open-inv">Evidence & research</button>
   </nav>
 </header>
 <main id="main">
@@ -24,10 +23,10 @@
     <p class="kicker">Unfold · The Psychology of Getting Started</p>
     <h1 id="t"><span>Develop what’s certain.</span> <em>Ask only what isn’t.</em></h1>
     <p class="lead">A messy spreadsheet is already your picture. Hold the dial and it develops: what the sheet can vouch for comes up first. What it can’t waits in the fog for you.</p>
-    <p class="byline"><strong>Gabriel Spacki</strong> · <a href="https://github.com/SpackiGabriel/onboarding-case">GitHub: onboarding-case</a></p>
   </section>
   <aside class="about" aria-label="About this exhibit">
-    <p><b>What is this?</b> An independent visual essay on one idea: give value before asking for commitment. Inspired by Soleira’s spreadsheet-first onboarding. Frontend engineering · interaction design · WebGL/CSS · accessibility · research. All data is synthetic; nothing is uploaded.</p>
+    <p class="who"><strong>Gabriel Spacki</strong> · <a href="https://github.com/SpackiGabriel/onboarding-case">GitHub: onboarding-case</a> · <button type="button" class="lnk" id="again" hidden>Start over</button></p>
+    <details><summary>What is this? A visual essay on value before commitment.</summary><p>An independent visual essay on one idea: give value before asking for commitment. Inspired by Soleira’s spreadsheet-first onboarding. Frontend engineering · interaction design · WebGL/CSS · accessibility · research. All data is synthetic; nothing is uploaded.</p></details>
   </aside>
   <div class="tray" id="tray">
     <canvas id="gl" aria-hidden="true"></canvas>
@@ -59,14 +58,21 @@
         <tfoot><tr><th scope="row">Total</th><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
       </table>
       <figcaption class="legend">checks = how many of six rules a row passes, read from its own cells: unit id · owner present · rent reads one way · fee reads one way · payout key belongs to one owner · not a repeat. Demonstration, synthetic data.</figcaption>
-      <p class="edge" aria-hidden="true"><span>UNFOLD 400</span><span>SAFE</span><span>7 ▸ 7A</span></p>
+      <div class="edge" aria-hidden="true"><span>UNFOLD 400 · SAFE</span><span class="wedge"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></span></div>
     </figure>
     <div class="dock" id="dock">
       <div class="ctl">
-        <button type="button" class="dial" id="hold" aria-describedby="hold-help">Develop<small aria-hidden="true">hold</small></button>
-        <div class="scale"><div class="row"><label for="dev">Development</label><output id="dev-out" for="dev">00</output></div>
-          <input type="range" id="dev" min="0" max="100" step="1" value="0">
-          <div class="ends" aria-hidden="true"><span>undeveloped</span><span>developed</span></div></div>
+        <button type="button" class="dial" id="hold" aria-describedby="hold-help"><span>Hold to</span><span>develop</span></button>
+        <div class="readout">
+          <p class="pct"><output id="dev-out" for="dev">00</output><span>%</span></p>
+          <p class="cap">Press and hold. Rows come up in order of certainty.</p>
+          <details class="alt"><summary>Step instead, or plain table</summary><div class="altbody">
+            <label for="dev">Development</label>
+            <input type="range" id="dev" min="0" max="100" step="1" value="0">
+            <div class="ends" aria-hidden="true"><span>undeveloped</span><span>developed</span></div>
+            <button type="button" id="plain" class="lnk" aria-pressed="false">Plain table</button>
+          </div></details>
+        </div>
       </div>
       <p class="sr" id="hold-help">Press and hold the dial, or hold Space or Enter. A quick tap advances a little. The slider does the same, in steps.</p>
     </div>
@@ -74,7 +80,7 @@
   <div id="stage-slot"><div class="stage" id="stage">
     <p class="count" id="count"></p>
     <section data-phase="hint"><h2>Rows come up in order of certainty.</h2><p>Each row is checked against six rules, read from its own cells. Waiting buys evidence; what stays foggy is what only you can settle.</p></section>
-    <section data-phase="ask" hidden><p class="qno"></p><h2 class="qprompt"></h2><ul class="qcells"></ul><p class="qwhy"></p><div class="qopts"></div><p class="qother" hidden></p></section>
+    <section data-phase="ask" hidden><p class="qno"></p><h2 class="qprompt"></h2><div class="qopts"></div><details class="why"><summary>Why this is asked</summary><ul class="qcells"></ul><p class="qwhy"></p></details><p class="qother" hidden></p></section>
     <section data-phase="insight" hidden><h2>The first result</h2>
       <p class="big"><span class="n-fees"></span><span class="cap">management fees due this month</span></p>
       <p class="minor"><b class="n-rent"></b> · rent roll<br><span class="n-line"></span></p>
@@ -82,14 +88,13 @@
       <button type="button" class="btn main" id="keep">Keep this print: open an account (simulated)</button></section>
     <section data-phase="fixed" hidden><h2>Fixed.</h2><p class="n-fixed"></p><button type="button" class="btn" id="reopen">Back to the darkroom</button></section>
     <div class="ans" id="answers-wrap" hidden><h3>Your answers · an overlay, undoable</h3><ul id="answers"></ul></div>
-    <button type="button" class="lnk" id="again" hidden>Start over</button>
   </div></div>
 </main>
 <div class="sr" role="status" aria-live="polite" id="status"></div>
 </div>
 
 <dialog id="inv" aria-labelledby="inv-t"><div class="inv">
-  <header><h2 id="inv-t">Investigation</h2><button type="button" class="btn" data-close>Close</button></header>
+  <header><h2 id="inv-t">Evidence & research</h2><button type="button" class="btn" data-close>Close</button></header>
   <p class="intro">Collapsed on purpose. The exhibit above is a demonstration; this is what it rests on, and what it does not show.</p>
   <div class="tags"><span class="tag d">Demonstration · synthetic</span><span class="tag r">Research finding · cited</span><span class="tag h">Hypothesis · untested</span></div>
   <details><summary>Psychology: what the research says<small>9 findings</small></summary><div class="body">

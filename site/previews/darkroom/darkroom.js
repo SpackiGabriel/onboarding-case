@@ -124,7 +124,7 @@
       $('.qprompt', el).textContent = info.prompt;
       $('.qcells', el).innerHTML = info.cells.map((c) => `<li>${c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</li>`).join('');
       $('.qwhy', el).textContent = info.why;
-      const box = $('.qopts', el); box.replaceChildren(...info.opts.map((o) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o.label; b.addEventListener('click', () => answer(g, o.id)); return b; }));
+      const box = $('.qopts', el); box.replaceChildren(...info.opts.map((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.className = oi === 0 ? 'opt primary' : 'opt'; b.textContent = o.label; b.addEventListener('click', () => answer(g, o.id)); return b; }));
       const others = un.filter((x) => x !== g);
       const sw = $('.qother', el); sw.hidden = !others.length;
       sw.replaceChildren(...others.map((x) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.textContent = T.q[x].short; b.addEventListener('click', () => { focusG = x; renderStage(true); }); return b; }));
@@ -149,7 +149,7 @@
     rows.forEach((r) => {
       if (!r.group) return;
       const open = ready() && !answers[r.group] && !fixed; if (r.q) r.q.hidden = !open;
-      r.tr.classList.toggle('answered', !!answers[r.group]);
+      r.tr.classList.toggle('answered', !!answers[r.group]); r.tr.classList.toggle('held-open', open);
     });
     // totals row text
     const tt = totals();
@@ -174,7 +174,7 @@
       r.tr.classList.toggle('merged', r.group === 'dup' && a === 'once');
     });
     updateStatus(true);
-    if (phaseNow !== phase) { phaseNow = phase; }
+    if (phaseNow !== phase) { if (mq.matches && (phase === 'ask' || phase === 'insight') && phaseNow === 'hint') paper.scrollIntoView({ block: 'start', behavior: rm.matches ? 'auto' : 'smooth' }); phaseNow = phase; }
     if (moveFocus) { const h = $('h2', panes[phase]); if (h) { h.tabIndex = -1; h.focus({ preventScroll: false }); } }
   }
 
@@ -234,7 +234,7 @@
     const allAns = ORDER.every((g) => answers[g]); const td = plain ? (allAns ? 1 : 0) : sm(0.8, 0.98, D) * allRes * allRes; if (Math.abs(td - (tfoot.__d ?? -1)) > 0.004) { tfoot.__d = td; tfoot.style.setProperty('--dev', td.toFixed(3)); }
     range.value = Math.round(D * 100); out.textContent = String(Math.round(D * 100)).padStart(2, '0');
     range.setAttribute('aria-valuetext', fill(T.ui.valuetext, { p: Math.round(D * 100), n: rows.filter((r) => r.dev > 0.85).length, t: rows.length }));
-    dial.style.setProperty('--p', (D * 100).toFixed(1));
+    dial.style.setProperty('--p', (D * 100).toFixed(1)); paper.style.setProperty('--d', D.toFixed(3));
     const rd = ready(); if (rd !== readyShown) { readyShown = rd; renderStage(false); } else updateStatus(false);
   }
   let readyShown = false;
@@ -252,7 +252,7 @@
   function begin() { if (holding) return; dial.classList.add('touched'); autoTo = null; holding = true; holdStart = performance.now(); holdD0 = D; lastStep = 0; dial.classList.add('on'); requestFrame(); }
   function end() { if (!holding) return; holding = false; dial.classList.remove('on'); if (performance.now() - holdStart < 260) setD(Math.max(D, holdD0 + 0.12)); afterChange(); requestFrame(); }
   function afterChange() { renderStage(false); }
-  dial.addEventListener('pointerdown', (e) => { if (e.button > 0) return; lastInteract = performance.now(); dial.setPointerCapture(e.pointerId); begin(); e.preventDefault(); });
+  dial.addEventListener('pointerdown', (e) => { if (e.button > 0) return; lastInteract = performance.now(); try { dial.setPointerCapture(e.pointerId); } catch {} begin(); e.preventDefault(); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => dial.addEventListener(ev, () => { lastInteract = performance.now(); end(); }));
   dial.addEventListener('contextmenu', (e) => e.preventDefault());
   dial.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); lastInteract = performance.now(); if (!e.repeat) begin(); } });

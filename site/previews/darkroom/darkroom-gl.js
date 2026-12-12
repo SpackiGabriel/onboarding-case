@@ -122,6 +122,8 @@ void main(){
     float ra = clamp(heldv, 0., 1.) * .05;
     acc = ov(vec4(vec3(.85, .15, .08) * ra, ra), acc);
   }
+  // paper fibre: faint long strands, only visible under the lamp
+  { float fib = vn(vec2(p.x * .35, p.y * 2.4)) * .6 + vn(vec2(p.x * 1.7, p.y * .5)) * .4; float fa2 = (fib - .5) * .09 * lit; acc = ov(vec4(fa2 > 0. ? vec3(0.) : vec3(1., .95, .85) * -fa2, abs(fa2)), acc); }
   // silver grain: fine specks plus larger clumps, re-seeded a few times a second
   vec2 s2 = vec2(uSeed * 13.7, uSeed * 7.3);
   float g = mix(h12(floor(p * 1.15) + s2), h12(floor(p * .5) + s2 * .7 + 100.), .38) - .5;
