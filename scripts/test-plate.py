@@ -97,7 +97,10 @@ try:
                 else:
                     check(static_state() <= 1, f'{tag} rule 4: at most one autonomous non-sand motion ({why})')
 
-            # beat 0 / 1: the first structure offers itself
+            # beat 0 / 1: the first structure offers itself (under reduced motion the raw sheet waits, still, until a key)
+            if rm == 'reduce':
+                check(pg.evaluate('+getComputedStyle(document.querySelector("#raw")).opacity') > 0.9, f'{tag} the raw sheet is shown, still, before any key')
+                pg.keyboard.press('Space')
             check('data-new' in pg.content() or beats().get('0', 0) >= 1, f'{tag} beat 0 marked')
             until(pg, '__plate.S.found.columns')
             idle_ok(en['readout']['columns'].replace('{n}', '6'), 'columns')

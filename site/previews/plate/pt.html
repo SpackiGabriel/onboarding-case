@@ -15,6 +15,7 @@
 </head>
 <body data-view="plate" data-beat="0">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="rough" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.2" result="speck"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feComposite in="d" in2="speck" operator="in"/></filter><filter id="roughL" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 7.6" result="speck"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feComposite in="d" in2="speck" operator="in"/></filter></svg>
+<div class="raw" id="raw" aria-hidden="true" data-new data-beat="0"></div>
 <canvas id="sand" aria-hidden="true"></canvas>
 
 <header class="mast" data-chrome>
@@ -43,9 +44,8 @@
   <section class="answer" id="answer" hidden aria-labelledby="ans-s">
     <p class="sentence" id="ans-s"><span id="ans-pre"></span><span class="numrow"><strong class="num" id="ans-num"></strong></span><span id="ans-post"></span></p>
     <p class="premise"><span id="premise-t"></span> <button type="button" id="a-engine"></button></p>
-    <div class="offer" id="offer"><div class="row"><button type="button" id="h-keep"></button><button type="button" id="h-no"></button></div></div>
+    <div class="offer" id="offer"><aside class="account" id="account" hidden><p id="acc-t"></p></aside><div class="row"><button type="button" id="h-keep"></button><button type="button" id="h-no"></button></div></div>
   </section>
-  <aside class="account" id="account" hidden><p id="acc-t"></p></aside>
   <p class="mnote" id="mnote" hidden></p>
   <aside class="ledger" id="ledger" hidden aria-labelledby="led-h" tabindex="-1">
     <header><h2 id="led-h"></h2><button type="button" class="close" id="led-close"></button></header>

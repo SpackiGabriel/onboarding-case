@@ -255,11 +255,7 @@ body[data-view="engine"] .title{opacity:0}
   body[data-view="engine"] .sheet caption{position:sticky;left:0;font-size:14px}
   body[data-view="engine"] .draw{display:none}
 }
-@media (max-width:899px){
-  .account{padding:12px 4px 0;writing-mode:vertical-rl;font-size:13px;line-height:1.2}
-  .account .evtag{display:none}
-  .account p{transform:rotate(180deg);margin:0}
-}
+@media (max-width:899px){body[data-view="engine"] .sheet thead th{font-size:11px;padding:0 3px}}
 
 .title{transition:opacity 1.2s}.title.gone{opacity:0}
 .draw .gl{stroke:var(--ink);stroke-width:1;opacity:.2}
@@ -274,3 +270,35 @@ body[data-view="engine"] .title{opacity:0}
   .tags{gap:0 16px}.tags button{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.title.gone{opacity:0}}
+
+/* ---- round 4 ---- */
+.raw{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;--rawa:28%;will-change:opacity;transform:translateY(calc(var(--lift,0)*-16px));filter:blur(calc(var(--lift,0)*1.8px))}
+.raw span{position:absolute;left:0;top:0;white-space:nowrap;font:400 clamp(10px,1.05vw,13px)/1 var(--mono);color:color-mix(in srgb,var(--ink) var(--rawa),transparent)}
+:root:not([data-theme="dark"]) .raw{--rawa:34%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .raw{--rawa:28%}}
+:root[data-theme="dark"] .raw{--rawa:28%}
+@media (max-width:620px){.raw span{font-size:9px}}
+.dial[data-invite="1"] .knob::after{animation:none!important;display:none}
+.knob::before{content:"\2039\00a0\203A";background:none;width:auto;height:auto;font:600 20px/1 var(--serif);opacity:.85;letter-spacing:0}
+.title{line-height:.95;text-wrap:balance}
+.account{position:static;width:auto;margin:0;padding:12px 0 0;border:0;border-top:1px solid var(--ink);background:none;font:italic 500 18px/1.35 var(--serif);translate:none}
+.offer{min-height:64px}
+.offer[data-kept="1"] .row{display:none}
+.offer[data-kept="1"]{visibility:visible}
+.answer[data-kept="1"] .numrow{border-bottom:1px solid var(--ink);padding-bottom:10px}
+#h-keep{border:1px solid var(--ink);padding:0 20px;min-height:44px;border-radius:2px;text-decoration:none;font-weight:600}
+#h-keep:hover{background:var(--ink);color:var(--bg)}
+#h-no{color:var(--mute)}
+.offer .row{align-items:center}
+.sheet thead th{white-space:normal;line-height:1.05;overflow-wrap:anywhere;font-size:12px}
+.tags li.sum{display:block}
+@media (max-width:899px){
+  .tags[data-collapse="1"] li:not(.sum){display:none}
+  .tags[data-collapse="1"].open li:not(.sum){display:block;width:100%;background:var(--bg);padding:2px 8px;border:1px solid var(--hair)}
+  .tags[data-collapse="1"] li.sum{background:none}
+  /* engine room on a phone: Unit, Key, Fee, Due fit the width, red cells in view */
+  body[data-view="engine"] .sheetwrap{-webkit-mask-image:none;mask-image:none;overflow-x:hidden}
+  body[data-view="engine"] .sheet{width:100%;table-layout:auto;font-size:13px}
+  body[data-view="engine"] .sheet col:nth-child(3),body[data-view="engine"] .sheet col:nth-child(5),
+  body[data-view="engine"] .sheet tr>:nth-child(3),body[data-view="engine"] .sheet tr>:nth-child(5){display:none}
+}

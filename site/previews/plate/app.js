@@ -49,7 +49,7 @@ let L = { W: 1, H: 1, sx: 0, sy: 0, sw: 1, sh: 1 }, G = geom(L), narrow = false,
 const els = {
   title: $('#title'), sheetwrap: $('#sheetwrap'), sheet: $('#sheet'), mCols: $('#m-cols'), mRows: $('#m-rows'), mOwn: $('#m-own'),
   draw: $('#draw'), eng: $('#eng'), ring: $('#ring'), leader: $('#leader'), xmark: $('#xmark'),
-  mnote: $('#mnote'), doubt: $('#doubt'), q: $('#doubt-q'), opts: $('#opts'), tags: $('#tags'), answer: $('#answer'), account: $('#account'), ledger: $('#ledger'),
+  raw: $('#raw'), mnote: $('#mnote'), doubt: $('#doubt'), q: $('#doubt-q'), opts: $('#opts'), tags: $('#tags'), answer: $('#answer'), account: $('#account'), ledger: $('#ledger'),
   status: $('#status'), dial: $('#dial'), track: $('#track'), knob: $('#knob'), freq: $('#freq'), hz: $('#hz'), notches: $('#notches')
 };
 const live = Object.assign(document.createElement('p'), { className: 'sr', id: 'live' });
@@ -95,11 +95,27 @@ function applyCopy() {
   ROWS.forEach((_, i) => { const li = document.createElement('li'); li.innerHTML = '<span class="t"></span>'; li.firstChild.textContent = String(i + 2); li.dataset.again = ''; els.mRows.append(li); });
   OWN_NAMES.forEach((n, i) => { const li = document.createElement('li'); li.innerHTML = '<span class="t"></span>'; li.firstChild.textContent = n; if (i > 0) li.dataset.again = ''; els.mOwn.append(li); });
   ['4471', '9026'].forEach(k => { const li = document.createElement('li'); li.innerHTML = '<span class="k"></span>'; li.firstChild.textContent = 'PK-' + k; li.dataset.k = ''; els.mOwn.append(li); });
-  themeLabel(); soundLabel();
+  buildRaw(); themeLabel(); soundLabel();
 }
 function themeLabel() { $('#b-theme').textContent = isDark() ? t('masthead.theme_light') : t('masthead.theme_dark'); }
 function soundLabel() { const b = $('#b-sound'); b.textContent = S.sound ? t('masthead.sound_on') : t('masthead.sound_off'); b.setAttribute('aria-pressed', String(S.sound)); }
 
+// ---------- the before: the visitor's own typed cells, faint under the sand ----------
+function buildRaw() {
+  els.raw.textContent = '';
+  $$('#sheet tr').forEach((tr, r) => $$('th,td', tr).forEach((c, ci) => {
+    const txt = c.textContent.trim(); if (!txt || c.querySelector('.sr')) return;
+    const sp = document.createElement('span'); sp.textContent = txt; sp.dataset.r = r; sp.dataset.c = ci; els.raw.append(sp);
+  }));
+}
+function placeRaw() {
+  const h = (a, b) => { let x = (a * 374761393 + b * 668265263) | 0; x = (x ^ (x >>> 13)) * 1274126177 | 0; return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
+  const edges = [0, ...COL_EDGE.slice(1, 7)];
+  $$('span', els.raw).forEach(sp => {
+    const r = +sp.dataset.r, c = +sp.dataset.c, jx = (h(r, c) - 0.5) * 14, jy = (h(c, r + 9) - 0.5) * 8, jr = (h(r + 3, c + 5) - 0.5) * 1.6;
+    sp.style.translate = `${(L.sx + L.sw * COL_EDGE[c] + 6 + jx).toFixed(1)}px ${(L.sy + L.sh * (r + 0.5) / NROW - 7 + jy).toFixed(1)}px`; sp.style.rotate = jr.toFixed(2) + 'deg';
+  });
+}
 // ---------- layout ----------
 const cellPx = (c, r) => ({ x: L.sx + L.sw * COL_C[c], y: L.sy + L.sh * (r + 1.5) / NROW });
 let doubtH = 150;
@@ -113,7 +129,7 @@ function computeL() {
     if (eng) { sx = Math.round(W * 0.04); sw = Math.round(Math.min(W * 0.54, W - sx - 500)); sh = H - sy - 70; }
     else { sw = Math.round(Math.min(W * 0.7, 1180)); sx = Math.round((W - sw) / 2); sh = H - sy - bottom; }
   } else {
-    sx = Math.round(pad); sw = W - sx - 34; sy = MAST + (vlab ? 100 : 44); sh = H - sy - bottom;
+    sx = Math.round(pad); sw = W - sx - 34; sy = MAST + (vlab ? 112 : 44); sh = H - sy - bottom;
     if (openDoubt() && !allAnswered()) sh = Math.max(204, sh - doubtH - 32);
   }
   L = { W, H, sx, sy, sw, sh, pad, stw: wide ? Math.round(Math.min(240, (W - sw) / 2 - 6)) : 24 };
@@ -126,8 +142,8 @@ function placeStatic() {
   const hy = vlab ? L.sy + L.sh / NROW - 10 : L.sy + L.sh * 0.5 / NROW;
   $$('li', els.mCols).forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * COL_C[i]).toFixed(1)); li.style.setProperty('--y', hy.toFixed(1)); });
   $$('li', els.mRows).forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * COL_EDGE[1] / 2).toFixed(1)); li.style.setProperty('--y', (L.sy + L.sh * (i + 1.5) / NROW).toFixed(1)); });
-  placeOwn();
-  if (vlab) { const avail = hy - MAST - 10; for (const ol of [els.mCols, els.mOwn]) $$('.t', ol).forEach(e => { e.style.fontSize = ''; const h = e.getBoundingClientRect().height; if (h > avail) e.style.fontSize = Math.max(11, Math.floor(15 * avail / h)) + 'px'; }); }
+  placeRaw(); placeOwn();
+  if (vlab) { const avail = hy - MAST - 52; for (const ol of [els.mCols, els.mOwn]) $$('.t', ol).forEach(e => { e.style.fontSize = ''; const h = e.getBoundingClientRect().height; if (h > avail) e.style.fontSize = Math.max(11, Math.floor(15 * avail / h)) + 'px'; }); }
   // doubt, answer, account, ledger
   placeDoubt(); placeAnswer(); placeTags(); placeLedger(); drawEngine();
   els.sheetwrap.style.height = L.sh + 'px';
@@ -145,7 +161,7 @@ function doubtGeom() {
   const cells = DOUBTS[k].cells.map(([c, r]) => cellPx(c, r));
   let x = cells[0].x; if (k === 'owner') x = L.sx + L.sw * ownLines(S.f, S.merge)[1];
   const y0 = cells[0].y, y1 = cells[cells.length - 1].y, cy = (y0 + y1) / 2, r = 22;
-  const right = x + 84 + DBOX < L.W - L.pad, left = right ? x + 84 : x - 84 - DBOX;
+  const right = x < L.sx + L.sw * 0.5, left = right ? L.sx + L.sw - DBOX : L.sx + 6; // two fixed slots, far from the probe
   const top = Math.min(Math.max(MAST + 30, cy - doubtH / 2), L.H - 150 - doubtH);
   return { k, x, y0, y1, cy, r, left, right, top, side: right };
 }
@@ -287,6 +303,15 @@ function renderTags(newKey) {
     b.addEventListener('click', () => undo(k)); li.append(b); els.tags.append(li);
     if (k === newKey) intro(li);
   }
+  const n = els.tags.children.length, collapse = narrow && n >= 2;
+  els.tags.dataset.collapse = collapse ? '1' : '0'; els.tags.classList.toggle('open', collapse && !!S.railOpen);
+  if (collapse) {
+    const li = document.createElement('li'); li.className = 'sum'; const b = document.createElement('button'); b.type = 'button';
+    const txt = (C.answers_summary ?? (LANG === 'pt' ? '{n} respostas · desfazer' : '{n} answers · undo')).replace('{n}', n); // TEMP fallback until the editor's key lands
+    b.textContent = txt; b.setAttribute('aria-expanded', String(!!S.railOpen)); b.setAttribute('aria-label', txt + ': ' + [...els.tags.querySelectorAll('li:not(.sum) button')].map(x => x.getAttribute('aria-label')).join('; '));
+    b.addEventListener('click', () => { S.railOpen = !S.railOpen; els.tags.classList.toggle('open', S.railOpen); b.setAttribute('aria-expanded', String(S.railOpen)); updateMasks(); });
+    li.append(b); els.tags.prepend(li);
+  }
   placeTags();
 }
 function premiseText() { return t('result_line', { asked: LED.asked.length, checked: LED.checks.n }); }
@@ -301,7 +326,7 @@ function renderAnswer() {
   const off = $('#offer'); off.dataset.kept = kept ? '1' : '0';
   $('#h-no').hidden = S.handoff === 'declined';
   if (!was) intro(els.answer, $('#ans-num'), $('#premise-t'));
-  if (kept) { $('#acc-t').textContent = t('handoff.kept'); S.accT = 1; } else S.accT = 0;
+  els.answer.dataset.kept = kept ? '1' : '0'; $('#acc-t').textContent = kept ? t('handoff.kept') : ''; S.accT = 0;
   placeAnswer(); placeTags();
 }
 $('#h-keep').addEventListener('click', () => {
@@ -453,7 +478,7 @@ function syncParams() {
   params.f = f; params.dark = isDark(); params.A = [L.W / Math.min(L.W, L.H), L.H / Math.min(L.W, L.H)]; params.S = Math.min(L.W, L.H);
   params.w = S.engine ? [0, 0, 0, 0] : weights(f); params.wSim = S.g > 0.5 ? [0, 0, 0, 0] : params.w;
   easeTo('merge', S.mergeT); easeTo('quiet', S.quietT, 0.1); easeTo('acc', S.accT, 0.06); easeTo('g', S.gT, 0.09); easeTo('out', S.outT, 0.1);
-  params.g = S.g; params.acc = S.acc; params.out = S.out; params.inA = 1 - 0.45 * S.g; params.kick = 1 - 0.5 * S.g;
+  params.g = S.g; params.acc = S.acc; params.out = S.out; params.inA = 1 - 0.55 * S.g; params.kick = 1 - 0.5 * S.g;
   const sp = ownLines(f, S.merge); params.own = sp.map(G.X);
   params.cols = G.colX; params.rows = G.rowY; params.colE = G.colE; params.rowE = G.rowE;
   params.rule = [G.topY, G.leftX, G.barY, (L.W - L.stw + 2) / L.W]; params.rect = G.rect;
@@ -544,7 +569,7 @@ function placeTitle() {
   let fs = parseFloat(getComputedStyle(tt).fontSize);
   if (L.W < 700) { // two lines at most, never below 40px
     tt.style.maxWidth = Math.round(L.W - 2 * L.pad) + 'px';
-    while (fs > 40 && tt.getBoundingClientRect().height > fs * 0.84 * 2 + 6) { fs -= 3; tt.style.fontSize = fs + 'px'; }
+    while (fs > 40 && tt.getBoundingClientRect().height > fs * 0.95 * 2 + 6) { fs -= 2; tt.style.fontSize = fs + 'px'; }
   }
   const r = tt.getBoundingClientRect();
   const x = Math.round(Math.max(L.pad, (L.W - r.width) / 2)), y = Math.round(Math.max(MAST + 16, L.H * 0.42 - r.height / 2)); tt.style.transform = `translate(${x}px,${y}px)`;
@@ -554,6 +579,8 @@ function placeTitle() {
 function updateMasks() {
   const out = []; const add = (r, pad = 8) => { if (r && r.width > 2 && r.height > 2 && out.length < 16) out.push([(r.left - pad) / L.W, (r.top - pad) / L.H, (r.right + pad) / L.W, (r.bottom + pad) / L.H]); };
   const el = e => (e && !e.hidden ? e.getBoundingClientRect() : null);
+  out.push([0, -0.2, 1, (MAST - 4) / L.H]); // no sand under the masthead
+  if (L.W < 700 && !els.title.classList.contains('gone')) add(els.title.getBoundingClientRect(), 2);
   if (S.engine) { add(el(els.ledger), 4); }
   else {
     add(el(els.doubt)); add(el(els.answer)); add(el(els.account), 0); add(el(els.mnote));
@@ -622,6 +649,8 @@ function frameDom(force) {
   }
   if (params.w[3] > 0.02 || S.merge > 0.01) { placeOwn(); }
   drawDoubtRing(); drawX(); drawMerge();
+  const rv = (S.engine || S.g > 0.5) ? 0 : 1 - Math.max(vis[0], vis[1], vis[2], smooth(0.3, 0.8, w[1]));
+  els.raw.style.opacity = rv.toFixed(3); els.raw.style.setProperty('--lift', (1 - rv).toFixed(3));
 }
 function renderKnobFrame() { renderKnob(); }
 
@@ -659,6 +688,7 @@ function settle(steps = 420) {
 // ---------- resize / relayout ----------
 function relayout() { computeL(); placeStatic(); placeTitle(); updateMasks(); if (reduced) requestSettle(); }
 function resize() {
+  if (narrow !== (innerWidth < 900)) { narrow = innerWidth < 900; renderTags(); }
   const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   relayout(); renderKnob(); if (!running && !sim.lost.v) { syncParams(); sim.draw(params); }
@@ -710,7 +740,7 @@ els.freq.value = 112;
 resize();
 if (reduced) {
   // still states: no autonomous motion. The first beat is shown settled and every later beat is reached by keys or buttons.
-  S.raw = RES.columns.f; S.f = S.raw; els.freq.value = S.raw; els.dial.dataset.invite = '0'; settle(); settleTitle();
+  placeTitle(); settle(); // the raw sheet and the noise, still. Keys bring every later beat.
 } else {
   placeTitle(); start();
   // rule 10: the structure offers itself. If nobody has touched the handle, it tunes to the first resonance once.
