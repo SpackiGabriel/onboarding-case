@@ -9,6 +9,6 @@
   "scripts": {
     "serve": "node scripts/serve.mjs",
     "test": "python3 scripts/test-browser.py",
-    "verify": "node scripts/check.mjs && node scripts/test-http.mjs && python3 scripts/test-browser.py"
+    "verify": "node scripts/check.mjs && node scripts/test-http.mjs && python3 scripts/test-browser.py && node scripts/test-model.mjs && python3 scripts/test-experiment.py"
   }
 }
