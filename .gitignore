@@ -3,5 +3,8 @@ node_modules/
 __pycache__/
 artifacts/
 .agents/skills/
-.claude/skills/
+.claude/skills/*
+!.claude/skills/unfold-critic-loop/
 .env*
+.private/
+.playwright-mcp/

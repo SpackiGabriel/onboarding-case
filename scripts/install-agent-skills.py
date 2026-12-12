@@ -41,8 +41,8 @@ def load():
             if not HEX.fullmatch(skill["skillBlob"]):
                 raise ValueError(f"Invalid entrypoint blob for {name}")
             seen.add(name)
-    if len(seen) != 7:
-        raise ValueError(f"Expected 7 skills, got {len(seen)}")
+    if len(seen) != 18:
+        raise ValueError(f"Expected 18 skills, got {len(seen)}")
     return lock["sources"]
 
 
