@@ -25,18 +25,19 @@
 <main>
 <section class="poster" aria-labelledby="h1" id="top">
   <div class="head">
-    <h1 class="title" id="h1" aria-label="Mostre a resposta antes da conta.">
+    <h1 class="title" id="h1" aria-label="Mostre a resposta antes do cadastro.">
       <span class="t-line t-small" aria-hidden="true">Mostre a</span>
       <span class="t-line t-hero" aria-hidden="true">resposta</span>
-      <span class="t-line t-small" aria-hidden="true">antes da <span class="t-out">conta.</span></span>
+      <span class="t-line t-small" aria-hidden="true">antes do <span class="t-out">cadastro.</span></span>
     </h1>
     <div class="lede">
-      <p class="subline">Uma planilha bagunçada vira uma única frase. Pergunte o que quiser.</p>
+      <p class="subline">Sete linhas. Uma frase. Quatro dúvidas.</p>
       <div class="ctarow"><a class="go" href="#sentence" id="fold">Dobre a planilha em uma frase <span aria-hidden="true">↓</span></a></div>
     </div>
   </div>
   <div class="hero-sheet" id="hero-slot">
     <div class="sheetbox big" id="sheetbox">
+      <p class="teaser">Dobrada, ela diz: “Sete linhas rendem R$ 13.520 por mês para dois proprietários, talvez três…”</p>
       <p class="sheetnote"><span class="swatch" aria-hidden="true"></span>As células hachuradas são as quatro dúvidas.</p>
       <div class="sheet-wrap" tabindex="0" role="region" aria-label="A planilha, intacta.">
         <table class="sheet">
@@ -53,15 +54,10 @@
   <div class="sent-col">
     <div class="pin">
     <fieldset class="seg"><legend>Pergunte à frase</legend><div class="row"><label class="opt"><input type="radio" name="focus" value="all" checked><span data-n="0">Tudo, por igual</span></label><label class="opt"><input type="radio" name="focus" value="money"><span data-n="1">Quanto entra?</span></label><label class="opt"><input type="radio" name="focus" value="owner"><span data-n="2">Quem recebe?</span></label><label class="opt"><input type="radio" name="focus" value="cost"><span data-n="3">Quanto custa?</span></label><label class="opt"><input type="radio" name="focus" value="trust"><span data-n="4">No que ainda não posso confiar?</span></label></div><select id="focus-sel" aria-label="Pergunte à frase"><option value="all">Tudo, por igual</option><option value="money">Quanto entra?</option><option value="owner">Quem recebe?</option><option value="cost">Quanto custa?</option><option value="trust">No que ainda não posso confiar?</option></select></fieldset>
-    <p class="key" aria-hidden="true"><i class="k-b">Negrito</i> responde à sua pergunta. <i class="k-t">Fino</i> não foi perguntado. <i class="k-o">Sublinhado ondulado</i> é palpite: clique para responder.</p>
-    <p class="key-short" aria-hidden="true">Sublinhado ondulado = palpite. Toque para responder.</p>
+    <p class="key" aria-hidden="true"><i class="k-b">Negrito</i> responde à sua pergunta. <i class="k-t">Fino</i> não foi perguntado. <i class="k-o">Sublinhado ondulado</i> marca uma das quatro dúvidas: clique para responder.</p>
+    <p class="key-short" aria-hidden="true">Sublinhado ondulado = uma das quatro dúvidas. Toque.</p>
     <p class="sentence" id="sentence" role="group" aria-label="A planilha lida como uma frase. Cada trecho sublinhado é um botão que o liga às células de origem." data-focus="all"></p>
     </div>
-    <section class="insight" id="insight" hidden aria-labelledby="ins-h">
-      <p class="secno"><span id="ins-h">A resposta</span></p>
-      <span class="num" id="ins-num"></span>
-      <p class="lbl">saem para os proprietários todo mês depois de uma taxa de <b id="ins-fee"></b>.</p>
-    </section>
   </div>
   <div class="card-col">
     <section class="resolve" aria-labelledby="left">
@@ -71,13 +67,21 @@
       <p class="note">As respostas são uma camada por cima. A planilha abaixo nunca é editada, então qualquer resposta pode ser desfeita. <button type="button" class="lnk" id="undo">Recomeçar</button></p>
     </section>
 
-    <div class="ins-detail" id="ins-detail" hidden>
-      <ul id="ins-list"></ul>
-      <p class="tagm"><span class="lab dem">Demonstração</span>Modelo sobre números sintéticos: aritmética sobre as células abaixo, não a medição de nada.</p>
-    </div>
     <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p></div>
     <button type="button" class="lnk back" id="unfold">Desdobrar de volta na planilha</button>
   </div>
+  <section class="insight" id="insight" hidden aria-labelledby="ins-h">
+    <div class="ins-fig">
+      <p class="secno"><span id="ins-h">A resposta</span></p>
+      <span class="num" id="ins-num"></span>
+      <p class="lbl">saem para os proprietários todo mês depois de uma taxa de <b id="ins-fee"></b>.</p>
+    </div>
+    <div class="ins-detail" id="ins-detail">
+      <ul id="ins-list"></ul>
+      <p class="tagm"><span class="lab dem">Demonstração</span>Modelo sobre números sintéticos: aritmética sobre as células abaixo, não a medição de nada.</p>
+    </div>
+  </section>
+
     <section class="hand" id="hand" hidden aria-labelledby="hand-h">
       <div id="h-idle">
         <h3 id="hand-h">Quer guardar isto?</h3>
@@ -113,7 +117,7 @@
   </div>
 </details>
 <section class="about" aria-label="O que é isto">
-  <section aria-labelledby="what"><h2 id="what">O que é isto</h2><p>Um ensaio interativo independente sobre uma ideia: um produto pode devolver valor a partir da planilha bagunçada da própria pessoa antes de pedir uma conta. A história inteira é uma frase cujo peso tipográfico mostra o que se sabe e o que ainda é palpite.</p></section>
+  <section aria-labelledby="what"><h2 id="what">O que é isto</h2><p>Um ensaio interativo independente sobre uma ideia: um produto pode devolver valor a partir da planilha bagunçada da própria pessoa antes de pedir um cadastro. A história inteira é uma frase cujo peso tipográfico mostra o que se sabe e o que ainda é palpite.</p></section>
   <section aria-labelledby="who"><h2 id="who">Autor</h2><p class="who">Gabriel Spacki</p><p>Projeto independente, inspirado em um onboarding real. Dados sintéticos, sem upload, sem analytics. <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Código no GitHub</a></p></section>
   <section aria-labelledby="stk"><h2 id="stk">Feito com</h2><p class="stack">Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa</p></section>
 </section>

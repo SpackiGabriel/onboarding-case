@@ -25,18 +25,19 @@
 <main>
 <section class="poster" aria-labelledby="h1" id="top">
   <div class="head">
-    <h1 class="title" id="h1" aria-label="Show the answer before the account.">
+    <h1 class="title" id="h1" aria-label="Show the answer before the sign-up.">
       <span class="t-line t-small" aria-hidden="true">Show the</span>
       <span class="t-line t-hero" aria-hidden="true">answer</span>
-      <span class="t-line t-small" aria-hidden="true">before the <span class="t-out">account.</span></span>
+      <span class="t-line t-small" aria-hidden="true">before the <span class="t-out">sign-up.</span></span>
     </h1>
     <div class="lede">
-      <p class="subline">A messy rent roll becomes one sentence. Ask it anything.</p>
+      <p class="subline">Seven rows. One sentence. Four doubts.</p>
       <div class="ctarow"><a class="go" href="#sentence" id="fold">Fold the sheet into a sentence <span aria-hidden="true">↓</span></a></div>
     </div>
   </div>
   <div class="hero-sheet" id="hero-slot">
     <div class="sheetbox big" id="sheetbox">
+      <p class="teaser">Folded, it reads: “Seven rows bring in $13,520 a month for two owners, maybe three…”</p>
       <p class="sheetnote"><span class="swatch" aria-hidden="true"></span>Hatched cells are the four doubts.</p>
       <div class="sheet-wrap" tabindex="0" role="region" aria-label="The sheet, untouched.">
         <table class="sheet">
@@ -53,15 +54,10 @@
   <div class="sent-col">
     <div class="pin">
     <fieldset class="seg"><legend>Ask the sentence</legend><div class="row"><label class="opt"><input type="radio" name="focus" value="all" checked><span data-n="0">Everything, evenly</span></label><label class="opt"><input type="radio" name="focus" value="money"><span data-n="1">How much comes in?</span></label><label class="opt"><input type="radio" name="focus" value="owner"><span data-n="2">Who gets paid?</span></label><label class="opt"><input type="radio" name="focus" value="cost"><span data-n="3">What does it cost?</span></label><label class="opt"><input type="radio" name="focus" value="trust"><span data-n="4">What can&#x27;t I trust yet?</span></label></div><select id="focus-sel" aria-label="Ask the sentence"><option value="all">Everything, evenly</option><option value="money">How much comes in?</option><option value="owner">Who gets paid?</option><option value="cost">What does it cost?</option><option value="trust">What can&#x27;t I trust yet?</option></select></fieldset>
-    <p class="key" aria-hidden="true"><i class="k-b">Bold</i> answers your question. <i class="k-t">Thin</i> is not asked. <i class="k-o">Wavy underline</i> is a guess: click it to answer.</p>
-    <p class="key-short" aria-hidden="true">Wavy underline = a guess. Tap it to answer.</p>
+    <p class="key" aria-hidden="true"><i class="k-b">Bold</i> answers your question. <i class="k-t">Thin</i> is not asked. <i class="k-o">Wavy underline</i> marks one of the four doubts: click it to answer.</p>
+    <p class="key-short" aria-hidden="true">Wavy underline = one of the four doubts. Tap it.</p>
     <p class="sentence" id="sentence" role="group" aria-label="The sheet, read as one sentence. Each underlined phrase is a button that traces it to its source cells." data-focus="all"></p>
     </div>
-    <section class="insight" id="insight" hidden aria-labelledby="ins-h">
-      <p class="secno"><span id="ins-h">The answer</span></p>
-      <span class="num" id="ins-num"></span>
-      <p class="lbl">goes out to owners every month after a fee of <b id="ins-fee"></b>.</p>
-    </section>
   </div>
   <div class="card-col">
     <section class="resolve" aria-labelledby="left">
@@ -71,13 +67,21 @@
       <p class="note">Answers are an overlay: the sheet below is never edited, so any answer can be taken back. <button type="button" class="lnk" id="undo">Start over</button></p>
     </section>
 
-    <div class="ins-detail" id="ins-detail" hidden>
-      <ul id="ins-list"></ul>
-      <p class="tagm"><span class="lab dem">Demonstration</span>Model on synthetic numbers: arithmetic over the cells below, not a measurement of anything.</p>
-    </div>
     <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p></div>
     <button type="button" class="lnk back" id="unfold">Unfold it back into the sheet</button>
   </div>
+  <section class="insight" id="insight" hidden aria-labelledby="ins-h">
+    <div class="ins-fig">
+      <p class="secno"><span id="ins-h">The answer</span></p>
+      <span class="num" id="ins-num"></span>
+      <p class="lbl">goes out to owners every month after a fee of <b id="ins-fee"></b>.</p>
+    </div>
+    <div class="ins-detail" id="ins-detail">
+      <ul id="ins-list"></ul>
+      <p class="tagm"><span class="lab dem">Demonstration</span>Model on synthetic numbers: arithmetic over the cells below, not a measurement of anything.</p>
+    </div>
+  </section>
+
     <section class="hand" id="hand" hidden aria-labelledby="hand-h">
       <div id="h-idle">
         <h3 id="hand-h">Want to keep this?</h3>
@@ -113,7 +117,7 @@
   </div>
 </details>
 <section class="about" aria-label="What this is">
-  <section aria-labelledby="what"><h2 id="what">What this is</h2><p>An independent interactive essay on one idea: a product can return value from a person&#x27;s own messy spreadsheet before it asks for an account. Type weight shows what is known and what is not.</p></section>
+  <section aria-labelledby="what"><h2 id="what">What this is</h2><p>An independent interactive essay on one idea: a product can return value from a person&#x27;s own messy spreadsheet before it asks for a sign-up. Type weight shows what is known and what is not.</p></section>
   <section aria-labelledby="who"><h2 id="who">Author</h2><p class="who">Gabriel Spacki</p><p>Independent project, inspired by a real onboarding. Synthetic data, no upload, no analytics. <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Source on GitHub</a></p></section>
   <section aria-labelledby="stk"><h2 id="stk">Built with</h2><p class="stack">Frontend engineering · interaction design · WebGL/CSS · accessibility · research</p></section>
 </section>

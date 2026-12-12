@@ -413,3 +413,36 @@ table.sheet{border-collapse:collapse;width:100%;min-width:38rem;font-family:var(
 html{scroll-padding-top:5rem}
 @media (max-width:979px){.sent-col{display:contents}.stage{gap:0}.insight{margin:1rem 0 0}.back{margin:.6rem 0 .8rem}.card-col{margin-top:.4rem}.hand{margin-top:1.6rem}}
 .card-col .trace{margin-top:1.4rem}
+
+/* round 5: exactly four underlines (one per doubt); other hedges by weight only */
+.w[data-u="1"],:root[data-theme=dark] .w[data-u="1"]{text-decoration:underline dotted 1px;text-decoration-color:var(--hair);text-underline-offset:.12em;font-weight:250;font-stretch:118%}
+.w[data-u="1"][data-mark="1"],:root[data-theme=dark] .w[data-u="1"][data-mark="1"]{text-decoration:underline wavy var(--hot) 2px;text-underline-offset:.17em}
+:root[data-theme=dark] .w[data-u="1"][data-mark="1"]{text-decoration-thickness:2.4px}
+/* hero: literal, tight, aligned to the 48px margin */
+.t-hero{margin-left:-.012em}
+.teaser{margin:0 0 .5rem;font-size:.86rem;color:var(--mute);max-width:60ch}
+.poster{min-height:0;align-items:start}
+@media (min-width:900px){.poster{min-height:0;align-items:start;padding-top:clamp(1.4rem,3vw,2.6rem)}.hero-sheet{align-self:center}.head{align-self:center}}
+/* finished state: figure and per-owner split side by side, full width */
+.insight{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem 3rem;border-top:1px solid var(--ink);padding-top:.8rem;margin:.4rem 0 0}
+.insight[hidden]{display:none}
+.insight .ins-detail{margin:0;align-self:end}
+@media (min-width:900px){.insight{grid-template-columns:minmax(0,auto) minmax(0,1fr)}.ins-detail ul{max-width:none}.insight .num{font-size:clamp(4rem,9vw,8.5rem)}}
+@media (max-width:979px){.insight{margin-top:1rem}}
+/* mobile: full sentence (no clamp, >=22px), chips row, doubt panel as bottom sheet */
+@media (max-width:979px){
+  #focus-sel{display:none}
+  .seg .row{display:flex;flex-wrap:nowrap;overflow-x:auto;border:0;gap:.4rem;padding-bottom:.3rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .seg .row::-webkit-scrollbar{display:none}
+  .opt{flex:0 0 auto;border:1px solid var(--ink)}
+  .opt span{min-height:44px;padding:.3rem .9rem;white-space:nowrap;font-size:.92rem}
+  .pin{position:static;max-height:none;overflow:visible;border:0;margin:0;padding:0;background:none}
+  .sentence{font-size:1.4rem;line-height:1.16}
+  .stage:not(.done) .card-col .resolve{position:sticky;bottom:0;z-index:6;background:var(--paper);max-height:52svh;overflow:auto;border-top:2px solid var(--ink);box-shadow:0 -12px 20px -12px rgb(0 0 0 / .4);margin:0 calc(var(--pad) * -1);padding:.8rem var(--pad) 1rem}
+  .stage{padding-bottom:0}
+}
+@media (max-width:700px){
+  .sheetbox.big th:nth-child(1),.sheetbox.big td:nth-child(1),.sheetbox.big th:nth-child(5),.sheetbox.big td:nth-child(5){display:none}
+  .sheetbox.big table.sheet{font-size:.95rem}
+}
+.subline{font-size:clamp(1.35rem,.9rem + 1.7vw,2.05rem);max-width:none}

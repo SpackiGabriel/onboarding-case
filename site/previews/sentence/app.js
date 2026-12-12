@@ -54,13 +54,13 @@
     { id: 'p5', p: 1 },
     { id: 'whit', t: 'owner trust', u: 'whit', src: () => cells('c', 5, 6, 8) },
     { id: 'p6', p: 1 },
-    { id: 'twokeys', t: 'owner trust', u: 'whit', v: () => S.whit || 'raw', src: () => cells('d', 5, 6, 8) },
+    { id: 'twokeys', mark: 1, t: 'owner trust', u: 'whit', v: () => S.whit || 'raw', src: () => cells('d', 5, 6, 8) },
     { id: 'p7', p: 1, t: 'cost' },
-    { id: 'fee', t: 'cost trust', u: 'fee', v: () => S.fee || 'raw', src: () => cells('f', ...allRows), fill: () => money(totalRent() * rate()) },
+    { id: 'fee', mark: 1, t: 'cost trust', u: 'fee', v: () => S.fee || 'raw', src: () => cells('f', ...allRows), fill: () => money(totalRent() * rate()) },
     { id: 'p8', p: 1 },
-    { id: 'dupc', t: 'trust', u: 'dup', v: () => S.dup || 'raw', src: () => cells('a', 3, 4).concat(cells('e', 3, 4)) },
+    { id: 'dupc', mark: 1, t: 'trust', u: 'dup', v: () => S.dup || 'raw', src: () => cells('a', 3, 4).concat(cells('e', 3, 4)) },
     { id: 'p9', p: 1 },
-    { id: 'due', t: 'trust', u: 'due', v: () => S.due || 'raw', src: () => cells('g', 6, 7, 8) },
+    { id: 'due', mark: 1, t: 'trust', u: 'due', v: () => S.due || 'raw', src: () => cells('g', 6, 7, 8) },
     { id: 'p10', p: 1 }
   ];
 
@@ -94,7 +94,7 @@
       if (k.p) k.el.textContent = s; else k.txt.nodeValue = s;
       if (!k.p) {
         const unresolved = k.u && open(k.u);
-        if (unresolved) k.el.dataset.u = '1'; else delete k.el.dataset.u;
+        if (unresolved) { k.el.dataset.u = '1'; if (k.mark) k.el.dataset.mark = '1'; } else { delete k.el.dataset.u; delete k.el.dataset.mark; }
         k.hint.textContent = unresolved ? ' ' + T.ui.unresolvedHint : '';
         if (S.trace === k) k.el.setAttribute('aria-current', 'true'); else k.el.removeAttribute('aria-current');
       }
