@@ -3,7 +3,7 @@
 Owner brief: the case study must *embody* what it argues. Calm on the surface, visibly deliberate underneath. Almost no prose; interaction, timing and composition carry the story. Premium = restraint with evidence of depth.
 
 ## Thesis of the build
-The page is run by an **attention budget**: at any moment exactly one thing asks for the visitor's attention. Everything else is either settled (still, dim) or not yet present. The visitor feels the benefit by living it, then can open the engine room to see how much the system did *so that only one thing was ever asked*.
+The page is run by an **attention budget**: at any moment exactly one thing asks for the visitor's attention. Everything else is either settled (still, dim) or not yet present. The visitor feels the benefit by living it, then can open the engine room to see how much the system did *so that only one thing was ever asked (three doubts in total; the repeated row is merged without asking)*.
 
 ## The plate is the page
 Full-bleed sand, no panel, no card. Chrome is a hairline masthead: wordmark · Gabriel Spacki · GitHub · About · EN/PT · theme. Nothing else is on screen at load. The only prompt is the sand itself and one unmistakable handle (the dial) that appears at the bottom edge.
