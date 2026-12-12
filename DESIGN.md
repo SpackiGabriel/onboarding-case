@@ -1,21 +1,25 @@
-# Creative brief — unresolved
+# Design direction — recommendation, NOT approved
 
-## Experience contract
-Five seconds: understand the problem. Thirty seconds: find author, thesis, result and boundaries. Three minutes: optional interactive narrative. Optional source and engineering deep dive. Accessible without animation, no required scrolling, no real upload, no account. EN/PT-BR, independently considered light/dark, mobile 320px onward, keyboard and reduced motion. Opening page currently only proves infrastructure.
+Status: three working prototypes exist on isolated `exp/v2-*` branches and as review previews under `site/previews/`. Production (`site/index.html`) is unchanged. No direction is approved; this file records the recommendation and the reasoning so the owner can decide.
 
-## Three independent directions (hypotheses)
+## Experience contract (unchanged)
+Five seconds: understand the problem. Thirty seconds: author, thesis, boundaries. Three minutes: one interactive transformation. Optional deep dive on demand (Investigation panel). No account, no upload, no analytics. EN/PT-BR, light/dark composed separately, 320px up, keyboard, reduced motion.
 
-### A. The Fold / paper architecture
-An abstract sheet unfolds into a structured editorial spread. A synthetic spreadsheet remains the same object while relations and meaning emerge; use native controls to expand a region and reveal provenance. The authentication boundary becomes a seam, not a restart. Spacious warm paper in light and ink-like dark, typography as scale; geometric rather than skeuomorphic. Risk: folding becomes another metaphor to learn. Test whether the sheet and immediate payoff read without explanation; no gesture-only control.
+## Shared story, all three concepts
+One synthetic rent roll with four doubts (a decimal comma that may be 8 % or 0.08, three empty fees, two same-name owners with different payout keys, a repeated unit). Mechanism, public-safe: proposed reading → deterministic check that can refuse it → only genuine ambiguity asked of the human (bulk question for an empty field, one at a time for a wrong value; answers are a reversible overlay, never an edit) → first result labelled a model → simulated, labelled handoff that keeps the work. See `docs/research/soleira-public-safe.md`.
 
-### B. The Cost of Entry / comparative instrument
-Two parallel entry paths act as a controlled interactive comparison with identical tasks and data. The registration-first path asks for context and decisions; the value-first path yields one answer before commitment. Let visitors inspect a decision ledger or skip to outcome. No invented timer or forced forms. Visual protagonist is a diverging sequence of obligations, not cards. Use editorial black/white and a single high-contrast accent, large type and sparse rules. Risk: straw-man comparator or artificial frustration; hold tasks/security constant and explicitly label it a model, not evidence.
+## The three concepts (blind-critic scores are supporting evidence, see `docs/critiques/`)
+| | World | Defining interaction | Final blind score | Main risk |
+|---|---|---|---|---|
+| Chladni plate | slate plate, bone sand, one red line; WebGL2 | sweep frequency; sand settles into real columns/rows/owners; unsettled grains = the doubts | ≈7.0 | density of left column; light theme; real-GPU perf unmeasured |
+| Darkroom | amber safelight print / contact sheet; WebGL fog | hold to develop; rows emerge in order of certainty | ≈6.6 (see critiques) | layout around the print; mobile |
+| Weighted sentence | Swiss type poster; variable-font weight | ask a question; answering words swell; doubtful phrases trace to cells | ≈6.3 | reads as a form once answering |
 
-### C. The Object You Already Know / typographic exhibit
-A single familiar row or document becomes an enlarged factual sentence; unrelated data recedes while the visitor selects a question. Revealed evidence remains inspectable and a new question appears only when useful. A quiet gallery of semantic forms, bold serif or custom typographic rhythm, carefully contrasted light and dark. Risk: too much abstraction or no clear interaction; keep original columns readable and affordances explicit. Make continuity visible through a persistent selected artifact and recovery state.
+## Recommendation: Chladni plate, with two borrowings
+1. **Why Chladni.** It is the only concept whose first frame is an image rather than a layout, whose interaction is a physical gesture nobody has to be taught, and whose uncertainty (grains that will not settle) is the thing the thesis is about. It had the highest originality and memorability in blind critique, and the metaphor *is* the mechanism: structure emerges at the right setting, what cannot be resolved is asked of the human.
+2. **Borrow from Darkroom:** certainty ordering as visible time (waiting buys evidence), and the contact-sheet light world as a model for a genuinely composed light theme.
+3. **Borrow from Sentence:** every claim traces to named source cells; one plain-language sentence as the answer.
+4. **Honest limit to fix before production:** line positions are computed from the table geometry, so the sand dramatises structure rather than discovering it. The Investigation panel says so; keep saying it.
 
-## Unresolved questions
-Which visual protagonist communicates in five seconds without an invented metaphor? Does a comparative opening bias comprehension? Is a scroll sequence necessary at all? Which public facts can be shown with source owner's clearance? How should an accessible representation convey relation without color or motion? Where does a visitor choose technical depth? What is the minimal honest authentication simulation?
-
-## Next milestone
-Build three separate experimental branches with the same synthetic dataset and narrative thesis. Capture opening and revelation desktop/mobile, themes and languages, reduced motion. Independent critique must judge comprehension, originality, affordance, narrative continuity, numerical honesty and accessibility. Select one only after actual render review; do not merge unapproved directions. No rendered prototype has been verified in this bootstrap.
+## Decisions that hold regardless of direction
+Real semantic `<table>` in the DOM; native controls for every gesture; synthetic data only; OFL fonts self-hosted with licence texts; numbers labelled as a model; evidence kinds kept distinct (Demonstration / Research finding / Hypothesis).

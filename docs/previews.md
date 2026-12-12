@@ -1,8 +1,5 @@
-# Public review snapshots
+# Public review previews
 
-Authorized preview publication, not approval of production design. Main's existing opening is unchanged. Snapshot provenance:
-- fold: 7cebcfacb54f0d2567cf8ed3351b6cceec7ec759
-- cost-of-entry: 07d7ea9b56f339e56df84a964ad3c5f18bcc7ee2
-- recognition: fd7ffd2c4ec01f72de2b6a40c39dc3bf25c4adfd
+Authorized review gallery, not approval of production design. `site/previews/index.html` (EN) and `pt.html` list three prototypes: `chladni/`, `darkroom/`, `sentence/`. Each is a static folder with EN (`index.html`) and PT-BR (`pt.html`) pages, self-hosted OFL fonts, no network calls. They were merged from branches `exp/v2-chladni`, `exp/v2-darkroom`, `exp/v2-sentence`; production `site/index.html` is untouched. Round-1 previews remain at `round1.html` for history.
 
-Each snapshot contains the public synthetic model and tested visual prototype. Only gallery navigation, preview-specific local progress keys, an index entry and noindex metadata are changed. CI rechecks each nested path and the gallery in a real browser before Pages deployment. The experimental branches remain separate and cannot deploy. No private product source or data is included.
+Regenerate the gallery with `python3 scripts/build-gallery.py` and thumbnails with `.venv/bin/python scripts/make-thumbs.py`. `scripts/test-previews.py` loads every preview in EN/PT at 1440, 390 and 320 and fails on console errors, missing table/h1, or horizontal overflow.
