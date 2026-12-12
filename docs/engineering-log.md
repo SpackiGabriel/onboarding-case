@@ -1,0 +1,5 @@
+# Engineering log
+
+2026-12-11 — Initial foundation. Inspected public previous case at 7e1bb63470d192d5ec6cf8cf49e04bde201cde78, including its workflow, package manifest/lock, design/agent guidance, engineering log, server and selected browser tests. Adapted its deployment pattern, not its visual design or payment experiments. Current product sources inspected read-only; detailed provenance retained outside the public tree. No customer results asserted.
+
+Chose dependency-free static site and Python Playwright for the available local environment. Kept Node 22 and lockfile. No final art direction selected. No specialist agent or third-party design skill executed in this phase. Browser automation environment blocked local navigation. The owner created onboarding-case as the independent remote; the connector initializes a separate remote history and reconstructs the prepared public foundation, adapting the project subpath. This is not a byte-for-byte import of the prior local bundle. Pages settings require owner access.

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "provenance": "Subset of public snapshots in verified-workflows at 7e1bb63470d192d5ec6cf8cf49e04bde201cde78; not independently re-fetched here.",
+  "sources": [
+    {
+      "repository": "cth9191/animate",
+      "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+      "skills": [
+        {
+          "name": "animate",
+          "path": "plugins/animate/skills/animate",
+          "skillBlob": "09a2f3c5f07f2be6b88e9a9ebe515fae8e5f31fb"
+        }
+      ]
+    },
+    {
+      "repository": "juliobsz/skills",
+      "commit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6",
+      "skills": [
+        {
+          "name": "awwwards",
+          "path": "awwwards",
+          "skillBlob": "d7a1f0d4f5484547741286ddac68f01ce50ce07e"
+        },
+        {
+          "name": "jury",
+          "path": "jury",
+          "skillBlob": "5a879619ed7e927d959eda6a5a71271635ff253a"
+        }
+      ]
+    },
+    {
+      "repository": "google-labs-code/stitch-skills",
+      "commit": "953d8f86cb1d19517afc93350e376b56778ee73e",
+      "skills": [
+        {
+          "name": "design-md",
+          "path": "plugins/stitch-utilities/skills/design-md",
+          "skillBlob": "3e495a5f14a8c3d0c2348ef9da49d060365c5bd1"
+        }
+      ]
+    },
+    {
+      "repository": "Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "skills": [
+        {
+          "name": "hallmark",
+          "path": "skills/hallmark",
+          "skillBlob": "d27771723e827baa5e2b34d01492783a42df9174"
+        }
+      ]
+    },
+    {
+      "repository": "pbakaus/impeccable",
+      "commit": "8693e5f8046858886ab24a99ab1051b2ef0797ae",
+      "skills": [
+        {
+          "name": "impeccable",
+          "path": ".agents/skills/impeccable",
+          "skillBlob": "43463a173c74106dac07b537f4ffbd6ec2d1f885"
+        }
+      ]
+    },
+    {
+      "repository": "GoogleChrome/modern-web-guidance",
+      "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "skills": [
+        {
+          "name": "modern-web-guidance",
+          "path": "skills/modern-web-guidance",
+          "skillBlob": "17be89da28ec66494b5b1653ef9cd2b0b7d661f5"
+        }
+      ]
+    }
+  ]
+}
