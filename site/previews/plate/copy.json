@@ -73,7 +73,7 @@
     },
     "overlay_note": "Kept beside the sheet. The cell is unchanged.",
     "answer": {
-      "template": "{owners} owners, {units} units. Rent a month: {rent}. Fees: about {fee}."
+      "template": "{owners} owners, {units} units. Monthly rent: {rent}. Fees: {fee}."
     },
     "engine_room": {
       "title": "The work",
@@ -297,22 +297,22 @@
     },
     "overlay_note": "Fica ao lado da planilha. A célula não muda.",
     "answer": {
-      "template": "{owners} proprietários, {units} unidades. Aluguel por mês: {rent}. Comissão: cerca de {fee}."
+      "template": "{owners} proprietários, {units} unidades. Aluguel mensal: {rent}. Taxa: {fee}."
     },
     "engine_room": {
       "title": "Bastidores",
       "ledger": {
         "checks": {
-          "one": "{n} conferida sem perguntar",
-          "other": "{n} conferidas sem perguntar"
+          "one": "{n} verificada sem perguntar",
+          "other": "{n} verificadas sem perguntar"
         },
         "refused": {
           "one": "{n} recusada",
           "other": "{n} recusadas"
         },
         "merged": {
-          "one": "{n} mesclada",
-          "other": "{n} mescladas"
+          "one": "{n} unida",
+          "other": "{n} unidas"
         },
         "asked": {
           "one": "{n} pergunta",
@@ -328,7 +328,7 @@
         "rowWidth": "Toda linha tem seis células",
         "oneKeyPerOwner": "Uma chave por proprietário",
         "validatePlan": "Recusado: {cell} está sem cabeçalho.",
-        "mergeExactRows": "{row} repete {of}. Mesclada."
+        "mergeExactRows": "{row} repete {of}. Unida."
       },
       "steps_asked": {
         "shapeFee": "Taxa ambígua: perguntada",
@@ -435,7 +435,7 @@
       "engine_open": "Bastidores abertos.",
       "engine_closed": "Bastidores fechados."
     },
-    "result_line": "{asked} perguntas. {checked} conferências.",
+    "result_line": "{asked} perguntas. {checked} verificações.",
     "undo_chip": "{answer} · desfazer",
     "merge_caption": "{row} repete {of}. Mesclada.",
     "table_headers": {
