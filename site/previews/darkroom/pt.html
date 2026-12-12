@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><meta name="robots" content="noindex">
+<title>Unfold · Câmara escura — revele o que é certo, pergunte só o que não é</title><meta name="description" content="Um ensaio visual interativo: uma planilha bagunçada e sintética se revela como uma foto, em ordem de certeza. Só o que a planilha não consegue garantir é perguntado à pessoa. Dados sintéticos, sem upload.">
+<link rel="alternate" hreflang="en" href="./index.html">
+<script>(()=>{try{var u=new URL(location.href).searchParams.get('theme'),s=localStorage.getItem('unfold-theme'),v=function(x){return x==='light'||x==='dark'};document.documentElement.dataset.theme=v(u)?u:v(s)?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()</script>
+<link rel="preload" href="./fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./darkroom.css">
+</head><body>
+<a class="skip" href="#sheet">Ir para a planilha</a>
+<div class="room">
+<header class="bar">
+  <a class="mark" href="../">Unfold<small>Darkroom</small></a>
+  <nav aria-label="Opções da página"><details class="menu" id="menu"><summary>Menu</summary><div class="menubody">
+    <a data-lang href="./index.html" hreflang="en" lang="en">EN</a>
+    <button type="button" id="theme"></button>
+    <button type="button" id="open-inv">Evidência e pesquisa</button>
+  </div></details></nav>
+</header>
+<main id="main">
+  <section class="copy" aria-labelledby="t">
+    <p class="kicker">Unfold · A psicologia de começar</p>
+    <h1 id="t"><span>Revele o que é certo.</span> <em>Pergunte só o que não é.</em></h1>
+    <p class="lead">Uma planilha bagunçada já é a sua imagem. Segure o disco e ela se revela: o que a planilha consegue garantir aparece primeiro. O que ela não consegue espera na névoa por você.</p>
+  </section>
+  <aside class="about" aria-label="Sobre esta exposição">
+    <p class="who"><strong>Gabriel Spacki</strong> · <a href="https://github.com/SpackiGabriel/onboarding-case">GitHub: onboarding-case</a> · <button type="button" class="lnk" id="again" hidden>Recomeçar</button></p>
+    <details><summary>O que é isto? Um ensaio visual sobre valor antes de compromisso.</summary><p>Um ensaio visual independente sobre uma ideia: dar valor antes de pedir compromisso. Inspirado no onboarding da Soleira, que parte da planilha. Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa. Todos os dados são sintéticos; nada é enviado.</p></details>
+  </aside>
+  <div class="tray" id="tray">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <figure class="paper" id="sheet">
+      <table>
+        <caption>Rent roll · sintético · 18 linhas</caption>
+        <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+        <thead><tr><th scope="col">Unid.</th><th scope="col">proprietário</th><th scope="col">ALUGUEL (mês)</th><th scope="col">taxa</th><th scope="col">Chave repasse</th><th scope="col">testes</th></tr></thead>
+        <tbody>
+<tr><td>A-101</td><td>Marlow Estates</td><td>1,850.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+<tr><td>A-102</td><td>Marlow Estates</td><td>1,900.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+<tr><td>A-103</td><td>Halden Rowe</td><td>1.420,00</td><td>8%</td><td>PK-2208</td><td></td></tr>
+<tr><td>C-303</td><td>J. Okafor</td><td>1,640.00</td><td>8%</td><td>PK-3310</td><td></td></tr>
+<tr><td>A-104</td><td>Halden Rowe</td><td>1,455.00</td><td>8%</td><td>PK-2208</td><td></td></tr>
+<tr><td>B-201</td><td>Ines Calloway</td><td>2,100.00</td><td>8%</td><td>PK-9013</td><td></td></tr>
+<tr><td>D-401</td><td>Ines Calloway</td><td>2,240.00</td><td></td><td>PK-9013</td><td></td></tr>
+<tr><td>B-202</td><td>Ines Calloway</td><td>2.150,00</td><td>8%</td><td>PK-9013</td><td></td></tr>
+<tr><td>B-203</td><td>Marlow Estates</td><td>1,780.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+<tr><td>C-304</td><td>Nils Aaberg</td><td>1,175.00</td><td>0,08</td><td>PK-5527</td><td></td></tr>
+<tr><td>B-204</td><td>Tove Brandt</td><td>1,260.00</td><td>8%</td><td>PK-6650</td><td></td></tr>
+<tr><td>C-301</td><td>Tove Brandt</td><td>1,310.00</td><td>8%</td><td>PK-6650</td><td></td></tr>
+<tr><td>D-402</td><td>Tove Brandt</td><td>1,330.00</td><td></td><td>PK-6650</td><td></td></tr>
+<tr><td>C-302</td><td>Halden Rowe</td><td>1,495.00</td><td>8%</td><td>PK-2208</td><td></td></tr>
+<tr><td>C-305</td><td>J. Okafor</td><td>1,690.00</td><td>8%</td><td>PK-3317</td><td></td></tr>
+<tr><td>D-403</td><td>Nils Aaberg</td><td>1,205.00</td><td></td><td>PK-5527</td><td></td></tr>
+<tr><td>a-102</td><td>Marlow Estates</td><td>1,900.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+<tr><td>D-404</td><td>Marlow Estates</td><td>1,810.00</td><td>8%</td><td>PK-4471</td><td></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
+      </table>
+      <figcaption class="legend">testes = quantas de seis regras a linha cumpre, lidas das próprias células: id da unidade · proprietário presente · aluguel lido de um jeito só · taxa lida de um jeito só · chave de repasse de um só proprietário · não é repetida. Demonstração, dados sintéticos.</figcaption>
+      <div class="edge" aria-hidden="true"><span>UNFOLD 400 · SAFE</span><span class="wedge"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></span></div>
+    </figure>
+    <div class="dock" id="dock">
+      <div class="ctl">
+        <button type="button" class="dial" id="hold" aria-describedby="hold-help"><span>Segure para</span><span>revelar</span></button>
+        <button type="button" class="btn" id="step" hidden>Passo +10%</button>
+        <div class="readout">
+          <p class="pct"><output id="dev-out" for="dev">00</output><span>%</span></p>
+          <p class="cap">Segure o disco. As linhas surgem em ordem de certeza.</p>
+          <details class="alt"><summary>Passos, ou tabela simples</summary><div class="altbody">
+            <label for="dev">Revelação</label>
+            <input type="range" id="dev" min="0" max="100" step="1" value="0">
+            <div class="ends" aria-hidden="true"><span>sem revelar</span><span>revelado</span></div>
+            <button type="button" id="plain" class="lnk" aria-pressed="false">Tabela simples</button>
+          </div></details>
+        </div>
+      </div>
+      <p class="sr" id="hold-help">Segure o disco, ou segure Espaço ou Enter. Um toque rápido avança um pouco. O controle deslizante faz o mesmo, em passos.</p>
+    </div>
+  </div>
+  <div id="stage-slot"><div class="stage" id="stage">
+    <p class="count" id="count"></p>
+    <section data-phase="hint"><h2>As linhas surgem em ordem de certeza.</h2><p>Cada linha é conferida por seis regras, lidas das próprias células. Esperar compra evidência; o que fica na névoa só você resolve.</p></section>
+    <section data-phase="ask" hidden><p class="qno"></p><ol class="steps" aria-label="Perguntas"></ol><h2 class="qprompt"></h2><div class="qopts"></div><details class="why"><summary>Por que isto é perguntado?</summary><ul class="qcells"></ul><p class="qwhy"></p></details></section>
+    <section data-phase="insight" hidden><h2>O primeiro resultado</h2>
+      <p class="big"><span class="n-fees"></span><span class="cap">taxas de administração devidas no mês</span></p>
+      <p class="minor"><b class="n-rent"></b> · rent roll<br><span class="n-line"></span></p>
+      <p class="minor n-foot"></p>
+      <button type="button" class="btn main" id="keep">Guardar esta cópia: abrir uma conta (simulado)</button></section>
+    <section data-phase="fixed" hidden><h2>Fixado.</h2><p class="n-fixed"></p><button type="button" class="btn" id="reopen">Voltar à câmara escura</button></section>
+    <div class="ans" id="answers-wrap" hidden><h3>Suas respostas · uma camada, reversível</h3><ul id="answers"></ul></div>
+  </div></div>
+</main>
+<div class="sr" role="status" aria-live="polite" id="status"></div>
+</div>
+
+<dialog id="inv" aria-labelledby="inv-t"><div class="inv">
+  <header><h2 id="inv-t">Evidência e pesquisa</h2><button type="button" class="btn" data-close>Fechar</button></header>
+  <p class="intro">Recolhida de propósito. A exposição acima é uma demonstração; aqui está no que ela se apoia e o que ela não mostra.</p>
+  <div class="tags"><span class="tag d">Demonstração · sintética</span><span class="tag r">Achado de pesquisa · citado</span><span class="tag h">Hipótese · não testada</span></div>
+  <details><summary>Psicologia: o que a pesquisa diz<small>9 achados</small></summary><div class="body">
+<article class="f"><h3>A carga que a apresentação soma</h3><p>A carga imposta pela forma de apresentar o material, e não pela tarefa, é a alavanca mais bem sustentada da tabela.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> forte para carga extrínseca em instrução; contestada para a carga “germane” como construto separado</p><p class="meta"><b>Ressalva:</b> Estudos de aprendizagem por instrução, não de onboarding nem de conversão. A divisão em três é uma heurística, não uma medida.</p><p class="meta"><span class="lab h">Hipótese</span>Gastar carga só na tarefa: nenhuma tela de conta ou de mapeamento antes da primeira resposta.</p><p class="meta"><b>Fonte:</b> Sweller 1988, <i>Cognitive Science</i> 12(2):257–285, <a href="https://doi.org/10.1207/s15516709cog1202_4">10.1207/s15516709cog1202_4</a>; Sweller 2010, <i>Educ Psychol Rev</i> 22:123–138, <a href="https://doi.org/10.1007/s10648-010-9128-5">10.1007/s10648-010-9128-5</a></p></article>
+<article class="f"><h3>Divulgação em etapas</h3><p>Mostrar o necessário primeiro e adiar o resto; transparência em etapas ajudou as pessoas a formar um modelo, mas revelar erros reduziu a precisão percebida.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> prática de mercado (Nielsen); misto (Springer e Whittaker)</p><p class="meta"><b>Ressalva:</b> Quatro estudos num sistema de análise de emoções. Esta exposição nunca esconde a auditoria: as células de origem ficam na tabela.</p><p class="meta"><span class="lab h">Hipótese</span>A resposta primeiro, as células de origem sob demanda.</p><p class="meta"><b>Fonte:</b> Nielsen 2006, <a href="https://www.nngroup.com/articles/progressive-disclosure/">NN/g</a>; Springer &amp; Whittaker 2020, <i>ACM TiiS</i> 10(4), <a href="https://doi.org/10.1145/3374218">10.1145/3374218</a> (resumo lido)</p></article>
+<article class="f"><h3>Progresso dotado</h3><p>Progresso já creditado aumentou a persistência num estudo de campo com cartão fidelidade.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> misto: resultado de campo original forte, replicação desconhecida por mim</p><p class="meta"><b>Ressalva:</b> Cartões fidelidade, não onboarding. A exposição credita só linhas realmente reveladas e não inventa nenhuma.</p><p class="meta"><span class="lab h">Hipótese</span>Mostrar trabalho realmente concluído, nunca progresso inventado.</p><p class="meta"><b>Fonte:</b> Nunes &amp; Drèze 2006, <i>J Consumer Res</i> 32(4):504–512, <a href="https://doi.org/10.1086/500480">10.1086/500480</a> (só o resumo; o PDF não abriu)</p></article>
+<article class="f"><h3>Tarefas inacabadas</h3><p>A vantagem de memória das tarefas inacabadas não é confiável; a tendência de retomá-las é mais bem sustentada.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> contestado (memória); misto (retomada)</p><p class="meta"><b>Ressalva:</b> A exposição não depende do efeito de memória.</p><p class="meta"><span class="lab h">Hipótese</span>Tornar o trabalho retomável, sem insistência.</p><p class="meta"><b>Fonte:</b> Ghibellini &amp; Meier 2025, <i>Humanit Soc Sci Commun</i> 12, <a href="https://doi.org/10.1057/s41599-025-05000-w">10.1057/s41599-025-05000-w</a> (resumo)</p></article>
+<article class="f"><h3>Valor antes do cadastro</h3><p>Relatos de mercado favorecem mostrar valor antes de um muro de login; decisões de privacidade dependem do contexto e são incertas.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> prática de mercado (sem tamanhos de amostra); misto</p><p class="meta"><b>Ressalva:</b> Necessidades de segurança podem justificar uma fronteira mais cedo. Esta exposição não tem cadastro nem upload, então não pode testar a afirmação.</p><p class="meta"><span class="lab h">Hipótese</span>Dizer o que é guardado e o que é simulado antes de pedir qualquer coisa.</p><p class="meta"><b>Fonte:</b> Budiu 2014, <a href="https://www.nngroup.com/articles/login-walls/">NN/g login walls</a>; Acquisti, Brandimarte &amp; Loewenstein 2015, <i>Science</i> 347(6221):509–514, <a href="https://doi.org/10.1126/science.aaa1465">10.1126/science.aaa1465</a> (trechos)</p></article>
+<article class="f"><h3>Planilhas erram</h3><p>Erros em planilhas são comuns; entre as técnicas de revisão pesquisadas, só a inspeção célula a célula se mostrou eficaz.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> misto a forte (erros comuns)</p><p class="meta"><b>Ressalva:</b> Só o resumo foi lido. Nenhuma porcentagem de erro é usada aqui.</p><p class="meta"><span class="lab h">Hipótese</span>Conferir toda proposta contra as células de origem.</p><p class="meta"><b>Fonte:</b> Panko 2008, <a href="https://arxiv.org/abs/0802.3457">arXiv:0802.3457</a> (resumo)</p></article>
+<article class="f"><h3>Aversão a algoritmos</h3><p>Depois de ver um algoritmo errar, as pessoas perdem a confiança nele mais rápido do que num humano; deixá-las modificar o resultado aumentou o uso.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> misto</p><p class="meta"><b>Ressalva:</b> Tarefas de previsão, não leitura de planilhas. A revisão de 61 artigos conclui que o efeito depende de expectativas, autonomia e incentivos.</p><p class="meta"><span class="lab h">Hipótese</span>As respostas são uma camada que a pessoa pode desfazer.</p><p class="meta"><b>Fonte:</b> Dietvorst, Simmons &amp; Massey 2015, <i>JEP: General</i> 144(1):114–126, <a href="https://doi.org/10.1037/xge0000033">10.1037/xge0000033</a>; Dietvorst et al. 2018, <i>Management Science</i> 64(3):1155–1170, <a href="https://doi.org/10.1287/mnsc.2016.2643">10.1287/mnsc.2016.2643</a>; Burton, Stein &amp; Jensen 2020, <i>J Behav Decis Making</i> 33(2):220–239, <a href="https://doi.org/10.1002/bdm.2155">10.1002/bdm.2155</a></p></article>
+<article class="f"><h3>Viés de automação</h3><p>As pessoas confiam demais em automação imperfeita e pulam verificações; só treinamento não resolve.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> forte</p><p class="meta"><b>Ressalva:</b> Aviação, medicina e áreas parecidas, não rent rolls.</p><p class="meta"><span class="lab h">Hipótese</span>Uma proposta só é aceita depois que o código concorda, e o teste é visível.</p><p class="meta"><b>Fonte:</b> Parasuraman &amp; Manzey 2010, <i>Human Factors</i> 52(3):381–410, <a href="https://doi.org/10.1177/0018720810376055">10.1177/0018720810376055</a> (resumo)</p></article>
+<article class="f"><h3>Iniciativa mista</h3><p>Combinar automação com manipulação direta; modelar a incerteza sobre os objetivos da pessoa e perguntar em vez de adivinhar.</p><p class="meta"><span class="lab">Achado</span><b>Força:</b> prática de mercado: princípios de design, não estudo de efeito</p><p class="meta"><b>Ressalva:</b> Só os dois primeiros princípios foram lidos; os demais não são afirmados.</p><p class="meta"><span class="lab h">Hipótese</span>Perguntar só o que as regras não resolvem.</p><p class="meta"><b>Fonte:</b> Horvitz 1999, CHI ’99, <a href="https://doi.org/10.1145/302979.303030">10.1145/302979.303030</a> (princípios 1 e 2 lidos)</p></article>
+<p class="meta f" style="font:400 11.5px/1.5 var(--mono)">Deliberadamente não usados: benchmarks de time-to-value de fornecedores (sem metodologia), “a incerteza é pior que a dor conhecida” (não consta no artigo a que é atribuída) e qualquer tamanho de efeito que só achei em resumos secundários.</p></div></details>
+  <details><summary>Mecanismo: o que um onboarding que parte da planilha faz<small>8 passos</small></summary><div class="body"><p class="meta f" style="font:400 11.5px/1.5 var(--mono)">Das notas públicas e seguras em docs/research/soleira-public-safe.md. Tudo marcado como observado foi lido na implementação de referência pelo investigador. Nenhum código, número, limite, tempo ou dado de cliente é reproduzido aqui.</p><ul class="plain">
+<li><b>Uma leitura proposta da planilha é um plano, não uma cópia dos dados.</b> <span class="meta">(observado no código)</span><br><span class="meta"><span class="lab d">Nesta exposição</span>A tabela que você vê é a fonte. Nada é reescrito.</span></li>
+<li><b>Testes determinísticos podem recusar a proposta contra as células de origem.</b> <span class="meta">(observado no código)</span><br><span class="meta"><span class="lab d">Nesta exposição</span>Seis testes por linha são calculados por esta página a partir das células. A coluna “testes” é essa contagem.</span></li>
+<li><b>As perguntas vêm de regras, não da confiança de um modelo.</b> <span class="meta">(observado no código)</span><br><span class="meta"><span class="lab d">Nesta exposição</span>Uma linha é retida quando um teste falha. Não há nota de confiança em nenhum lugar desta página.</span></li>
+<li><b>Um campo vazio vira uma pergunta em lote onde uma resposta é segura; um valor errado ou ambíguo é perguntado linha a linha.</b> <span class="meta">(observado no código)</span><br><span class="meta"><span class="lab d">Nesta exposição</span>A pergunta 1 é em lote (três taxas vazias). As perguntas 2 a 4 são individuais.</span></li>
+<li><b>As respostas são uma camada; a célula original nunca é alterada.</b> <span class="meta">(observado no código)</span><br><span class="meta"><span class="lab d">Nesta exposição</span>O original riscado continua no DOM ao lado da sua resposta. Desfazer reverte.</span></li>
+<li><b>Prováveis duplicatas e pessoas com mesmo nome e repasse diferente aparecem antes de qualquer gravação.</b> <span class="meta">(observado no código)</span><br><span class="meta"><span class="lab d">Nesta exposição</span>Perguntas 3 e 4. Aqui são perguntadas; na referência aparecem como avisos.</span></li>
+<li><b>O primeiro resultado é escolhido por regras fixas a partir da evidência mais forte.</b> <span class="meta">(observado no código; só analogia)</span><br><span class="meta"><span class="lab d">Nesta exposição</span>Aqui as linhas emergem por testes cumpridos. Não é a lógica de cenas da referência.</span></li>
+<li><b>Criar a conta assume a posse do trabalho anônimo num único passo.</b> <span class="meta">(observado no código)</span><br><span class="meta"><span class="lab d">Nesta exposição</span>Simulado. Não existe conta, armazenamento nem rede nesta exposição.</span></li>
+</ul></div></details>
+  <details><summary>O que isto não prova<small>limites</small></summary><div class="body"><ul class="plain">
+<li>Nada aqui foi medido com pessoas. Nenhuma afirmação sobre compreensão, velocidade, conversão, ativação ou retenção decorre disto.</li>
+<li>A certeza nesta página é a fração de seis testes determinísticos que uma linha cumpre. Não é a confiança de um modelo, e o produto de referência também não mostra confiança.</li>
+<li>Uma planilha sintética de 18 linhas. Os totais são calculados no seu navegador a partir dela e das suas respostas: um modelo, não uma medição.</li>
+<li>Se esperar de forma visível faz as pessoas confiarem mais no resultado é uma hipótese que escolhi dramatizar. Esta exposição não consegue demonstrá-la.</li>
+<li>Dentro de uma faixa de nota, a ordem em que as linhas emergem é um escalonamento arbitrário e fixo, para dar ritmo visual. Só a faixa (quantos testes passam) tem significado.</li>
+<li>A passagem para a conta é uma simulação. Não existe upload, conta, requisição de rede nem analytics nesta página.</li>
+<li>A câmara escura é uma metáfora minha. Outra metáfora poderia comunicar o mesmo mecanismo melhor; esta não foi comparada com outra.</li>
+<li>Autoria independente. Nenhum código, captura de tela, texto, dado, número ou limite da referência foi usado.</li>
+</ul></div></details>
+</div></dialog>
+<script type="application/json" id="i18n">{"ui":{"dial1":"Revelado","dial2":"reexpor","capDone":"Revelado. Segure de novo para reexpor, ou responda às perguntas.","suggested":"sugerido: igual às outras linhas","toLight":"Claro","toDark":"Escuro","toLightA":"Mudar para o tema claro","toDarkA":"Mudar para o tema escuro","askRow":"Perguntar sobre {unit}","qOf":"Pergunta {i} de {n}","status":"{n} de {t} linhas lidas","statusReady":"{n} lidas, {h} retidas para uma pergunta","valuetext":"{p} por cento revelado, {n} de {t} linhas lidas","undo":"Desfazer","empty":"vazia","originalWas":"a célula original era","you":"você","line":"{l} contratos · {k} chaves de repasse · {o} proprietários","foot":"Um modelo, calculado no seu navegador a partir desta planilha sintética e das suas {a} respostas. As células originais não mudam.","leases":"{l} contratos","keys":"{k} chaves","fixedText":"Num fluxo real, esta tabela e suas {a} respostas agora pertenceriam a uma conta. Aqui nada foi criado, enviado ou guardado."},"q":{"fee":{"kind":"em lote","short":"Taxas vazias","prompt":"{n} linhas estão sem taxa ({units}). Uma resposta pode preencher todas com segurança.","why":"Teste reprovado: a taxa se lê de um jeito só. A célula está vazia.","cell":"taxa: vazia","opts":[{"id":"8","rec":1,"label":"8% (como as outras {m} linhas)","short":"8% em todas"},{"id":"10","label":"10%","short":"10% em todas"},{"id":"none","label":"Deixar vazias","short":"deixadas vazias"}],"marks":{"8":"8%","10":"10%","none":"—"}},"ambig":{"kind":"uma por vez","short":"“0,08”","prompt":"{unit} diz “0,08”. Isso é 8% ou 0,08%?","why":"Teste reprovado: a taxa se lê de um jeito só. “0,08” serve para as duas leituras.","cell":"taxa: “{fee}”","opts":[{"id":"8","rec":1,"label":"8%","short":"8%"},{"id":"0.08","label":"0,08%","short":"0,08%"}],"marks":{"8":"8%","0.08":"0,08%"}},"okafor":{"kind":"uma por vez","short":"Duas chaves","prompt":"“J. Okafor” tem duas chaves de repasse: {k1} em {u1}, {k2} em {u2}. Uma pessoa ou duas?","why":"Teste reprovado: uma chave de repasse pertence a um proprietário. Mesmo nome, destino diferente.","cell":"chave {key}","opts":[{"id":"same","label":"Uma pessoa: repassar por {k1}","short":"uma pessoa"},{"id":"two","label":"Duas pessoas: manter as duas chaves","short":"duas pessoas"}],"marks":{"same":"{k1}"}},"dup":{"kind":"uma por vez","short":"Unidade repetida","prompt":"“{unit}” parece A-102 de novo, com o mesmo proprietário e aluguel. Mesmo contrato ou dois?","why":"Testes reprovados: padrão do id da unidade, e não ser repetida.","cell":"unidade “{unit}”","opts":[{"id":"once","label":"Mesmo contrato: contar uma vez","short":"contada uma vez"},{"id":"both","label":"Dois contratos: contar os dois","short":"contada duas vezes"}],"marks":{}}},"dock":{"step":"Passo +10%","d1":"Segure para","d2":"revelar","cap":"Segure o disco. As linhas surgem em ordem de certeza.","alt":"Passos, ou tabela simples","help":"Segure o disco, ou segure Espaço ou Enter. Um toque rápido avança um pouco. O controle deslizante faz o mesmo, em passos.","scale":"Revelação","a":"sem revelar","b":"revelado"}}</script>
+<script src="./darkroom-gl.js"></script>
+<script src="./darkroom.js"></script>
+</body></html>
