@@ -1,4 +1,4 @@
-import { COL_X, ROW_Y, F_MIN, F_MAX, RES, KEYS, ITEMS, ITEM_KEYS, ITEM_NEEDS, weights, ownLines, ownerSplit, reading, checks, OWN_NAMES } from './model.js';
+import { PX, PY, COL_X, ROW_Y, F_MIN, F_MAX, RES, KEYS, ITEMS, ITEM_KEYS, ITEM_NEEDS, weights, ownLines, ownerSplit, reading, checks, OWN_NAMES } from './model.js';
 import { createPlateSafe, makeParams, orderOf } from './plate.js';
 
 const S = JSON.parse(document.getElementById('i18n').textContent);
@@ -26,10 +26,10 @@ let dpr = 1, px = 1.5;
 
 // ---------- layout ----------
 function resize() {
-  const r = plateEl.getBoundingClientRect(); if (!r.width) return;
+  const r = canvas.getBoundingClientRect(); if (!r.width) return;
   dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = Math.round(r.width * dpr);
-  if (canvas.width !== w) { canvas.width = w; canvas.height = w; }
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   px = dpr * Math.max(0.9, Math.min(1.35, r.width / 640)) * 1.5;
   draw();
 }
@@ -89,7 +89,7 @@ document.addEventListener('visibilitychange', () => (document.hidden ? stop() : 
 new IntersectionObserver(es => { es[0].isIntersecting ? start() : stop(); }, { threshold: 0 }).observe(plateEl);
 
 // fast-forward the physics and draw the settled plate: the no-motion equivalent
-function settle(steps = 420) {
+function settle(steps = 300) {
   syncParams(1);
   for (let i = 0; i < steps; i++) { syncParams(1); sim.step(params); }
   draw(); measure(true);
@@ -124,7 +124,7 @@ function renderMode() {
   if (key !== lastKey) {
     lastKey = key;
     const [a, b, c] = S.modes[key];
-    modeEl.textContent = a; readingEl.textContent = b; checkEl.textContent = c;
+    modeEl.textContent = a; readingEl.textContent = (b + ' ' + c).trim();
     modeEl.style.visibility = 'visible';
   }
   const f = Math.round(state.f);
@@ -141,7 +141,7 @@ function renderMode() {
     li.hidden = okafor && i === 1 && sp < 0.5;
     li.classList.toggle('lft', i === 0 && sp >= 0.5 || i === 5);
     li.classList.toggle('low', i === 4);
-    li.style.left = (own[i] * 100) + '%';
+    li.style.left = (PX(own[i]) * 100) + '%';
     const b = $('b', li), s = $('span', li);
     b.textContent = OWN_NAMES[ni];
     s.textContent = okafor ? (sp < 0.5 ? '' : (i === 0 ? '·4471' : '·9026')) : '';
@@ -150,7 +150,7 @@ function renderMode() {
   positionHot();
 }
 function positionHot() {
-  const set = (el, x, y) => { el.style.setProperty('--x', (x * 100) + '%'); el.style.setProperty('--y', (y * 100) + '%'); };
+  const set = (el, x, y) => { el.style.setProperty('--x', (PX(x) * 100) + '%'); el.style.setProperty('--y', (PY(y) * 100) + '%'); };
   const w3 = params.w[3];
   set($('.hot[data-item=fee]'), COL_X[4], ROW_Y[5]);
   set($('.hot[data-item=due]'), COL_X[5], ROW_Y[6]);
@@ -204,7 +204,7 @@ function renderUI() {
   // insight
   const all = answered === 3;
   const showIns = all && state.view === 'insight';
-  $('#insight').hidden = !showIns; $('.view-read').hidden = showIns; $('.tune').hidden = showIns; $('.ask').hidden = showIns;
+  $('#insight').hidden = !showIns; $('.view-read').hidden = showIns; $('.ask').hidden = showIns || !state.found.columns;
   if (showIns) renderInsight();
   renderMode();
 }
@@ -248,7 +248,7 @@ plateEl.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x;
   if (!drag.moved && Math.abs(dx) < 4) return;
-  if (!drag.moved) { drag.moved = true; try { plateEl.setPointerCapture(e.pointerId); } catch {} }
+  if (!drag.moved) { drag.moved = true; retireHint(); try { plateEl.setPointerCapture(e.pointerId); } catch {} }
   setFreq(drag.f + dx / plateEl.clientWidth * (F_MAX - F_MIN) * 0.9);
 });
 const endDrag = e => { if (drag && e.pointerId === drag.id) drag = null; };
@@ -284,7 +284,7 @@ $$('.qf input').forEach(inp => inp.addEventListener('change', () => {
   if (reduced) { syncParams(); settle(); }
   const delay = reduced ? 0 : 1300;
   renderUI();
-  if (state.view === 'insight' && !reduced) { $('#insight').hidden = true; $('.view-read').hidden = false; $('.tune').hidden = false; $('.ask').hidden = false; clearTimeout(insT); insT = setTimeout(renderUI, delay); }
+  if (state.view === 'insight' && !reduced) { $('#insight').hidden = true; $('.view-read').hidden = false; $('.ask').hidden = false; clearTimeout(insT); insT = setTimeout(renderUI, delay); }
   else if (nxt) $(`.qf[data-item=${nxt}] input`)?.focus({ preventScroll: true });
   else $(`.qf[data-item=${k}] .undo`)?.focus({ preventScroll: true });
   if (state.view === 'insight' && reduced) $('#keep')?.focus();
@@ -311,6 +311,12 @@ darkQuery.addEventListener('change', () => { themeLabel(); syncParams(); draw();
 rmQuery.addEventListener('change', () => { reduced = rmQuery.matches; if (reduced) { stop(); settle(); } else start(); });
 $('#handoff').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
+// first interaction: retire the drag hint, never leave focus parked on the skip link
+const hintEl = $('.drag-hint');
+const retireHint = () => hintEl.classList.add('gone');
+freq.addEventListener('input', retireHint);
+document.addEventListener('pointerdown', () => { if (document.activeElement?.classList.contains('skip')) document.activeElement.blur(); });
+$('.skip').addEventListener('click', () => setTimeout(() => document.activeElement?.blur?.(), 0));
 // ---------- boot ----------
 themeLabel();
 resize();

@@ -25,9 +25,14 @@ export const ROWS = Object.freeze([
 // column centres so a line lines up with the same column of the real table beneath the plate.
 export const TABLE_WIDTHS = [7, 12, 21, 17, 15, 13, 15];
 const edges = TABLE_WIDTHS.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [0]);
-export const COL_X = Object.freeze([1, 2, 3, 4, 5, 6].map(i => (edges[i] + TABLE_WIDTHS[i] / 2) / 100));
-export const ROW_Y = Object.freeze(ROWS.map((_, i) => 0.09 + i * 0.082));
-export const OWN_BASE = Object.freeze([0.17, 0.37, 0.56, 0.74, 0.91]); // Okafor, Lindqvist, Haddad, Varga, Moreau
+// The grain field is the plate minus a label gutter: 7% on the left (the row-number column) and 8.5% on top.
+// Sim coordinates are field fractions; PX/PY map them back to plate fractions for labels and overlays.
+export const GUT_X = 0.07, GUT_Y = 0.085;
+export const PX = fx => GUT_X + (1 - GUT_X) * fx;
+export const PY = fy => GUT_Y + (1 - GUT_Y) * fy;
+export const COL_X = Object.freeze([1, 2, 3, 4, 5, 6].map(i => ((edges[i] + TABLE_WIDTHS[i] / 2) / 100 - GUT_X) / (1 - GUT_X)));
+export const ROW_Y = Object.freeze(ROWS.map((_, i) => 0.06 + i * 0.088));
+export const OWN_BASE = Object.freeze([0.14, 0.35, 0.55, 0.75, 0.93]); // Okafor, Lindqvist, Haddad, Varga, Moreau
 export const OWN_NAMES = Object.freeze(['M. Okafor', 'R. Lindqvist', 'T. Haddad', 'S. Varga', 'J. Moreau']);
 export const OWN_SPLIT = 0.10; // max separation of the two same-name lines
 

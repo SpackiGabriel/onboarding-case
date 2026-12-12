@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="chladni.css">
 </head>
 <body>
-<a class="skip" href="#plate-fig">Pular para a placa</a>
+<div class="skipbar"><a class="skip" href="#plate-fig">Pular para a placa</a></div>
 <header class="mast">
   <p class="by"><span class="brand">Unfold</span><span class="who"><strong>Gabriel Spacki</strong><a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></span></p>
   <nav class="tools" aria-label="Investigação">
@@ -26,7 +26,7 @@
 <main id="top">
 <section class="stage" aria-labelledby="h1">
   <div class="head">
-    <p class="kicker">Unfold · A psicologia de começar</p>
+    <p class="kicker">Um ensaio interativo sobre começar</p>
     <h1 id="h1"><span>Sua planilha</span><span>já tem</span><span>uma forma<i class="dot">.</i></span></h1>
   </div>
   <p class="thesis">Antes de uma conta, antes de qualquer tela de configuração, a planilha que você já tem possui uma estrutura. Sintonize a placa e o ruído se acomoda nela. Só o que não se acomoda precisa de você.</p>
@@ -34,29 +34,24 @@
     <div class="view-read" id="view-read">
       <p class="mode" id="mode"></p>
       <p class="reading" id="reading"></p>
-      <p class="check" id="check"></p>
+      <p id="check" hidden></p>
     </div>
-    <div class="tune"><span class="tl">Sintonizar</span>
-      <button type="button" data-res="columns"><i aria-hidden="true"></i>Colunas</button>
-      <button type="button" data-res="rows"><i aria-hidden="true"></i>Linhas</button>
-      <button type="button" data-res="owners"><i aria-hidden="true"></i>Donos</button>
-    </div>
-    <div class="ask" id="ask">
-      <p class="qh"><span>Não se acomoda</span><b id="qcount"></b></p>
+    <div class="ask" id="ask" hidden>
       <div class="chips" id="chips" role="group" aria-label="Não se acomoda">
         <button type="button" data-item="fee"></button><button type="button" data-item="due"></button><button type="button" data-item="owner"></button>
       </div>
       <p class="hint" id="qhint"></p>
       <fieldset class="qf" data-item="fee" hidden><legend>A célula E7 diz “0,08”. São 8 % ou 0,08 %?</legend><p class="kind">Um valor, perguntado sozinho.</p><div class="opts"><label class="opt"><input type="radio" name="q-fee" value="8"><span>8 % do aluguel</span></label><label class="opt"><input type="radio" name="q-fee" value="0.08"><span>0,08 % do aluguel</span></label></div><p class="ovl-note">Sua resposta é uma camada por cima. A célula original nunca muda. <button type="button" class="undo" data-undo="fee">Desfazer esta resposta</button></p></fieldset><fieldset class="qf" data-item="due" hidden><legend>O dia de vencimento está vazio em 3 linhas (F7, F8, F11). Uma resposta preenche as três.</legend><p class="kind">Um campo vazio, perguntado uma vez para a coluna toda.</p><div class="opts"><label class="opt"><input type="radio" name="q-due" value="1"><span>Dia 1</span></label><label class="opt"><input type="radio" name="q-due" value="5"><span>Dia 5</span></label><label class="opt"><input type="radio" name="q-due" value="empty"><span>Deixar vazio</span></label></div><p class="ovl-note">Sua resposta é uma camada por cima. A célula original nunca muda. <button type="button" class="undo" data-undo="due">Desfazer esta resposta</button></p></fieldset><fieldset class="qf" data-item="owner" hidden><legend>“M. Okafor” tem duas chaves de repasse, PK-4471 e PK-9026. Uma pessoa ou duas?</legend><p class="kind">Um aviso, não um bloqueio. A decisão é sua.</p><div class="opts"><label class="opt"><input type="radio" name="q-owner" value="two"><span>Dois donos, manter separados</span></label><label class="opt"><input type="radio" name="q-owner" value="one"><span>Um dono, duas chaves</span></label></div><p class="ovl-note">Sua resposta é uma camada por cima. A célula original nunca muda. <button type="button" class="undo" data-undo="owner">Desfazer esta resposta</button></p></fieldset>
+      <b id="qcount" hidden></b>
     </div>
     <div class="insight" id="insight" hidden></div>
     <p class="sr" id="live" role="status" aria-live="polite"></p>
   </section>
-  <p class="about">Um ensaio interativo independente de <strong>Gabriel Spacki</strong> sobre por que o onboarding deve devolver valor antes de pedir compromisso, inspirado nas ideias públicas por trás da Soleira. Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa. Tudo aqui é uma demonstração sintética: sem upload, sem conta, sem rede.</p>
   <figure class="plate-fig" id="plate-fig" tabindex="-1">
     <div class="plate" id="plate" role="img" aria-label="Placa ressonante. O visual é decorativo; a tabela abaixo descreve a mesma planilha.">
       <canvas class="grains" aria-hidden="true"></canvas>
-      <ol class="lab cols"><li style="--x:13.00%"><b>A</b><span>Unidade</span></li><li style="--x:29.50%"><b>B</b><span>Dono</span></li><li style="--x:48.50%"><b>C</b><span>Chave de repasse</span></li><li style="--x:64.50%"><b>D</b><span>Aluguel</span></li><li style="--x:78.50%"><b>E</b><span>Taxa</span></li><li style="--x:92.50%"><b>F</b><span>Venc.</span></li></ol><ol class="lab rows"><li style="--y:9.00%">2</li><li style="--y:17.20%">3</li><li style="--y:25.40%">4</li><li style="--y:33.60%">5</li><li style="--y:41.80%">6<s>=5</s></li><li style="--y:50.00%">7</li><li style="--y:58.20%">8</li><li style="--y:66.40%">9</li><li style="--y:74.60%">10</li><li style="--y:82.80%">11</li><li style="--y:91.00%">12</li></ol><ol class="lab own"><li data-i="0"><b></b><span></span></li><li data-i="1"><b></b><span></span></li><li data-i="2"><b></b><span></span></li><li data-i="3"><b></b><span></span></li><li data-i="4"><b></b><span></span></li><li data-i="5"><b></b><span></span></li></ol>
+      <ol class="lab cols"><li style="--x:13.00%"><b>A</b><span>Unidade</span></li><li style="--x:29.50%"><b>B</b><span>Dono</span></li><li style="--x:48.50%"><b>C</b><span>Chave de repasse</span></li><li style="--x:64.50%"><b>D</b><span>Aluguel</span></li><li style="--x:78.50%"><b>E</b><span>Taxa</span></li><li style="--x:92.50%"><b>F</b><span>Venc.</span></li></ol><ol class="lab rows"><li style="--y:13.99%">2</li><li style="--y:22.04%">3</li><li style="--y:30.09%">4</li><li style="--y:38.15%">5</li><li style="--y:46.20%">6<s>=5</s></li><li style="--y:54.25%">7</li><li style="--y:62.30%">8</li><li style="--y:70.35%">9</li><li style="--y:78.41%">10</li><li style="--y:86.46%">11</li><li style="--y:94.51%">12</li></ol><ol class="lab own"><li data-i="0"><b></b><span></span></li><li data-i="1"><b></b><span></span></li><li data-i="2"><b></b><span></span></li><li data-i="3"><b></b><span></span></li><li data-i="4"><b></b><span></span></li><li data-i="5"><b></b><span></span></li></ol>
+      <p class="drag-hint" aria-hidden="true"><span>←</span> arraste de lado <span>→</span></p>
       <button type="button" class="hot" data-item="fee" hidden></button>
       <button type="button" class="hot" data-item="due" hidden></button>
       <button type="button" class="hot" data-item="owner" hidden></button>
@@ -67,13 +62,20 @@
         <ol class="nums" aria-hidden="true"><li style="--v:0.0000">100</li><li style="--v:0.1562">200</li><li style="--v:0.3125">300</li><li style="--v:0.4688">400</li><li style="--v:0.6250">500</li><li style="--v:0.7812">600</li><li style="--v:0.9375">700</li></ol>
         <div class="ticks" aria-hidden="true"></div>
         <div class="notches" id="notches" aria-hidden="true"></div>
-        <input id="freq" type="range" min="100" max="740" step="1" value="120" aria-label="Frequência da placa em hertz do modelo">
+        <input id="freq" type="range" min="100" max="740" step="1" value="120" aria-label="Frequência da placa em hertz do modelo" aria-describedby="fhint">
       </div>
-      <p class="fl"><label for="freq">Frequência · hertz do modelo</label> <span>Arraste a placa ou use as setas (PageUp/PageDown para 10).</span></p>
+      <p class="fl"><label for="freq">Frequência · hertz do modelo</label> <span class="sr" id="fhint">As setas movem 1 Hz, PageUp e PageDown movem 10. Você também pode arrastar a placa de lado.</span></p>
+    </div>
+    <div class="seg tune" role="group" aria-label="Sintonizar">
+      <button type="button" data-res="columns"><i aria-hidden="true"></i>Colunas</button>
+      <button type="button" data-res="rows"><i aria-hidden="true"></i>Linhas</button>
+      <button type="button" data-res="owners"><i aria-hidden="true"></i>Donos</button>
     </div>
     <figcaption>Demonstração · dados sintéticos. A areia é um modelo: as posições das linhas são lidas da tabela abaixo e os grãos são puxados até elas.</figcaption>
   </figure>
 </section>
+
+<section class="aboutband"><p class="about">Um ensaio interativo independente de <strong>Gabriel Spacki</strong> sobre por que o onboarding deve devolver valor antes de pedir compromisso, inspirado nas ideias públicas por trás da Soleira. Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa. Tudo aqui é uma demonstração sintética: sem upload, sem conta, sem rede.</p></section>
 
 <section class="sheetsec" aria-labelledby="sheet-h">
   <div class="sheet-copy"><h2 id="sheet-h">A planilha, como tabela</h2><p>Esta é a placa em palavras: as mesmas células, legíveis sem areia nenhuma. As linhas da placa ficam sobre as colunas correspondentes.</p></div>
@@ -102,7 +104,7 @@
 
 <dialog id="handoff" aria-labelledby="dlg-h"><form method="dialog"><h2 id="dlg-h">Entrega simulada</h2><p>Num produto real, uma conta seria criada agora, e esta mesma planilha, com as suas três respostas como camada reversível, continuaria exatamente de onde você parou. Aqui nada é criado, guardado ou enviado. Isto é uma demonstração.</p><button class="btn">Voltar à placa</button></form></dialog>
 
-<script type="application/json" id="i18n">{"locale": "pt-BR", "modes": {"idle": ["Fora de ressonância", "A areia só se espalha.", ""], "near": ["Quase", "Algo está se juntando. Continue girando.", ""], "columns": ["Ressonância · colunas", "A areia propõe 6 colunas, de A a F.", "Verificação contra a origem: as 6 células de cabeçalho existem na linha 1. Aceita."], "decoy": ["Ressonância · uma bonita", "A areia propõe 7 colunas.", "Verificação contra a origem: não há célula de cabeçalho para uma sétima coluna. Recusada. Continue varrendo."], "rows": ["Ressonância · linhas", "A areia propõe 11 linhas, de 2 a 12.", "Verificação: as linhas 5 e 6 são idênticas. A linha 6 fica de lado, não é apagada."], "owners": ["Ressonância · donos", "A areia propõe 5 nomes e 6 chaves de repasse.", "Verificação: “M. Okafor” tem duas chaves (PK-4471, PK-9026). Um aviso, não um bloqueio."]}, "q": {"fee": {"legend": "A célula E7 diz “0,08”. São 8 % ou 0,08 %?", "kind": "Um valor, perguntado sozinho.", "opts": [["8", "8 % do aluguel"], ["0.08", "0,08 % do aluguel"]], "ovl": {"8": "8 %", "0.08": "0,08 %"}}, "due": {"legend": "O dia de vencimento está vazio em 3 linhas (F7, F8, F11). Uma resposta preenche as três.", "kind": "Um campo vazio, perguntado uma vez para a coluna toda.", "opts": [["1", "Dia 1"], ["5", "Dia 5"], ["empty", "Deixar vazio"]], "ovl": {"1": "1", "5": "5", "empty": "—"}}, "owner": {"legend": "“M. Okafor” tem duas chaves de repasse, PK-4471 e PK-9026. Uma pessoa ou duas?", "kind": "Um aviso, não um bloqueio. A decisão é sua.", "opts": [["two", "Dois donos, manter separados"], ["one", "Um dono, duas chaves"]], "ovl": {}}}, "chips": {"fee": "E7 · 0,08", "due": "F · vazia ×3", "owner": "C · M. Okafor"}, "q_locked": "Sintonize {res} para revelar esta.", "q_next": "Próximo: sintonize {res}.", "q_done_all": "As três respondidas. Os grãos se juntaram às suas linhas.", "live_found": "Encontrado: {x}.", "live_refused": "Proposta recusada pela verificação.", "live_answer": "Resposta guardada como camada. A célula original não mudou.", "live_undo": "Resposta removida. Esses grãos voltaram a se mexer.", "live_all": "Todas as respostas dadas. Primeira leitura pronta.", "ins_h": "Primeira leitura", "ins_sub": "Saída do modelo a partir da planilha e das suas três respostas. Sintético.", "ins_units": "unidades", "ins_keys": "chaves de repasse", "ins_owners": "donos", "ins_rent": "de aluguel por mês (modelo)", "ins_th": ["Chave", "Dono", "Unid.", "Aluguel"], "ins_cap": "Para onde vai o aluguel, por chave de repasse", "ins_due": "Vencimento: {list}.", "ins_due_item": "dia {d} para {n}", "ins_due_unknown": "desconhecido para {n}", "ins_fee": "Taxa de administração na sua leitura: {fee} por mês (modelo).", "ins_merge": "M. Okafor conta como um dono com duas chaves.", "keep": "Manter este trabalho", "revisit": "Rever respostas", "res": ["Colunas", "Linhas", "Donos"], "col_names": ["Unidade", "Dono", "Chave de repasse", "Aluguel", "Taxa", "Venc."], "theme_to_light": "Claro", "theme_to_dark": "Escuro", "theme_aria_light": "Mudar para o tema claro", "theme_aria_dark": "Mudar para o tema escuro", "ovl_label": "sua resposta", "range_aria": "Frequência da placa em hertz do modelo", "fmt_hz": "hertz", "undo": "Desfazer esta resposta", "overlay_note": "Sua resposta é uma camada por cima. A célula original nunca muda.", "res_names": ["Colunas", "Linhas", "Donos"]}</script>
+<script type="application/json" id="i18n">{"locale": "pt-BR", "modes": {"idle": ["Fora de ressonância", "Arraste a placa de lado. Onde a areia se juntar, a planilha tem uma forma.", ""], "near": ["Quase", "Algo está se juntando. Continue girando.", ""], "columns": ["Ressonância · colunas", "A areia propõe 6 colunas, de A a F.", "Verificação contra a origem: as 6 células de cabeçalho existem na linha 1. Aceita."], "decoy": ["Ressonância · uma bonita", "A areia propõe 7 colunas.", "Verificação contra a origem: não há célula de cabeçalho para uma sétima coluna. Recusada. Continue varrendo."], "rows": ["Ressonância · linhas", "A areia propõe 11 linhas, de 2 a 12.", "Verificação: as linhas 5 e 6 são idênticas. A linha 6 fica de lado, não é apagada."], "owners": ["Ressonância · donos", "A areia propõe 5 nomes e 6 chaves de repasse.", "Verificação: “M. Okafor” tem duas chaves (PK-4471, PK-9026). Um aviso, não um bloqueio."]}, "q": {"fee": {"legend": "A célula E7 diz “0,08”. São 8 % ou 0,08 %?", "kind": "Um valor, perguntado sozinho.", "opts": [["8", "8 % do aluguel"], ["0.08", "0,08 % do aluguel"]], "ovl": {"8": "8 %", "0.08": "0,08 %"}}, "due": {"legend": "O dia de vencimento está vazio em 3 linhas (F7, F8, F11). Uma resposta preenche as três.", "kind": "Um campo vazio, perguntado uma vez para a coluna toda.", "opts": [["1", "Dia 1"], ["5", "Dia 5"], ["empty", "Deixar vazio"]], "ovl": {"1": "1", "5": "5", "empty": "—"}}, "owner": {"legend": "“M. Okafor” tem duas chaves de repasse, PK-4471 e PK-9026. Uma pessoa ou duas?", "kind": "Um aviso, não um bloqueio. A decisão é sua.", "opts": [["two", "Dois donos, manter separados"], ["one", "Um dono, duas chaves"]], "ovl": {}}}, "chips": {"fee": "E7 · 0,08", "due": "F · vazia ×3", "owner": "C · M. Okafor"}, "q_locked": "Sintonize {res} para revelar esta.", "q_next": "Próximo: sintonize {res}.", "q_done_all": "As três respondidas. Os grãos se juntaram às suas linhas.", "live_found": "Encontrado: {x}.", "live_refused": "Proposta recusada pela verificação.", "live_answer": "Resposta guardada como camada. A célula original não mudou.", "live_undo": "Resposta removida. Esses grãos voltaram a se mexer.", "live_all": "Todas as respostas dadas. Primeira leitura pronta.", "ins_h": "Primeira leitura", "ins_sub": "Saída do modelo a partir da planilha e das suas três respostas. Sintético.", "ins_units": "unidades", "ins_keys": "chaves de repasse", "ins_owners": "donos", "ins_rent": "de aluguel por mês (modelo)", "ins_th": ["Chave", "Dono", "Unid.", "Aluguel"], "ins_cap": "Para onde vai o aluguel, por chave de repasse", "ins_due": "Vencimento: {list}.", "ins_due_item": "dia {d} para {n}", "ins_due_unknown": "desconhecido para {n}", "ins_fee": "Taxa de administração na sua leitura: {fee} por mês (modelo).", "ins_merge": "M. Okafor conta como um dono com duas chaves.", "keep": "Manter este trabalho", "revisit": "Rever respostas", "res": ["Colunas", "Linhas", "Donos"], "col_names": ["Unidade", "Dono", "Chave de repasse", "Aluguel", "Taxa", "Venc."], "theme_to_light": "Claro", "theme_to_dark": "Escuro", "theme_aria_light": "Mudar para o tema claro", "theme_aria_dark": "Mudar para o tema escuro", "ovl_label": "sua resposta", "range_aria": "Frequência da placa em hertz do modelo", "fmt_hz": "hertz", "undo": "Desfazer esta resposta", "overlay_note": "Sua resposta é uma camada por cima. A célula original nunca muda.", "res_names": ["Colunas", "Linhas", "Donos"]}</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,13 +1,14 @@
 // Sand on a plate. WebGL2 transform-feedback particle sim (one buffer pair, no CPU in the loop) with a
 // Canvas2D fallback that runs the same physics on fewer grains. Seeded start, fixed 60 Hz step.
 import { COL_X, ROW_Y } from './model.js';
+const BAR_Y = ROW_Y[2];
 
 const SEED = 0xC1AD21;
 const PI = Math.PI;
 
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-export const PHYS = { kick: 0.0036, damp: 0.80, pull: 0.0024, floor: 0.07, lineW: 0.034, hotR: 0.042 };
+export const PHYS = { kick: 0.0036, damp: 0.80, pull: 0.0024, floor: 0.13, lineW: 0.034, hotR: 0.042 };
 
 function seedState(n) {
   const r = mulberry32(SEED), a = new Float32Array(n * 4);
@@ -16,11 +17,15 @@ function seedState(n) {
 }
 
 const nearest = (x, arr) => { let b = 9; for (const v of arr) { const d = v - x; if (Math.abs(d) < Math.abs(b)) b = d; } return b; };
-const chl = (x, y) => Math.cos(3 * PI * x) * Math.cos(5 * PI * y) - Math.cos(5 * PI * x) * Math.cos(3 * PI * y);
-function chlGrad(x, y) {
-  return [-3 * PI * Math.sin(3 * PI * x) * Math.cos(5 * PI * y) + 5 * PI * Math.sin(5 * PI * x) * Math.cos(3 * PI * y),
-          -5 * PI * Math.cos(3 * PI * x) * Math.sin(5 * PI * y) + 3 * PI * Math.cos(5 * PI * x) * Math.sin(3 * PI * y)];
+// The off-resonance figure morphs with frequency: (m,n) = (3,5) exactly at the refused-proposal resonance.
+const mn = f => [3 + (f - 301) / 70, 5 + (f - 301) / 45];
+const chl = (x, y, m = 3, n = 5) => Math.cos(m * PI * x) * Math.cos(n * PI * y) - Math.cos(n * PI * x) * Math.cos(m * PI * y);
+function chlGrad(x, y, m = 3, n = 5) {
+  return [-m * PI * Math.sin(m * PI * x) * Math.cos(n * PI * y) + n * PI * Math.sin(n * PI * x) * Math.cos(m * PI * y),
+          -n * PI * Math.cos(m * PI * x) * Math.sin(n * PI * y) + m * PI * Math.cos(n * PI * x) * Math.sin(m * PI * y)];
 }
+// extra 2D structure: columns get a header rule on top, rows a left rule, owners a cross-bar on the conflict row
+const TOPY = 0.012, LEFTX = 0.012;
 
 // order = share of sampled grains sitting on a line of the dominant structure (measured, not scripted)
 export function orderOf(buf, n, p) {
@@ -30,9 +35,9 @@ export function orderOf(buf, n, p) {
   for (let i = 0; i < n; i++) {
     const x = buf[i * 4], y = buf[i * 4 + 1];
     let ok;
-    if (k === 0) ok = Math.abs(nearest(x, COL_X)) < 0.012;
-    else if (k === 2) ok = Math.abs(nearest(y, ROW_Y)) < 0.012;
-    else if (k === 3) ok = Math.abs(nearest(x, p.own)) < 0.012;
+    if (k === 0) ok = Math.min(Math.abs(nearest(x, COL_X)), Math.abs(y - TOPY)) < 0.014;
+    else if (k === 2) ok = Math.min(Math.abs(nearest(y, ROW_Y)), Math.abs(x - LEFTX)) < 0.014;
+    else if (k === 3) ok = Math.min(Math.abs(nearest(x, p.own)), Math.abs(y - BAR_Y)) < 0.014;
     else { const g = chlGrad(x, y); ok = Math.abs(chl(x, y)) / Math.max(Math.hypot(g[0], g[1]), 1) < 0.008; }
     if (ok) on++;
   }
@@ -43,7 +48,7 @@ const UPDATE_VS = `#version 300 es
 precision highp float;
 layout(location=0) in vec4 aState;
 uniform vec4 uW; uniform float uCols[6]; uniform float uRows[11]; uniform float uOwn[6]; uniform vec3 uHot[5];
-uniform uint uFrame; uniform float uF; uniform vec4 uPhys; uniform vec2 uPhys2;
+uniform uint uFrame; uniform float uF; uniform float uBar; uniform vec4 uPhys; uniform vec2 uPhys2;
 out vec4 vState;
 const float PI = 3.14159265;
 float nearArr6(float x, float a[6]) { float b = 9.0; for (int i = 0; i < 6; i++) { float d = a[i] - x; if (abs(d) < abs(b)) b = d; } return b; }
@@ -52,20 +57,27 @@ uint hh(uint x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu
 void main() {
   vec2 p = aState.xy, v = aState.zw;
   float dc = nearArr6(p.x, uCols), dr = nearRows(p.y), dw = nearArr6(p.x, uOwn);
-  float cx3 = cos(3.0*PI*p.x), cx5 = cos(5.0*PI*p.x), cy3 = cos(3.0*PI*p.y), cy5 = cos(5.0*PI*p.y);
-  float u = cx3*cy5 - cx5*cy3;
-  vec2 g = vec2(-3.0*PI*sin(3.0*PI*p.x)*cy5 + 5.0*PI*sin(5.0*PI*p.x)*cy3, -5.0*PI*cx3*sin(5.0*PI*p.y) + 3.0*PI*cx5*sin(3.0*PI*p.y));
+  float fm = 3.0 + (uF - 301.0) / 70.0, fn = 5.0 + (uF - 301.0) / 45.0;
+  float cxm = cos(fm*PI*p.x), cxn = cos(fn*PI*p.x), cym = cos(fm*PI*p.y), cyn = cos(fn*PI*p.y);
+  float u = cxm*cyn - cxn*cym;
+  vec2 g = vec2(-fm*PI*sin(fm*PI*p.x)*cyn + fn*PI*sin(fn*PI*p.x)*cym, -fn*PI*cxm*sin(fn*PI*p.y) + fm*PI*cxn*sin(fm*PI*p.y));
   vec2 td = -u * g / max(dot(g, g), 1.0);
   float tl = length(td); if (tl > 0.1) td *= 0.1 / tl;
   float lw = uPhys2.x;
-  float wOff = max(0.0, 1.0 - (uW.x + uW.y + uW.z + uW.w));
+  float cdy = 0.012 - p.y, rdx = 0.012 - p.x, ody = uBar - p.y;
+  vec2 tc = abs(dc) <= abs(cdy) ? vec2(dc, 0.0) : vec2(0.0, cdy);
+  vec2 tr = abs(dr) <= abs(rdx) ? vec2(0.0, dr) : vec2(rdx, 0.0);
+  vec2 to = abs(dw) <= abs(ody) ? vec2(dw, 0.0) : vec2(0.0, ody);
+  float wOff = max(0.0, 1.0 - (uW.x + uW.z + uW.w));
+  float cF = 0.72 + 0.28 * clamp(uW.y, 0.0, 1.0);
   float aOff = 0.78 + 0.22 * sin(uF * 0.05 + p.x * 11.0) * sin(uF * 0.037 - p.y * 9.0);
-  float A = wOff * aOff + uW.x * (1.0 - exp(-abs(dc) / lw)) + uW.y * (1.0 - exp(-length(td) / lw)) + uW.z * (1.0 - exp(-abs(dr) / lw)) + uW.w * (1.0 - exp(-abs(dw) / lw));
+  float aFig = mix(aOff, 1.0 - exp(-tl / lw), cF);
+  float A = wOff * aFig + uW.x * (1.0 - exp(-length(tc) / lw)) + uW.z * (1.0 - exp(-length(tr) / lw)) + uW.w * (1.0 - exp(-length(to) / lw));
   A = max(A, uPhys.w);
   float hot = 0.0;
   for (int i = 0; i < 5; i++) { vec2 q = p - uHot[i].xy; hot += uHot[i].z * exp(-dot(q, q) / (uPhys2.y * uPhys2.y)); }
   A += hot * 1.9;
-  vec2 pull = uW.x * vec2(dc, 0.0) + uW.y * td + uW.z * vec2(0.0, dr) + uW.w * vec2(dw, 0.0);
+  vec2 pull = wOff * cF * td + uW.x * tc + uW.z * tr + uW.w * to;
   pull *= 1.0 - clamp(hot, 0.0, 0.85);
   uint id = uint(gl_VertexID);
   uint a = hh(id * 747796405u + uFrame * 2891336453u + 0x1234567u);
@@ -92,13 +104,13 @@ void main() {
   float sp = length(aState.zw);
   float calm = 1.0 - smoothstep(0.0006, 0.007, sp);
   float rr = fract(sin(float(gl_VertexID) * 12.9898) * 43758.5453);
-  gl_PointSize = uPx * (0.8 + 0.85 * rr);
-  float t = 0.0065;
+  float t = 0.0085;
   float red = uW.x * step(abs(p.x - uRed.x), t) + uW.z * step(abs(p.y - uRed.y), t) + uW.w * (step(abs(p.x - uRed.z), t) + step(abs(p.x - uRed.w), t));
   red = clamp(red, 0.0, 1.0);
+  gl_PointSize = uPx * (0.8 + 0.85 * rr) * mix(mix(0.8, 1.0, uDark), 1.4, red);
   vec3 col = mix(uInk, uRedC, red);
-  float a = mix(0.4, 0.95, calm) * (0.62 + 0.38 * rr);
-  a = mix(a, min(1.0, a * 1.15), red);
+  float a = mix(0.4, 0.95, calm) * (0.62 + 0.38 * rr) * mix(0.62, 1.0, uDark);
+  a = mix(a, 1.0, red);
   vC = vec4(col * a, a);
 }`;
 const DRAW_FS = `#version 300 es
@@ -129,7 +141,7 @@ function createGL(canvas, count) {
   const up = program(gl, UPDATE_VS, UPDATE_FS, ['vState']);
   const dr = program(gl, DRAW_VS, DRAW_FS);
   const U = {}, D = {};
-  for (const n of ['uW', 'uCols', 'uRows', 'uOwn', 'uHot', 'uFrame', 'uF', 'uPhys', 'uPhys2']) U[n] = gl.getUniformLocation(up, n);
+  for (const n of ['uW', 'uCols', 'uRows', 'uOwn', 'uHot', 'uFrame', 'uF', 'uPhys', 'uPhys2', 'uBar']) U[n] = gl.getUniformLocation(up, n);
   for (const n of ['uPx', 'uW', 'uRed', 'uInk', 'uRedC', 'uDark']) D[n] = gl.getUniformLocation(dr, n);
   const data = seedState(count);
   const bufs = [gl.createBuffer(), gl.createBuffer()];
@@ -153,7 +165,7 @@ function createGL(canvas, count) {
       gl.uniform4f(U.uW, p.w[0], p.w[1], p.w[2], p.w[3]);
       gl.uniform1fv(U.uCols, colsA); gl.uniform1fv(U.uRows, rowsA); gl.uniform1fv(U.uOwn, new Float32Array(p.own));
       gl.uniform3fv(U.uHot, new Float32Array(p.hot.flat()));
-      gl.uniform1ui(U.uFrame, frame++ >>> 0); gl.uniform1f(U.uF, p.f);
+      gl.uniform1ui(U.uFrame, frame++ >>> 0); gl.uniform1f(U.uF, p.f); gl.uniform1f(U.uBar, BAR_Y);
       gl.uniform4f(U.uPhys, PHYS.kick, PHYS.damp, PHYS.pull, PHYS.floor); gl.uniform2f(U.uPhys2, PHYS.lineW, PHYS.hotR);
       gl.enable(gl.RASTERIZER_DISCARD);
       gl.bindVertexArray(vaos[cur]); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tfs[1 - cur]);
@@ -168,9 +180,9 @@ function createGL(canvas, count) {
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform1f(D.uPx, px); gl.uniform4f(D.uW, p.w[0], p.w[1], p.w[2], p.w[3]); gl.uniform4f(D.uRed, p.red[0], p.red[1], p.red[2], p.red[3]);
       if (p.dark) { gl.uniform3f(D.uInk, 0.93, 0.89, 0.80); gl.uniform3f(D.uRedC, 1.0, 0.27, 0.17); }
-      else { gl.uniform3f(D.uInk, 0.05, 0.05, 0.06); gl.uniform3f(D.uRedC, 0.80, 0.10, 0.06); }
+      else { gl.uniform3f(D.uInk, 0.05, 0.05, 0.06); gl.uniform3f(D.uRedC, 0.86, 0.06, 0.02); }
       gl.uniform1f(D.uDark, p.dark ? 1 : 0);
-      gl.bindVertexArray(vaos[cur]); gl.drawArrays(gl.POINTS, 0, n); gl.bindVertexArray(null);
+      gl.bindVertexArray(vaos[cur]); gl.drawArrays(gl.POINTS, 0, p.dark ? n : (n * 0.78) | 0); gl.bindVertexArray(null);
       gl.disable(gl.BLEND);
     },
     read(m) {
@@ -208,21 +220,25 @@ function create2D(canvas, count) {
     kind: 'canvas2d', get count() { return n; }, set count(v) { n = Math.min(count, Math.max(1000, v | 0)); },
     lost: { v: false },
     step(p) {
-      const [wc, wd, wr, wo] = p.w, wOff = Math.max(0, 1 - (wc + wd + wr + wo)), lw = PHYS.lineW;
+      const [wc, wd, wr, wo] = p.w, wOff = Math.max(0, 1 - (wc + wr + wo)), lw = PHYS.lineW;
       frame++;
       for (let i = 0; i < n; i++) {
         let x = s[i * 4], y = s[i * 4 + 1], vx = s[i * 4 + 2], vy = s[i * 4 + 3];
         const dc = nearest(x, COL_X), dr = nearest(y, ROW_Y), dw = nearest(x, p.own);
-        const u = chl(x, y), g = chlGrad(x, y), gg = Math.max(g[0] * g[0] + g[1] * g[1], 1);
+        const [fm, fn] = mn(p.f);
+        const u = chl(x, y, fm, fn), g = chlGrad(x, y, fm, fn), gg = Math.max(g[0] * g[0] + g[1] * g[1], 1);
+        const cdy = TOPY - y, rdx = LEFTX - x, ody = BAR_Y - y;
+        const tc = Math.abs(dc) <= Math.abs(cdy) ? [dc, 0] : [0, cdy], tr = Math.abs(dr) <= Math.abs(rdx) ? [0, dr] : [rdx, 0], to = Math.abs(dw) <= Math.abs(ody) ? [dw, 0] : [0, ody];
+        const cF = 0.72 + 0.28 * Math.min(1, Math.max(0, wd));
         let tdx = -u * g[0] / gg, tdy = -u * g[1] / gg; const tl = Math.hypot(tdx, tdy); if (tl > 0.1) { tdx *= 0.1 / tl; tdy *= 0.1 / tl; }
         const aOff = 0.78 + 0.22 * Math.sin(p.f * 0.05 + x * 11) * Math.sin(p.f * 0.037 - y * 9);
-        let A = wOff * aOff + wc * (1 - Math.exp(-Math.abs(dc) / lw)) + wd * (1 - Math.exp(-tl / lw)) + wr * (1 - Math.exp(-Math.abs(dr) / lw)) + wo * (1 - Math.exp(-Math.abs(dw) / lw));
+        let A = wOff * (aOff + (1 - Math.exp(-tl / lw) - aOff) * cF) + wc * (1 - Math.exp(-Math.hypot(...tc) / lw)) + wr * (1 - Math.exp(-Math.hypot(...tr) / lw)) + wo * (1 - Math.exp(-Math.hypot(...to) / lw));
         A = Math.max(A, PHYS.floor);
         let hot = 0;
         for (const h of p.hot) { if (h[2] > 0) { const qx = x - h[0], qy = y - h[1]; hot += h[2] * Math.exp(-(qx * qx + qy * qy) / (PHYS.hotR * PHYS.hotR)); } }
         A += hot * 1.9;
         const k = 1 - Math.min(hot, 0.85);
-        const px = (wc * dc + wd * tdx + wo * dw) * k, py = (wd * tdy + wr * dr) * k;
+        const fw = wOff * cF, px = (fw * tdx + wc * tc[0] + wr * tr[0] + wo * to[0]) * k, py = (fw * tdy + wc * tc[1] + wr * tr[1] + wo * to[1]) * k;
         let rx = rnd() * 2 - 1, ry = rnd() * 2 - 1; rx *= Math.abs(rx); ry *= Math.abs(ry);
         vx = vx * PHYS.damp + px * PHYS.pull + rx * A * PHYS.kick;
         vy = vy * PHYS.damp + py * PHYS.pull + ry * A * PHYS.kick;
@@ -235,16 +251,16 @@ function create2D(canvas, count) {
     draw(p, px) {
       const W = canvas.width, H = canvas.height; ctx.clearRect(0, 0, W, H);
       const ink = p.dark ? '236,226,204' : '14,14,16', red = p.dark ? '255,69,43' : '204,26,15';
-      const sz = Math.max(1.5, px * 1.15); ctx.globalCompositeOperation = 'source-over';
+      const sz = Math.max(1.4, px * (p.dark ? 1.1 : 0.95)); ctx.globalCompositeOperation = 'source-over';
       const [wc, , wr, wo] = p.w;
       const buckets = [[], []];
       for (let i = 0; i < n; i++) {
         const x = s[i * 4], y = s[i * 4 + 1];
-        const isRed = (wc * (Math.abs(x - p.red[0]) < 0.0065) + wr * (Math.abs(y - p.red[1]) < 0.0065) + wo * (Math.abs(x - p.red[2]) < 0.0065 || Math.abs(x - p.red[3]) < 0.0065)) > 0.5;
+        const isRed = (wc * (Math.abs(x - p.red[0]) < 0.0085) + wr * (Math.abs(y - p.red[1]) < 0.0065) + wo * (Math.abs(x - p.red[2]) < 0.0065 || Math.abs(x - p.red[3]) < 0.0065)) > 0.5;
         buckets[isRed ? 1 : 0].push(i);
       }
       for (let b = 0; b < 2; b++) {
-        ctx.fillStyle = `rgba(${b ? red : ink},${p.dark ? 0.7 : 0.8})`;
+        ctx.fillStyle = `rgba(${b ? red : ink},${b ? 1 : (p.dark ? 0.7 : 0.55)})`;
         for (const i of buckets[b]) ctx.fillRect(s[i * 4] * W - sz / 2, s[i * 4 + 1] * H - sz / 2, sz, sz);
       }
       ctx.globalCompositeOperation = 'source-over';
