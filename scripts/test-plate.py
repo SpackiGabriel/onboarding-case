@@ -156,7 +156,7 @@ try:
             pg.locator('#opts button').first.click()
             # the answer: one sentence and one number, labelled model
             until(pg, '!document.querySelector("#answer").hidden')
-            idle_ok('Checked 15', 'answer')
+            idle_ok('15 checks', 'answer')
             check(pg.evaluate('document.querySelector("#ans-num").textContent') == '14,495', f'{tag} answer number computed from the model')
             check(pg.evaluate('document.querySelectorAll("#doubt:not([hidden])").length') == 0, f'{tag} no doubt open once answered')
             # engine room: ledger computed from the model, source cells aligned under the sand
@@ -185,7 +185,7 @@ try:
                 check(a == c, f'{tag} rule 6: reduced motion plate is byte-identical 0.8 s apart')
             else:
                 import time; time.sleep(10)   # the one fixed idle wait: nothing may fade, advance or reset on its own
-                check(en['handoff']['kept'] in text() and 'Checked 15' in text() and pg.evaluate('__plate.S.answers.owner') == 'one', f'{tag} rule 6: key text still present after 10 s idle')
+                check(en['handoff']['kept'] in text() and '15 checks' in text() and pg.evaluate('__plate.S.answers.owner') == 'one', f'{tag} rule 6: key text still present after 10 s idle')
             check(not errs, f'{tag} console clean {errs[:3]}')
             ctx.close()
 

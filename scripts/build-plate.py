@@ -47,7 +47,6 @@ for lang, name, other in (('en', 'index.html', 'pt.html'), ('pt', 'pt.html', 'in
            .replace('{{wordmark}}', e(m['wordmark'])).replace('{{author}}', e(m['author'])).replace('{{github}}', e(m['github']))
            .replace('{{about}}', e(m['about'])).replace('{{engine}}', e(m['engine'])).replace('{{research}}', e(m['investigation']))
            .replace('{{lang_label}}', e(m['lang'])).replace('{{title}}', e(c['title'])).replace('{{hint}}', e(c['first_screen_hint']))
-           .replace('{{dial_label}}', e(c['dial_label']))
            .replace('{{table}}', table(c)))
     (d / name).write_text(out, encoding='utf-8')
     print('wrote', name, len(out))

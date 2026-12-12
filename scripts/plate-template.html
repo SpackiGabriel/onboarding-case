@@ -45,10 +45,10 @@
     <p class="premise"><span id="premise-t"></span> <button type="button" id="a-engine"></button></p>
     <div class="offer" id="offer"><div class="row"><button type="button" id="h-keep"></button><button type="button" id="h-no"></button></div></div>
   </section>
-  <aside class="account" id="account" hidden><p id="acc-t"></p><span class="evtag" id="acc-tag"></span></aside>
+  <aside class="account" id="account" hidden><p id="acc-t"></p></aside>
   <p class="mnote" id="mnote" hidden></p>
   <aside class="ledger" id="ledger" hidden aria-labelledby="led-h" tabindex="-1">
-    <header><h2 id="led-h"></h2><span class="evtag" id="led-tag"></span><button type="button" class="close" id="led-close"></button></header>
+    <header><h2 id="led-h"></h2><button type="button" class="close" id="led-close"></button></header>
     <ul class="tally" id="tally"></ul>
     <div id="steps"></div>
   </aside>
@@ -58,7 +58,7 @@
       <div class="rule"></div><div class="ticks"></div><div id="notches"></div>
       <div class="knob" id="knob"></div>
       <input id="freq" type="range" min="100" max="740" step="1" value="112" aria-describedby="freq-d">
-      <div class="dlab"><span>{{dial_label}}</span><output id="hz" for="freq">112</output></div>
+      <div class="dlab"><output id="hz" for="freq">112</output></div>
     </div>
     <span class="sr" id="freq-d"></span>
   </div>

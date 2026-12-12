@@ -117,7 +117,7 @@ const DRAW_VS = `#version 300 es
 precision highp float;
 layout(location=0) in vec4 aState;
 uniform float uPx; uniform vec2 uA; uniform vec4 uRect; uniform vec4 uHot[5]; uniform float uHotR;
-uniform float uQuiet; uniform float uOut; uniform float uIn; uniform vec4 uMask[16]; uniform float uHalo; uniform vec3 uInk; uniform vec3 uRedC; uniform float uDark;
+uniform float uQuiet; uniform float uOut; uniform float uIn; uniform float uS; uniform vec4 uMask[16]; uniform float uHalo; uniform vec3 uInk; uniform vec3 uRedC; uniform float uDark;
 out vec4 vC;
 void main() {
   vec2 p = aState.xy;
@@ -133,6 +133,8 @@ void main() {
   float clear = 1.0;
   for (int i = 0; i < 16; i++) { vec4 m = uMask[i]; if (m.z > m.x) { vec2 dd = vec2(max(max(m.x - p.x, p.x - m.z), 0.0), max(max(m.y - p.y, p.y - m.w), 0.0)) * uA; clear *= smoothstep(0.0, uHalo, length(dd)); } }
   dim *= clear;
+  float eb = min(min(p.x, 1.0 - p.x) * uA.x, min(p.y, 1.0 - p.y) * uA.y) * uS;
+  dim *= smoothstep(5.0, 22.0, eb);
   gl_PointSize = uPx * (0.8 + 0.9 * rr) * mix(mix(1.25, 1.0, uDark), 1.35, red);
   vec3 col = mix(uInk, uRedC, red);
   float a = mix(0.42, 0.97, calm) * (0.64 + 0.36 * rr);
@@ -166,7 +168,7 @@ function createGL(canvas, count) {
   const dr = program(gl, DRAW_VS, DRAW_FS);
   const U = {}, D = {};
   for (const n of ['uA', 'uW', 'uG', 'uCols', 'uRows', 'uOwn', 'uColE', 'uRowE', 'uRule', 'uMix', 'uAcc', 'uRect', 'uHot', 'uPtr', 'uFrame', 'uF', 'uPhys', 'uPhys2', 'uMask', 'uHotMask']) U[n] = gl.getUniformLocation(up, n);
-  for (const n of ['uPx', 'uA', 'uRect', 'uHot', 'uHotR', 'uQuiet', 'uOut', 'uIn', 'uMask', 'uHalo', 'uInk', 'uRedC', 'uDark']) D[n] = gl.getUniformLocation(dr, n);
+  for (const n of ['uPx', 'uA', 'uRect', 'uHot', 'uHotR', 'uQuiet', 'uOut', 'uIn', 'uS', 'uMask', 'uHalo', 'uInk', 'uRedC', 'uDark']) D[n] = gl.getUniformLocation(dr, n);
   const data = seedState(count);
   const bufs = [gl.createBuffer(), gl.createBuffer()], vaos = [gl.createVertexArray(), gl.createVertexArray()], tfs = [gl.createTransformFeedback(), gl.createTransformFeedback()];
   bufs.forEach((b, i) => {
@@ -183,7 +185,7 @@ function createGL(canvas, count) {
     step(p) {
       const u = unitsFor(p.S);
       gl.useProgram(up);
-      gl.uniform2f(U.uA, p.A[0], p.A[1]); gl.uniform4f(U.uW, p.w[0], p.w[1], p.w[2], p.w[3]); gl.uniform1f(U.uG, p.g);
+      gl.uniform2f(U.uA, p.A[0], p.A[1]); { const w = p.wSim || p.w; gl.uniform4f(U.uW, w[0], w[1], w[2], w[3]); } gl.uniform1f(U.uG, p.g);
       gl.uniform1fv(U.uCols, F32(p.cols)); gl.uniform1fv(U.uRows, F32(p.rows)); gl.uniform1fv(U.uOwn, F32(p.own)); gl.uniform1fv(U.uColE, F32(p.colE)); gl.uniform1fv(U.uRowE, F32(p.rowE));
       gl.uniform4f(U.uRule, ...p.rule); gl.uniform4f(U.uMix, ...p.mix); gl.uniform1f(U.uAcc, p.acc); gl.uniform4f(U.uRect, ...p.rect);
       gl.uniform4fv(U.uHot, F32(p.hot.flat())); gl.uniform3f(U.uPtr, ...p.ptr);
@@ -201,7 +203,7 @@ function createGL(canvas, count) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(dr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform1f(D.uPx, p.px); gl.uniform2f(D.uA, p.A[0], p.A[1]); gl.uniform4f(D.uRect, ...p.rect); gl.uniform4fv(D.uHot, F32(p.hot.flat())); gl.uniform1f(D.uHotR, u.hotR); gl.uniform4fv(D.uMask, F32(p.masks)); gl.uniform1f(D.uHalo, u.halo * 0.8);
-      gl.uniform1f(D.uQuiet, p.quiet); gl.uniform1f(D.uOut, p.out); gl.uniform1f(D.uIn, p.inA); gl.uniform3f(D.uInk, ...ink); gl.uniform3f(D.uRedC, ...red); gl.uniform1f(D.uDark, p.dark ? 1 : 0);
+      gl.uniform1f(D.uQuiet, p.quiet); gl.uniform1f(D.uS, p.S); gl.uniform1f(D.uOut, p.out); gl.uniform1f(D.uIn, p.inA); gl.uniform3f(D.uInk, ...ink); gl.uniform3f(D.uRedC, ...red); gl.uniform1f(D.uDark, p.dark ? 1 : 0);
       gl.bindVertexArray(vaos[cur]); gl.drawArrays(gl.POINTS, 0, n); gl.bindVertexArray(null);
       gl.disable(gl.BLEND);
     },
@@ -245,7 +247,7 @@ function create2D(canvas, count) {
   return {
     kind: 'canvas2d', get count() { return n; }, set count(v) { n = Math.min(count, Math.max(1000, v | 0)); }, lost: { v: false },
     step(p) {
-      const u = unitsFor(p.S); u.kick *= p.kick; const [ax, ay] = p.A, [wc, wd, wr, wo] = p.w, g = p.g, L = u.lineW;
+      const u = unitsFor(p.S); u.kick *= p.kick; const [ax, ay] = p.A, [wc, wd, wr, wo] = (p.wSim || p.w), g = p.g, L = u.lineW;
       const wS = wc + wr + wo + g, wOff = Math.max(0, 1 - wS), cF = 0.72 + 0.28 * Math.min(1, Math.max(0, wd));
       const [fm, fn] = [3 + (p.f - 301) / 70, 5 + (p.f - 301) / 45];
       const R = p.rect, padx = u.pad / ax, pady = u.pad / ay;

@@ -66,12 +66,12 @@ function applyCopy() {
   $('#b-about').textContent = t('masthead.about'); $('#b-engine').textContent = t('masthead.engine'); $('#b-research').textContent = t('masthead.investigation');
   $('.lang').textContent = t('masthead.lang');
   $('#b-more').setAttribute('aria-label', [t('masthead.github'), t('masthead.investigation'), t('masthead.lang'), t('masthead.theme_light'), t('masthead.sound_on')].join(', '));
+  if (C.table_headers) $$('#sheet thead th[data-ref]').forEach((th, i) => { th.textContent = C.table_headers[LETTERS[i]]; });
   els.title.textContent = t('title'); $('.sheet caption').textContent = t('table_caption');
-  $('#freq-d').textContent = t('dial_aria'); $('.dlab span').textContent = t('dial_label');
+  $('#freq-d').textContent = t('dial_aria');
   $('#a-engine').textContent = t('masthead.engine');
   $('#h-keep').textContent = t('handoff.keep'); $('#h-no').textContent = t('handoff.cancel');
-  $('#led-h').textContent = t('engine_room.title'); $('#led-tag').textContent = t('evidence.demonstration'); $('#led-close').textContent = t('engine_room.close');
-  $('#acc-tag').textContent = t('evidence.simulated');
+  $('#led-h').textContent = t('engine_room.title'); $('#led-close').textContent = t('engine_room.close');
   $('#about-h').textContent = t('about.title'); $('#about-purpose').textContent = t('about.purpose'); $('#about-author').textContent = t('about.author');
   $('#about-comp').textContent = t('about.competencies'); $('#about-prov').textContent = t('about.provenance'); $('#about-repo').textContent = t('about.repo');
   $('#about-research').textContent = t('masthead.investigation'); $('#about-close').textContent = t('about.close');
@@ -116,7 +116,7 @@ function computeL() {
     sx = Math.round(pad); sw = W - sx - 34; sy = MAST + (vlab ? 100 : 44); sh = H - sy - bottom;
     if (openDoubt() && !allAnswered()) sh = Math.max(204, sh - doubtH - 32);
   }
-  L = { W, H, sx, sy, sw, sh, pad, stw: wide ? Math.round(Math.min(190, (W - sw) / 2 - 8)) : 24 };
+  L = { W, H, sx, sy, sw, sh, pad, stw: wide ? Math.round(Math.min(240, (W - sw) / 2 - 6)) : 24 };
   G = geom(L);
 }
 function placeStatic() {
@@ -127,6 +127,7 @@ function placeStatic() {
   $$('li', els.mCols).forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * COL_C[i]).toFixed(1)); li.style.setProperty('--y', hy.toFixed(1)); });
   $$('li', els.mRows).forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * COL_EDGE[1] / 2).toFixed(1)); li.style.setProperty('--y', (L.sy + L.sh * (i + 1.5) / NROW).toFixed(1)); });
   placeOwn();
+  if (vlab) { const avail = hy - MAST - 10; for (const ol of [els.mCols, els.mOwn]) $$('.t', ol).forEach(e => { e.style.fontSize = ''; const h = e.getBoundingClientRect().height; if (h > avail) e.style.fontSize = Math.max(11, Math.floor(15 * avail / h)) + 'px'; }); }
   // doubt, answer, account, ledger
   placeDoubt(); placeAnswer(); placeTags(); placeLedger(); drawEngine();
   els.sheetwrap.style.height = L.sh + 'px';
@@ -136,7 +137,7 @@ function placeOwn() {
   const names = $$('li:not([data-k])', els.mOwn), keys = $$('li[data-k]', els.mOwn);
   const xs = [(own[0] + own[1]) / 2, own[2], own[3], own[4], own[5]];
   names.forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * xs[i]).toFixed(1)); li.style.setProperty('--y', hy.toFixed(1)); });
-  keys.forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * own[i]).toFixed(1)); li.style.setProperty('--y', (hy + 22).toFixed(1)); li.classList.toggle('on', S.rev.own >= 1 && sp > 0.55 && !vlab); li.style.setProperty('--o', 1); });
+  keys.forEach((li, i) => { li.style.setProperty('--x', (L.sx + L.sw * own[i]).toFixed(1)); li.style.setProperty('--y', (hy + 22).toFixed(1)); li.classList.toggle('on', S.rev.own >= 1 && sp > 0.55 && !vlab && !openDoubt()); li.style.setProperty('--o', 1); });
 }
 const DBOX = 340;
 function doubtGeom() {
@@ -157,20 +158,12 @@ function placeDoubt() {
 function placeAnswer() {
   const a = els.answer; if (a.hidden) return;
   const h = a.offsetHeight;
-  if (!narrow) { a.style.setProperty('--ax', L.sx + 8); a.style.setProperty('--aw', Math.min(520, L.sw)); a.style.setProperty('--ay', Math.max(MAST + 40, L.H - 150 - h)); }
+  if (!narrow) { const aw = Math.min(560, L.sw); a.style.setProperty('--ax', Math.round(L.sx + (L.sw - aw) / 2)); a.style.setProperty('--aw', aw); a.style.setProperty('--ay', Math.max(MAST + 40, L.H - 150 - h)); }
   else { a.style.setProperty('--ax', L.pad); a.style.setProperty('--aw', L.W - L.pad * 2 - 28); a.style.setProperty('--ay', Math.max(MAST + 20, L.H - 150 - h)); }
   root.style.setProperty('--stw', L.stw);
 }
-function placeTags() {
-  const items = $$('li', els.tags), dock = narrow && !els.answer.hidden;
-  items.forEach((li, i) => {
-    const k = li.dataset.item, cells = DOUBTS[k].cells.map(([c, r]) => cellPx(c, r)), p = cells[Math.floor(cells.length / 2)];
-    let x = p.x; if (k === 'owner') x = L.sx + L.sw * ownLines(S.f, S.merge)[1];
-    let y = Math.min(Math.max(p.y, MAST + 30), L.H - 150);
-    if (dock) { x = L.pad + 6; y = els.answer.offsetTop - 24 - (items.length - 1 - i) * 34; li.classList.remove('flip'); }
-    else { const w = $('button', li).offsetWidth || 90; li.classList.toggle('flip', x + 14 + w > L.W - (S.handoff === 'kept' ? L.stw + 8 : L.pad)); }
-    li.style.setProperty('--x', x.toFixed(1)); li.style.setProperty('--y', y.toFixed(1));
-  });
+function placeTags() { // a quiet persistent rail under the masthead, aligned to the sheet
+  const r = els.tags.style; r.setProperty('--rl', narrow ? L.pad : L.sx); r.setProperty('--rt', MAST + 10); r.setProperty('--rw', (narrow ? L.W - L.pad * 2 : L.sw));
 }
 function placeLedger() {
   const e = els.ledger; if (e.hidden) return; requestAnimationFrame(moreCue);
@@ -216,23 +209,33 @@ function drawDoubtRing() {
   ring.setAttribute('x', x - r); ring.setAttribute('y', y0 - r); ring.setAttribute('width', r * 2); ring.setAttribute('height', y1 - y0 + r * 2); ring.setAttribute('rx', r); ring.style.opacity = vis;
   const g = doubtGeom(); let d;
   if (!narrow) { const bx = g.side ? g.left - 14 : g.left + DBOX + 14, x0 = g.side ? x + r : x - r; d = `M${x0},${g.cy} L${bx},${g.cy}`; }
-  else { const by = L.H - 160 - doubtH - 6; d = `M${x},${y1 + r} L${x},${by}`; }
+  else { const by = Math.round(els.doubt.getBoundingClientRect().top - 12); d = `M${x},${y1 + r} L${x},${Math.max(by, y1 + r)}`; }
   lead.setAttribute('d', d); lead.style.opacity = vis;
 }
 const xmark = els.xmark;
-function drawX() {
-  const vis = S.found.decoy && S.xOn && params.w[1] > 0.5;
-  showSvg(xmark, vis); if (!vis) return;
-  const cx = L.W * 0.5, cy = L.H * 0.46, s = 16;
-  if (!xmark.firstChild) { xmark.append(svg('line', {}), svg('line', {})); }
+const ghost = svg('g', { id: 'ghost', hidden: '' }); els.draw.prepend(ghost);
+function ghostBox() { const gx = L.sx + L.sw + 8, gw = Math.max(16, Math.min(L.sw * 0.14, L.W - L.pad - gx)); return { gx, gw }; }
+function drawX() { // the refusal as an image: the real grid stays faintly underneath, a dashed seventh column forms, then it is struck out
+  const w1 = params.w[1], vis = S.engine ? 0 : smooth(0.3, 0.8, w1);
+  if (vis < 0.03) { showSvg(ghost, false); showSvg(xmark, false); return; }
+  showSvg(ghost, true); ghost.style.opacity = vis;
+  if (ghost.dataset.k !== `${L.sx}|${L.sy}|${L.sw}|${L.sh}`) {
+    ghost.dataset.k = `${L.sx}|${L.sy}|${L.sw}|${L.sh}`; ghost.textContent = '';
+    const ln = (x1, y1, x2, y2) => ghost.append(svg('line', { x1, y1, x2, y2, class: 'gl' }));
+    COL_EDGE.forEach(f => ln(L.sx + L.sw * f, L.sy, L.sx + L.sw * f, L.sy + L.sh));
+    for (let i = 0; i <= NROW; i++) ln(L.sx, L.sy + L.sh * i / NROW, L.sx + L.sw, L.sy + L.sh * i / NROW);
+    const { gx, gw } = ghostBox(); ghost.append(svg('rect', { class: 'gd', x: gx, y: L.sy, width: gw, height: L.sh }));
+  }
+  const on = S.found.decoy && S.xOn; showSvg(xmark, on); if (!on) return;
+  const { gx, gw } = ghostBox(), cx = gx + gw / 2, cy = L.sy + L.sh / 2, s = Math.min(16, gw / 2 - 2);
+  if (!xmark.firstChild) xmark.append(svg('line', {}), svg('line', {}));
   const [a, b] = xmark.children; a.setAttribute('x1', cx - s); a.setAttribute('y1', cy - s); a.setAttribute('x2', cx + s); a.setAttribute('y2', cy + s); b.setAttribute('x1', cx - s); b.setAttribute('y1', cy + s); b.setAttribute('x2', cx + s); b.setAttribute('y2', cy - s);
-  xmark.style.opacity = Math.min(1, (params.w[1] - 0.5) * 3);
+  xmark.style.opacity = Math.min(1, smooth(0.3, 0.8, w1));
 }
-
 // ---------- doubts ----------
 const allAnswered = () => DOUBT_KEYS.every(k => S.answers[k]);
 const nAnswered = () => DOUBT_KEYS.filter(k => S.answers[k]).length;
-function openDoubt() { return DOUBT_KEYS.find(k => S.found[DOUBTS[k].needs] && !S.answers[k]) || null; }
+function openDoubt() { return DOUBT_KEYS.find(k => S.found[DOUBTS[k].needs] && !S.answers[k] && (k !== 'due' || S.mergeDone)) || null; }
 let shownDoubt = null;
 function renderDoubt() {
   const k = S.engine ? null : openDoubt();
@@ -241,7 +244,7 @@ function renderDoubt() {
   shownDoubt = k;
   if (!k) { els.doubt.hidden = true; els.opts.textContent = ''; return; }
   const d = C.doubts[k];
-  els.q.textContent = ''; d.prompt.split(/(PK-\d{4}|\b[A-F]\d{1,2}\b|\d+,\d+)/).forEach((part, i) => { if (i % 2) { const sp = document.createElement('span'); sp.className = 'nb'; sp.textContent = part; els.q.append(sp); } else els.q.append(part); }); els.opts.textContent = '';
+  els.opts.style.setProperty('--n', DOUBTS[k].options.length); els.q.textContent = ''; d.prompt.split(/(PK-\d{4}|\b[A-F]\d{1,2}\b|\d+,\d+)/).forEach((part, i) => { if (i % 2) { const sp = document.createElement('span'); sp.className = 'nb'; sp.textContent = part; els.q.append(sp); } else els.q.append(part); }); els.opts.textContent = '';
   for (const o of DOUBTS[k].options) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.v = o; b.textContent = d.options[o];
     b.addEventListener('click', () => answer(k, o)); els.opts.append(b);
@@ -263,7 +266,7 @@ function answer(k, v) {
   if (reduced) requestSettle();
 }
 function undo(k) {
-  S.answers[k] = null;
+  S.answers[k] = null; S.lock = false; S.gT = 0; S.handoff = 'offer';
   S.msg = { text: t('live.undone'), dom: S.dom }; setStatus(t('live.undone'));
   if (k === 'owner') S.mergeT = 0;
   renderTags(); relayout(); shownDoubt = '__';
@@ -271,6 +274,7 @@ function undo(k) {
   $('button', els.opts)?.focus({ preventScroll: true });
   if (reduced) requestSettle();
 }
+const REFS = { fee: 'E7', due: 'F7', owner: 'C4' };
 function renderTags(newKey) {
   els.tags.textContent = '';
   for (const k of DOUBT_KEYS) {
@@ -278,7 +282,8 @@ function renderTags(newKey) {
     const li = document.createElement('li'); li.dataset.item = k;
     const b = document.createElement('button'); b.type = 'button';
     const lab = C.doubts[k].options[v], chip = t('undo_chip', { answer: lab });
-    b.textContent = chip; b.setAttribute('aria-label', `${chip}. ${C.doubts[k].undo}`);
+    b.innerHTML = '<span class="r"></span><span class="c"></span>'; $('.r', b).textContent = REFS[k]; $('.c', b).textContent = chip;
+    b.setAttribute('aria-label', `${chip}. ${C.doubts[k].undo}`);
     b.addEventListener('click', () => undo(k)); li.append(b); els.tags.append(li);
     if (k === newKey) intro(li);
   }
@@ -291,7 +296,7 @@ function renderAnswer() {
   if (!show) { S.accT = 0; return; }
   const r = reading(S.answers);
   const tpl = C.answer.template.split('{rent}'), fill = s => s.replace('{owners}', r.owners).replace('{units}', r.units).replace('{fee}', nf.format(r.fee));
-  $('#ans-pre').textContent = fill(tpl[0]); $('#ans-num').textContent = nf.format(r.rent); $('#ans-post').textContent = fill(tpl[1] || '');
+  $('#ans-pre').textContent = fill(tpl[0]); $('#ans-num').textContent = nf.format(r.rent); $('#ans-post').textContent = fill(tpl[1] || '').replace(/^[.,:;\s]+/, '');
   $('#premise-t').textContent = premiseText();
   const off = $('#offer'); off.dataset.kept = kept ? '1' : '0';
   $('#h-no').hidden = S.handoff === 'declined';
@@ -300,8 +305,8 @@ function renderAnswer() {
   placeAnswer(); placeTags();
 }
 $('#h-keep').addEventListener('click', () => {
-  S.handoff = 'kept'; S.msg = null; S.dom = -2;
-  els.account.classList.add('pre'); renderAnswer(); intro(els.account, $('#acc-tag')); els.freq.focus({ preventScroll: true }); requestAnimationFrame(() => requestAnimationFrame(() => els.account.classList.remove('pre')));
+  S.handoff = 'kept'; S.msg = null; S.dom = -2; S.lock = true; S.gT = 1;
+  els.account.classList.add('pre'); renderAnswer(); intro(els.account); els.freq.focus({ preventScroll: true }); requestAnimationFrame(() => requestAnimationFrame(() => els.account.classList.remove('pre')));
 });
 $('#h-no').addEventListener('click', () => { S.handoff = 'declined'; renderAnswer(); $('#h-keep').focus({ preventScroll: true }); });
 $('#a-engine').addEventListener('click', () => openEngine($('#a-engine')));
@@ -320,7 +325,7 @@ function openEngine(from) {
 function closeEngine() {
   if (!S.engine) return; S.engine = false;
   document.body.dataset.view = allAnswered() ? 'answer' : 'plate'; $('#b-engine').setAttribute('aria-pressed', 'false');
-  S.gT = 0; S.outT = 1; els.ledger.hidden = true; $$('.hl').forEach(e => e.classList.remove('hl'));
+  S.gT = S.lock ? 1 : 0; S.outT = 1; els.ledger.hidden = true; $$('.hl').forEach(e => e.classList.remove('hl'));
   S.engineJustClosed = true; shownDoubt = '__'; relayout(); renderDoubt(); S.engineJustClosed = false; renderAnswer(); renderTags();
   setStatus(t('live.engine_closed')); say(t('live.engine_closed')); S.dom = -2;
   const o = S.engOpener && document.contains(S.engOpener) && !S.engOpener.closest('[hidden]') ? S.engOpener : $('#b-engine'); o.focus({ preventScroll: true });
@@ -349,7 +354,7 @@ function renderLedger() {
       btn.innerHTML = '<span class="s"></span><span class="c"></span><span class="k"></span>';
       $('.s', btn).textContent = s.label + (s.n > 1 ? ' ×' + s.n : ''); $('.c', btn).textContent = s.cells; $('.k', btn).textContent = s.step + (s.note ? ' · ' + s.note : '');
       btn.setAttribute('aria-label', `${s.label} ${s.cells}`);
-      btn.addEventListener('click', () => { const on = btn.getAttribute('aria-pressed') !== 'true'; $$('.steps button', ul).forEach(x => x.setAttribute('aria-pressed', 'false')); $$('.hl').forEach(e => e.classList.remove('hl')); btn.setAttribute('aria-pressed', String(on)); if (on) for (const tok of s.cells.split(' ')) for (const r of expandCells(tok)) $(`[data-ref="${r}"]`, els.sheet)?.classList.add('hl'); });
+      btn.addEventListener('click', () => { const on = btn.getAttribute('aria-pressed') !== 'true'; $$('.steps button', ul).forEach(x => x.setAttribute('aria-pressed', 'false')); $$('.hl').forEach(e => e.classList.remove('hl')); btn.setAttribute('aria-pressed', String(on)); $$('.sheet tr.pick').forEach(e => e.classList.remove('pick')); if (on) for (const tok of s.cells.split(' ')) for (const r of expandCells(tok)) { const c = $(`[data-ref="${r}"]`, els.sheet); c?.classList.add('hl'); c?.closest('tr')?.classList.add('pick'); } placeLedger(); });
       i.append(btn); sl.append(i);
     }
     li.append(sl); ul.append(li);
@@ -446,7 +451,7 @@ function easeTo(key, tgt, rate = 0.12) { const v = S[key]; S[key] = reduced ? tg
 function syncParams() {
   const f = S.f;
   params.f = f; params.dark = isDark(); params.A = [L.W / Math.min(L.W, L.H), L.H / Math.min(L.W, L.H)]; params.S = Math.min(L.W, L.H);
-  params.w = S.engine ? [0, 0, 0, 0] : weights(f);
+  params.w = S.engine ? [0, 0, 0, 0] : weights(f); params.wSim = S.g > 0.5 ? [0, 0, 0, 0] : params.w;
   easeTo('merge', S.mergeT); easeTo('quiet', S.quietT, 0.1); easeTo('acc', S.accT, 0.06); easeTo('g', S.gT, 0.09); easeTo('out', S.outT, 0.1);
   params.g = S.g; params.acc = S.acc; params.out = S.out; params.inA = 1 - 0.45 * S.g; params.kick = 1 - 0.5 * S.g;
   const sp = ownLines(f, S.merge); params.own = sp.map(G.X);
@@ -533,16 +538,16 @@ function onStructure(name) {
   relayout(); renderDoubt(); renderAnswer();
   if (name === 'columns') settleTitle();
 }
-function settleTitle() {
-  if (titleSmall) return; titleSmall = true; placeTitle();
-  if (reduced) els.title.classList.add('solid'); else els.title.addEventListener('transitionend', () => els.title.classList.add('solid'), { once: true });
-}
-let titleSmall = false;
+function settleTitle() { els.title.classList.add('gone'); }
 function placeTitle() {
-  const tt = els.title; tt.style.transform = 'none';
-  const r = tt.getBoundingClientRect(), fs = parseFloat(getComputedStyle(tt).fontSize);
-  if (titleSmall) { if (L.W < 700) tt.style.whiteSpace = 'nowrap'; const s = 19 / fs; tt.style.transform = `translate(${L.pad}px,${MAST + 12}px) scale(${s.toFixed(4)})`; }
-  else { const x = Math.round(Math.max(L.pad, (L.W - r.width) / 2)), y = Math.round(Math.max(MAST + 16, L.H * 0.44 - r.height / 2)); tt.style.transform = `translate(${x}px,${y}px)`; }
+  const tt = els.title; tt.style.transform = 'none'; tt.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(tt).fontSize);
+  if (L.W < 700) { // two lines at most, never below 40px
+    tt.style.maxWidth = Math.round(L.W - 2 * L.pad) + 'px';
+    while (fs > 40 && tt.getBoundingClientRect().height > fs * 0.84 * 2 + 6) { fs -= 3; tt.style.fontSize = fs + 'px'; }
+  }
+  const r = tt.getBoundingClientRect();
+  const x = Math.round(Math.max(L.pad, (L.W - r.width) / 2)), y = Math.round(Math.max(MAST + 16, L.H * 0.42 - r.height / 2)); tt.style.transform = `translate(${x}px,${y}px)`;
 }
 
 // ---------- clearing halos: sand parts around type ----------
@@ -568,6 +573,10 @@ function drawMerge() {
   const i = m.row - 2, y = L.sy + L.sh * (i + 1.5) / NROW, x0 = L.sx + L.sw * COL_EDGE[1], x1 = L.sx + L.sw, rh = L.sh / NROW;
   showSvg(strike, true); strike.style.opacity = vis;
   const [ln, pa] = strike.children; ln.setAttribute('x1', x0); ln.setAttribute('x2', x1); ln.setAttribute('y1', y); ln.setAttribute('y2', y);
+  if (!strike.dataset.armed) { // the merge draws itself; the question waits for the drawing to finish (an event, not a timer)
+    strike.dataset.armed = '1'; const len = x1 - x0; ln.style.strokeDasharray = len; ln.style.strokeDashoffset = reduced ? 0 : len; void ln.getBoundingClientRect(); ln.style.strokeDashoffset = 0;
+    Promise.allSettled(ln.getAnimations().map(an => an.finished)).then(() => { S.mergeDone = true; shownDoubt = '__'; relayout(); renderDoubt(); });
+  }
   pa.setAttribute('d', `M${x0 - 8},${y - rh} h-8 v${rh} h8`);
   const first = note.hidden; note.hidden = false; note.textContent = mergeNote(); note.style.opacity = vis;
   note.style.setProperty('--mx', Math.round(x0 + 14)); note.style.setProperty('--my', Math.round(y - rh * 0.62 - 12));
@@ -590,10 +599,11 @@ function updateStatus() {
   if (S.msg) { setStatus(S.msg.text); return; }
   const anyFound = S.found.columns || S.found.rows || S.found.owners || S.found.decoy;
   let txt;
-  if (S.dom === 0 && S.found.columns) txt = t('readout.columns', { n: checks().columns });
+  const ans = k => (S.answers[k] ? C.doubts[k].result[S.answers[k]] : null);
+  if (S.dom === 0 && S.found.columns) txt = ans('fee') ?? t('readout.columns', { n: checks().columns });
   else if (S.dom === 1 && S.found.decoy) txt = S.xOn ? t('decoy_refused', { n: 7 }) : t('live.noise');
-  else if (S.dom === 2 && S.found.rows) txt = t('readout.rows', { n: checks().rows });
-  else if (S.dom === 3 && S.found.owners) txt = t('readout.owners', { names: checks().owners, keys: 6, n: checks().owners });
+  else if (S.dom === 2 && S.found.rows) txt = ans('due') ?? t('readout.rows', { n: checks().rows });
+  else if (S.dom === 3 && S.found.owners) txt = (S.answers.owner ? t('readout.owners_answered', { n: reading(S.answers).owners }) : null) ?? t('readout.owners', { names: checks().owners, keys: 6, n: checks().owners });
   else if (S.dom >= 0) txt = ''; // a structure is forming: nothing to say until it has settled
   else txt = anyFound ? t('live.noise') : t('first_screen_hint');
   setStatus(txt);
@@ -704,7 +714,7 @@ if (reduced) {
 } else {
   placeTitle(); start();
   // rule 10: the structure offers itself. If nobody has touched the handle, it tunes to the first resonance once.
-  const offer = tm => { if (S.touched) return; if (tm - S.t0 < 550) { requestAnimationFrame(offer); return; } tuneTo(RES.columns.f, true); }; requestAnimationFrame(offer);
+  const offer = tm => { if (S.touched) return; if (tm - S.t0 < 900) { requestAnimationFrame(offer); return; } tuneTo(RES.columns.f, true); }; requestAnimationFrame(offer);
 }
 requestAnimationFrame(() => requestAnimationFrame(() => root.dataset.ready = '1'));
 
