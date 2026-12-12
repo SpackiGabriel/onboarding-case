@@ -17,8 +17,8 @@ function render(focus=false){
  const f=analyze(state.fixture,state.corrected),s=state.scene;
  $('fixture').value=state.fixture;
  $('scene-count').textContent=L('Scene','Cena')+' '+(s+1)+' / 5';
- const title=$('scene-title'),lead=$('scene-lead'),metric=$('scene-metric'),detail=$('scene-detail'),actions=$('actions');metric.textContent='';detail.textContent='';actions.replaceChildren();$('source').replaceChildren(table(f));
- $('decision').hidden=s!==3||state.fixture!=='ordinary'||state.corrected;
+ const title=$('scene-title'),lead=$('scene-lead'),metric=$('scene-metric'),detail=$('scene-detail'),actions=$('actions');metric.textContent='';metric.dataset.kind=s===1&&!busy&&!failed?'currency':'number';detail.textContent='';actions.replaceChildren();$('source').replaceChildren(table(f));
+ $('decision').hidden=busy||failed||s!==3||state.fixture!=='ordinary'||state.corrected;
  $('result').textContent=L('Recognized rows','Linhas reconhecidas')+': '+num(f.recognized)+' · '+L('New records','Novos registros')+': '+num(f.created);
  if(busy){title.textContent=L('The work continues.','O trabalho continua.');lead.textContent=L('No additional information is required. This is a simulated wait, not a real upload.','Nenhuma informação adicional é necessária. Esta é uma espera simulada, não um envio real.');actions.append(button(L('Cancel wait','Cancelar espera'),()=>choose(state.fixture)));}
  else if(failed){title.textContent=L('An interruption, not a dead end.','Uma interrupção, não um beco sem saída.');lead.textContent=L('The fictional file is still selected.','O arquivo fictício continua selecionado.');actions.append(button(L('Retry','Tentar de novo'),()=>simulate(false)));}
@@ -33,3 +33,9 @@ function render(focus=false){
 }
 $('fixture').addEventListener('change',e=>choose(e.target.value));$('back').onclick=()=>act('back');$('reset').onclick=()=>choose('ordinary');$('correct').onclick=()=>act('correct');$('wait').onclick=()=>simulate(false);$('fail').onclick=()=>simulate(true);
 $('enhanced').hidden=false;render();
+
+const heroToggle=$('hero-toggle'),heroFeedback=$('hero-feedback');
+const facts=analyze('ordinary'),rows=facts.rows.filter(row=>['new','existing'].includes(row.status));let grouped=false;
+const list=$('hero-units');
+function showUnits(){list.replaceChildren();const ordered=grouped?[...rows].sort((a,b)=>a.due-b.due||a.row-b.row):rows;for(const row of ordered){const li=node('li');const label=node('span',row.id);const due=node('strong',L('Day ','Dia ')+String(row.due).padStart(2,'0'));li.append(label,due);if(grouped&&row.due===facts.insight.day)li.className='match';list.append(li)}heroToggle.setAttribute('aria-pressed',String(grouped));heroToggle.textContent=grouped?L('Restore original order','Restaurar ordem original'):L('Group by due date','Agrupar por vencimento');heroFeedback.textContent=grouped?L('Seven of ten known dates fall on day five. The source values did not change.','Sete de dez vencimentos conhecidos caem no dia cinco. Os valores de origem não mudaram.'):L('Ten distinct units in original row order.','Dez unidades distintas na ordem original das linhas.');}
+heroToggle.addEventListener('click',()=>{grouped=!grouped;showUnits()});heroToggle.hidden=false;showUnits();

@@ -23,12 +23,15 @@ try:
      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
      assert page.locator('#scene-metric').inner_text()=='7 / 10'
      assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
-     page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(e)=>e===document.activeElement')
      page.screenshot(path=str(OUT/f'{locale}-{theme}-{width}-opening.png'),full_page=False)
+     page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(e)=>e===document.activeElement')
+     page.locator('#hero-toggle').click();assert page.locator('#hero-units .match').count()==7;assert page.locator('#hero-feedback').inner_text().strip()
      page.locator('.entry').click()
      page.locator('#actions button').focus();page.keyboard.press('Enter')
      assert page.locator('#scene-title').evaluate('(e)=>e===document.activeElement')
      assert page.locator('#scene-count').inner_text().endswith('2 / 5')
+     assert page.locator('#scene-metric').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
+     page.locator('#scene-title').evaluate('(e)=>e.blur()')
      page.screenshot(path=str(OUT/f'{locale}-{theme}-{width}-revelation.png'),full_page=False)
      page.locator('#actions button').click()
      assert page.locator('#scene-count').inner_text().endswith('3 / 5')
@@ -41,6 +44,7 @@ try:
      page.locator('#audit').evaluate('(e)=>e.open=true')
      assert page.locator('#source tbody tr').count()==12
      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+     page.locator('.stress').evaluate('(e)=>e.open=true')
      page.locator('#fixture').select_option('sparse');assert page.locator('#scene-metric').inner_text()=='4'
      page.locator('#fixture').select_option('empty');assert page.locator('#scene-metric').inner_text()==''
      page.locator('#actions button').click();assert page.locator('#scene-metric').inner_text()=='7 / 10'
