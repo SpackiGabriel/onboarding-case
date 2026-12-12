@@ -1,4 +1,4 @@
-# Design direction — recommendation, NOT approved
+# Design direction — Chladni committed (owner approved the direction); phase-3 build NOT yet approved for production
 
 Status: three working prototypes exist on isolated `exp/v2-*` branches and as review previews under `site/previews/`. Production (`site/index.html`) is unchanged. No direction is approved; this file records the recommendation and the reasoning so the owner can decide.
 
@@ -23,3 +23,6 @@ One synthetic rent roll with four doubts (a decimal comma that may be 8 % or 0.0
 
 ## Decisions that hold regardless of direction
 Real semantic `<table>` in the DOM; native controls for every gesture; synthetic data only; OFL fonts self-hosted with licence texts; numbers labelled as a model; evidence kinds kept distinct (Demonstration / Research finding / Hypothesis).
+
+## Phase 3 (committed direction: Quiet)
+The owner chose the Chladni plate and asked for much more. Result: `site/previews/plate/`. The plate is the page; an attention budget (one open question at a time, sand dimmed, everything else settled); the visitor's raw sheet lifts into structure; a refused column is drawn, not announced; "Show the work" lays the real sheet under the sand with a ledger computed from the code. Research: `docs/research/phase3-hci.md` (ten testable rules, all hypotheses), `docs/research/phase3-exemplars-voice.md`. Copy: `site/previews/plate/copy.json` (≈106 words primary path). Direction: `docs/phase3/DIRECTION.md`. Critique record and open defects: `docs/critiques/phase3.md` (final blind scores 70/100 visual, 7.0/10 editorial).

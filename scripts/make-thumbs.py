@@ -8,7 +8,7 @@ def setdev(pg,v): pg.evaluate("v=>{const r=document.querySelector('#dev');r.valu
 try:
   with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    for slug in ['darkroom','sentence','chladni']:
+    for slug in ['plate','darkroom','sentence','chladni']:
       for tag,(w,h,mob) in {'d':(1440,900,False),'m':(390,844,True)}.items():
         ctx=b.new_context(viewport={'width':w,'height':h},color_scheme='dark',device_scale_factor=1,is_mobile=mob,has_touch=mob)
         pg=ctx.new_page(); pg.goto(f'{base}{slug}/index.html',wait_until='networkidle')

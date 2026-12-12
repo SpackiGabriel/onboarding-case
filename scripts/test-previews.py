@@ -29,7 +29,7 @@ try:
   page.goto(old)
   page.locator('a[href="./recognition/"]').click();page.locator('#hero-toggle').click();assert page.locator('#hero-units .match').count()==7
 
-  for slug in ['chladni','darkroom','sentence']:
+  for slug in ['plate','chladni','darkroom','sentence']:
    for route,lang in [('index.html','en'),('pt.html','pt-BR')]:
     for w,h in [(1440,900),(390,844),(320,640)]:
      ctx=browser.new_context(viewport={'width':w,'height':h});pg=ctx.new_page();errs=[]
