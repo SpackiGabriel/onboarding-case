@@ -1,0 +1,14 @@
+{
+  "name": "unfold",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "python3 scripts/test-browser.py",
+    "verify": "node scripts/check.mjs && node scripts/test-http.mjs && python3 scripts/test-browser.py"
+  }
+}
