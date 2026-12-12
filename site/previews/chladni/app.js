@@ -123,8 +123,10 @@ function renderMode() {
   const key = currentKey();
   if (key !== lastKey) {
     lastKey = key;
-    const [a, b, c] = S.modes[key];
-    modeEl.textContent = a; readingEl.textContent = (b + ' ' + c).trim();
+    const [a, b, c, v] = S.modes[key];
+    modeEl.textContent = a; readingEl.textContent = b;
+    checkEl.textContent = '';
+    if (c) { const t = document.createElement('b'); t.className = 'verdict'; t.dataset.v = v; t.textContent = S.verdicts[v]; checkEl.append(t, ' ' + c); }
     modeEl.style.visibility = 'visible';
   }
   const f = Math.round(state.f);
@@ -143,7 +145,7 @@ function renderMode() {
     li.classList.toggle('low', i === 4);
     li.style.left = (PX(own[i]) * 100) + '%';
     const b = $('b', li), s = $('span', li);
-    b.textContent = OWN_NAMES[ni];
+    b.textContent = i === 1 ? '' : OWN_NAMES[ni];
     s.textContent = okafor ? (sp < 0.5 ? '' : (i === 0 ? '·4471' : '·9026')) : '';
     if (i >= 2) s.textContent = '';
   });
@@ -180,7 +182,8 @@ function renderUI() {
     if (state.sel === k) chip.setAttribute('aria-current', 'true');
     chip.title = a ? '' : S.q_locked.replace('{res}', resName(ITEM_NEEDS[k]));
     const hot = $(`.hot[data-item=${k}]`);
-    hot.hidden = !a;
+    hot.classList.toggle('locked', !a); hot.setAttribute('aria-disabled', String(!a));
+    hot.title = a ? '' : S.q_locked.replace('{res}', resName(ITEM_NEEDS[k]));
     hot.setAttribute('aria-label', S.q[k].legend);
     hot.dataset.done = String(!!state.answers[k]);
     hot.dataset.ans = state.answers[k] ? (S.q[k].ovl[state.answers[k]] || S.chips[k].split(' · ')[1]) : '';
@@ -274,7 +277,7 @@ function select(k, focus) {
   if (focus) { const r = $(`.qf[data-item=${k}] input:checked`) || $(`.qf[data-item=${k}] input`); r?.focus(); }
 }
 $$('.chips button').forEach(b => b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') === 'true') { say(b.title); return; } select(b.dataset.item, true); }));
-$$('.hot').forEach(b => b.addEventListener('click', () => select(b.dataset.item, true)));
+$$('.hot').forEach(b => b.addEventListener('click', () => { if (b.classList.contains('locked')) { say(b.title); return; } select(b.dataset.item, true); }));
 $$('.qf input').forEach(inp => inp.addEventListener('change', () => {
   const k = inp.name.slice(2); state.answers[k] = inp.value; state.manual = false;
   say(S.live_answer);

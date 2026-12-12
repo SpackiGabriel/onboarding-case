@@ -107,9 +107,9 @@ void main() {
   float t = 0.0085;
   float red = uW.x * step(abs(p.x - uRed.x), t) + uW.z * step(abs(p.y - uRed.y), t) + uW.w * (step(abs(p.x - uRed.z), t) + step(abs(p.x - uRed.w), t));
   red = clamp(red, 0.0, 1.0);
-  gl_PointSize = uPx * (0.8 + 0.85 * rr) * mix(mix(0.8, 1.0, uDark), 1.4, red);
+  gl_PointSize = uPx * (0.8 + 0.85 * rr) * mix(mix(0.95, 1.0, uDark), 1.4, red);
   vec3 col = mix(uInk, uRedC, red);
-  float a = mix(0.4, 0.95, calm) * (0.62 + 0.38 * rr) * mix(0.62, 1.0, uDark);
+  float a = mix(0.4, 0.95, calm) * (0.62 + 0.38 * rr) * mix(0.9, 1.0, uDark);
   a = mix(a, 1.0, red);
   vC = vec4(col * a, a);
 }`;
@@ -182,7 +182,7 @@ function createGL(canvas, count) {
       if (p.dark) { gl.uniform3f(D.uInk, 0.93, 0.89, 0.80); gl.uniform3f(D.uRedC, 1.0, 0.27, 0.17); }
       else { gl.uniform3f(D.uInk, 0.05, 0.05, 0.06); gl.uniform3f(D.uRedC, 0.86, 0.06, 0.02); }
       gl.uniform1f(D.uDark, p.dark ? 1 : 0);
-      gl.bindVertexArray(vaos[cur]); gl.drawArrays(gl.POINTS, 0, p.dark ? n : (n * 0.78) | 0); gl.bindVertexArray(null);
+      gl.bindVertexArray(vaos[cur]); gl.drawArrays(gl.POINTS, 0, p.dark ? n : (n * 0.9) | 0); gl.bindVertexArray(null);
       gl.disable(gl.BLEND);
     },
     read(m) {
@@ -260,7 +260,7 @@ function create2D(canvas, count) {
         buckets[isRed ? 1 : 0].push(i);
       }
       for (let b = 0; b < 2; b++) {
-        ctx.fillStyle = `rgba(${b ? red : ink},${b ? 1 : (p.dark ? 0.7 : 0.55)})`;
+        ctx.fillStyle = `rgba(${b ? red : ink},${b ? 1 : (p.dark ? 0.7 : 0.8)})`;
         for (const i of buckets[b]) ctx.fillRect(s[i * 4] * W - sz / 2, s[i * 4 + 1] * H - sz / 2, sz, sz);
       }
       ctx.globalCompositeOperation = 'source-over';
