@@ -37,3 +37,11 @@ Typography is the only protagonist, so it is the cheapest, fastest, most accessi
 - Unresolved words now share the sheet's hatch plus a 2px (2.5px in dark) wavy underline, light and wide with solid fill, instead of outline-only. Whispered weights/opacity raised, more so in dark and on small screens.
 - Copy shortened ("maybe three", "no idea why").
 - Known: mobile pinned sentence scrolls internally on 320px; the hero sheet scrolls horizontally on phones; `test-previews.py` flakiness remains pre-existing.
+
+## Round 4
+- One marking system in the sentence: a wavy underline means a guess (no hatch or tint on text). Hatch stays only on doubtful sheet cells. Legend is 13.8px type above the sentence (a one-line version on phones). Thin state raised (weight 230-300, opacity .58-.76).
+- Trace highlight in the sheet is now a tint, so the hero's fee column no longer shouts.
+- Mobile: native select replaces the tab strip, sentence is 20px and pinned with the question select while the card scrolls beneath, hero table drops tenant/owner/rent columns and both tables show scroll shadows.
+- Finished state: payout figure sits under the sentence as its answer; breakdown and source in the right column; one centred "Keep this work" band; the folded page hides the hero so there is no void; kept heading is baseline-aligned.
+- Type: word-spacing on condensed headings, word-joiners keep "A-102" on one line. Copy rewritten in plain voice, and the handoff states "Nothing is sent anywhere".
+- `npm run verify` was not run in full this round: `check.mjs`, `test-http.mjs` and (round 3) `test-browser.py` passed; `test-previews.py` is the known flaky pre-existing step.

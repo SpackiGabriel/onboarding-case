@@ -85,7 +85,7 @@
   const phrase = k => {
     const raw = T.tok[k.id];
     let s = typeof raw === 'string' ? raw : raw[k.v()];
-    return s.replace('{amount}', money(totalRent())).replace('{fee}', money(totalRent() * rate())).replace('{due}', T.due[S.due] || '');
+    return s.replace(/A-102/g, 'A\u2060-\u2060102').replace('{amount}', money(totalRent())).replace('{fee}', money(totalRent() * rate())).replace('{due}', T.due[S.due] || '');
   };
 
   function paintSentence() {
@@ -114,7 +114,7 @@
   function paintTrace() {
     clearHot();
     tCells.textContent = '';
-    if (!S.trace) { tCap.textContent = T.ui.traceCap; tTxt.textContent = T.ui.traceIdle; if (open(S.q)) hot(QSRC[S.q]()); return; }
+    if (!S.trace) { tCap.textContent = T.ui.traceCap; tTxt.textContent = T.ui.traceIdle; if (folded && open(S.q)) hot(QSRC[S.q]()); return; }
     const k = S.trace;
     const list = k.src();
     tCap.textContent = T.ui.traceCap;
@@ -137,10 +137,10 @@
   }
 
   /* ---------- question list (native radio group) ---------- */
-  document.querySelectorAll('input[name=focus]').forEach(r => r.addEventListener('change', () => {
-    S.focus = r.value; paintSentence();
-    say(T.focus[r.value]);
-  }));
+  const sel = $('#focus-sel');
+  const setFocus = v => { S.focus = v; sel.value = v; const r = document.querySelector('input[name=focus][value=' + v + ']'); if (r) r.checked = true; paintSentence(); say(T.focus[v]); };
+  document.querySelectorAll('input[name=focus]').forEach(r => r.addEventListener('change', () => setFocus(r.value)));
+  sel.addEventListener('change', () => setFocus(sel.value));
 
   /* ---------- resolver: one question at a time, bulk for the empty field ---------- */
   const chips = $('#chips'), qbox = $('#qbox'), left = $('#left');
@@ -196,7 +196,7 @@
   }
   function resolve(k, v) {
     S[k] = v;
-    S.focus = 'trust';
+    S.focus = 'trust'; sel.value = 'trust';
     document.querySelector('input[name=focus][value=trust]').checked = true;
     const nxt = ORDER.find(open); if (nxt) S.q = nxt;
     afterChange(T.q[k].said[v]);
@@ -205,7 +205,7 @@
   function acceptAll() {
     const was = ORDER.filter(open);
     ORDER.forEach(k => { if (open(k)) S[k] = T.q[k].proposed; });
-    S.focus = 'trust'; document.querySelector('input[name=focus][value=trust]').checked = true;
+    S.focus = 'trust'; sel.value = 'trust'; document.querySelector('input[name=focus][value=trust]').checked = true;
     afterChange(T.ui.acceptedAll);
     was.forEach(flash);
   }
@@ -233,7 +233,9 @@
   function paintInsight() {
     const done = ORDER.every(k => !open(k));
     insight.hidden = !done;
+    $('#ins-detail').hidden = !done;
     $('#hand').hidden = !done;
+    stage.classList.toggle('done', done);
     if (!done) return;
     const r = rate(), used = rowsUsed();
     const net = i => RENT[i] * (1 - r);
@@ -258,9 +260,9 @@
     e.preventDefault();
     const v = $('#mail').value.trim();
     const who = v.split('@')[0] || T.ui.you;
-    $('#kept-name').textContent = who;
+    $('#kept-name').textContent = who; S.trace = null;
     $('#kept-n').textContent = ORDER.filter(k => !open(k)).length;
-    vt(() => { S.step = 'kept'; S.focus = 'all'; document.querySelector('input[name=focus][value=all]').checked = true; paintSentence(); paintHand(); });
+    vt(() => { S.step = 'kept'; S.focus = 'all'; sel.value = 'all'; document.querySelector('input[name=focus][value=all]').checked = true; paintSentence(); paintHand(); });
     sent.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' });
     setTimeout(() => sent.classList.add('kept'), reduce.matches ? 0 : 450);
     say(T.ui.keptSay);
@@ -296,6 +298,7 @@
     };
     const t = vt(swap);
     const after = () => {
+      paintTrace();
       if (f) {
         const r = document.querySelector('input[name=focus]:checked'); if (r) r.focus({ preventScroll: true });
         if (scroll) stage.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
