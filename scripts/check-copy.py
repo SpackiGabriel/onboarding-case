@@ -19,7 +19,7 @@ BUDGET = [
  (r'^title$', 6, 'title'), (r'^first_screen_hint$', 10, 'hint'), (r'^readout\.', 8, 'readout'),
  (r'^decoy_refused$', 8, 'decoy'), (r'^doubts\.\w+\.prompt$', 18, 'doubt prompt'),
  (r'^doubts\.\w+\.options\.', 3, 'option'), (r'^doubts\.\w+\.result\.', 12, 'result'),
- (r'^overlay_note$', 14, 'overlay note'), (r'^handoff\.line$', 20, 'handoff'),
+ (r'^overlay_note$', 14, 'overlay note'), (r'^result_line$|^handoff\.kept$', 12, 'result screen'),(r'^engine_room\.steps', 8, 'step label'),(r'^engine_room\.ledger', 6, 'ledger'),
  (r'^handoff\.(keep|cancel)$', 2, 'button'), (r'^about\.purpose$', 40, 'about purpose'),
  (r'^about\.provenance$', 25, 'provenance'), (r'^evidence\.', 6, 'evidence label'),
  (r'^investigation\.entries\[\d+\]\.finding$', 35, 'finding'), (r'^investigation\.not_items\[', 6, 'not-item'),
@@ -78,7 +78,7 @@ def primary(d):
     for dk in ('fee', 'due', 'owner'):
         n += sum(words(v) for kk, v in d.items() if kk.startswith(f'doubts.{dk}.options.'))
         n += max(words(v) for kk, v in d.items() if kk.startswith(f'doubts.{dk}.result.'))
-    return n + words(d['handoff.line']) + words(d['handoff.keep'])
+    return n + words(d['result_line']) + words(d['handoff.keep'])
 pe, pp = primary(en), primary(pt)
 out(f'Primary path total (everything met in a full run, longest result per doubt, placeholders = 1 word): EN {pe}, PT {pp}, budget 120.')
 if pe > 120 or pp > 120: fails += 1

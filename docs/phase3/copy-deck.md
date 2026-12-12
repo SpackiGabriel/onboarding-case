@@ -28,24 +28,23 @@ The Chladni prototype page carries about 1,500 words of visible English (body te
 | # | Before (prototype) | After | Decision |
 |---|---|---|---|
 | 1 | "Your spreadsheet already has a structure. Tune the plate and the noise settles into it; only what cannot be resolved needs you. Tune in. Only what cannot settle needs you." (31 words) | nothing. Hint: "Drag the dial." | The claim was made three times and then made again by the plate. |
-| 2 | "Your sheet already has a shape." | "A sheet, settling." / "Uma planilha se acomoda." | The old line asserts something about the visitor's sheet, which here is a demonstration. The new one names what happens. |
-| 3 | "Cell E7 reads “0,08”. Is that 8 % or 0.08 %? One value, asked on its own." (17) | "E7 says 0,08. Is that 8 % or 0.08 %?" (9) | Trailing explainer cut. `0,08` stays with its comma as a cell value in both languages. |
+| 2 | "Your sheet already has a shape." | "A rent roll, settling." / "Planilha de aluguéis, tomando forma." | The old line asserts something about the visitor's sheet, which here is a demonstration. The new one names what happens. |
+| 3 | "Cell E7 reads “0,08”. Is that 8 % or 0.08 %? One value, asked on its own." (17) | "E7 says 0,08. Is that 8% or 0.08%?" (9) | Trailing explainer cut. `0,08` stays with its comma as a cell value in both languages. |
 | 4 | "The due day is empty in 3 rows (F7, F8, F11). One answer fills all three. One empty field, asked once for the whole column." (25) | "Due is empty in F7, F8 and F11. One answer covers them." (12) | Third sentence repeated the second. The only place the bulk nature is said. |
 | 5 | "“M. Okafor” holds two payout keys, PK-4471 and PK-9026. One person or two? A warning, not a blocker. Your call." (20) | "M. Okafor has two payout keys: PK-4471 in C2, PK-9026 in C4. Same person?" (14) | "Not a blocker" and the permission-giving "Your call" removed. Cell refs added (C2 and C4 were checked against `model.js` ROWS: row 2 = PK-4471, row 4 = PK-9026). |
 | 6 | "Your answer is an overlay. The original cell is never changed. Undo this answer" on every question | "Kept beside the sheet. The cell is unchanged." once; later answers get only "Undo E7" style labels | Rule 8. Undo names its referent, so the accessible name is specific (HCI rule 9). |
 | 7 | "Two owners, keep apart" / "One owner, two keys" / "Leave empty" | "Same person" / "Two people"; "Day 1" / "Day 5" / "Leave blank" | Three words max, equal weight, neither preselected (HCI rule 8). The order is not a recommendation: implementers should randomise or fix a neutral order, never mark one. |
-| 8 | "In a real product an account would now be created, and this same sheet, with your three answers as a reversible overlay, would continue exactly where you stopped. Here nothing is created, stored or sent. This is a demonstration." (41) | "Simulated: an account would keep this plate and your {n} answers." + kept line "Kept. Simulated, nothing is stored." (18 total) | Count is computed, not typed. States what is kept and what is simulated in one place. |
+| 8 | "In a real product an account would now be created, and this same sheet, with your three answers as a reversible overlay, would continue exactly where you stopped. Here nothing is created, stored or sent. This is a demonstration." (41) | Result line "Asked {asked} things. Checked {checked} without asking." + one disclaimer after Keep it: "Simulated. Nothing was saved." (round 2) | Count is computed, not typed. States what is kept and what is simulated in one place. |
 
 ## Key semantics the implementer needs
 
-- `masthead.lang` shows the language you would switch to. `theme_light` / `theme_dark` name the theme the button switches to. `sound_on` / `sound_off` are the state labels.
-- `readout.*` `{n}` comes from `checks()` in `model.js`: columns 6, rows 11, owners 5 names (before any answer; after the owner answer, 5 or 6).
+- Toggle rule (one rule for all): the label names what you get by pressing. `lang` shows the other language, `theme_light` shows while dark, `theme_dark` while light, `sound_on` shows while muted, `sound_off` while sound plays.
+- `readout.columns`/`rows` take `{n}` from `checks()` (6, 11). `readout.owners` takes `{names}` and `{keys}` (5 names, 6 keys before the answer), so it never says 5 owners while the question says two keys.
 - `decoy_refused` `{n}` is 7, the column count the refused figure proposes (the prototype's decoy mode says "7 columns"). The refusal check is the missing seventh header cell. The text deliberately does not give the reason on the plate. The reason, "no header cell for a seventh column", belongs in the engine room if shown.
 - Doubt option keys equal the model values (`'8'`, `'0.08'`, `'1'`, `'5'`, `'empty'`, `'one'`, `'two'`) so the UI can index `result` directly. Do not preselect.
 - `answer.template` takes `{owners} {units} {rent} {fee}` from `reading(answers)`. Render it with the `answer.model` label next to it. Rent and fee carry the model label because the fee depends on the answer to E7.
 - `engine_room.ledger` uses one/other forms. Counts must be computed: checks = count of check runs in `checks()` that returned clean; refused = 1 (the decoy); merged = `dupRows.length` (1: row 6, which the prototype sets aside rather than deleting); asked = number of doubts raised (3).
 - Discrepancy with DIRECTION.md: it says "four things were asked". The model has three doubts (E7, F7/F8/F11, Okafor), so the ledger shows 3. Either the direction text or the model is wrong; the deck follows the model.
-- `handoff.line` `{n}` = number of answers actually given (the line must not claim three if fewer).
 - `live.doubt` embeds the prompt so the screen-reader announcement matches the visible text.
 - Cell values, keys (PK-4471) and `0,08` are data, exempt from style rules. `0.08 %` in the EN option is the alternative reading and uses a point on purpose.
 
@@ -68,6 +67,14 @@ The Chladni prototype page carries about 1,500 words of visible English (body te
 - "Linha" is both a spreadsheet row and a plate line in PT. The copy therefore says "dono" when a plate line merges ("Okafor vira um só dono"), never "linha".
 - Length: PT stays within the same budgets, 120 words on the primary path (EN 120).
 - A native reviewer is still required. Items I am least sure of: "Ver bastidores" as a button, "Uma planilha se acomoda" as a title, "Prática de mercado" for practitioner-level evidence, "linhas unificadas" in the ledger.
+
+## Round 2 (blind critic 5.5/10: three voices, disclaimer said three times)
+
+Decisions applied: title names the thing ("rent roll"); the result screen states the premise as a fact (`result_line`, counts computed) and the only disclaimer is `handoff.kept`, shown after Keep it; the old conditional handoff line, the "Kept" line, the Model chip and the table's "Row 1 is the header" were deleted. Engine room title equals the nav button (The work / Bastidores); ledger labels drop repeated nouns; every step has a human label with the model step id as a secondary mono line (ids match `runChecks()` and `ledger()` in the producer's `model.js`). Evidence labels stay in the file for the Research panel; the producer should place at most one chip elsewhere. `answer.model` is gone: the sentence says "about {fee}" because the fee follows from the E7 answer. No currency symbols. `8 %` is now `8%` in both languages.
+
+New or changed keys: `result_line`, `undo_chip`, `merge_caption`, `engine_room.steps.*`, `engine_room.steps_asked.*`, `readout.owners` (`{names}`, `{keys}`), `handoff.kept`; removed: `handoff.line`, `answer.model`, `evidence` chip use on the plate.
+
+PT pass (humanizar): "placa" and "conta" no longer appear (handoff deleted); "rol" replaced by "planilha de aluguéis"; ledger uses "passaram sem perguntar", "recusadas", "mescladas". Column names follow the sheet: Unidade, Proprietário, Chave de repasse, Aluguel/mês, Taxa, Vencimento. The lint flags "tomando" in the title: it is the idiom "tomando forma", not gerundismo.
 
 ## Honest limits of this deck
 
@@ -92,18 +99,18 @@ The Chladni prototype page carries about 1,500 words of visible English (body te
 | `masthead.sound_off` | 2 | 2 | 3 | ok |
 | `masthead.engine` | 3 | 2 | 3 | ok |
 | `masthead.investigation` | 1 | 1 | 3 | ok |
-| `title` | 3 | 4 | 6 | ok |
+| `title` | 4 | 5 | 6 | ok |
 | `first_screen_hint` | 3 | 3 | 10 | ok |
 | `dial_aria` | 15 | 16 | 20 | ok |
 | `readout.columns` | 2 | 2 | 8 | ok |
 | `readout.rows` | 2 | 2 | 8 | ok |
-| `readout.owners` | 2 | 2 | 8 | ok |
+| `readout.owners` | 4 | 4 | 8 | ok |
 | `decoy_refused` | 4 | 4 | 8 | ok |
-| `doubts.fee.prompt` | 10 | 9 | 18 | ok |
-| `doubts.fee.options.8` | 2 | 2 | 3 | ok |
-| `doubts.fee.options.0.08` | 2 | 2 | 3 | ok |
-| `doubts.fee.result.8` | 5 | 5 | 12 | ok |
-| `doubts.fee.result.0.08` | 5 | 5 | 12 | ok |
+| `doubts.fee.prompt` | 8 | 7 | 18 | ok |
+| `doubts.fee.options.8` | 1 | 1 | 3 | ok |
+| `doubts.fee.options.0.08` | 1 | 1 | 3 | ok |
+| `doubts.fee.result.8` | 4 | 4 | 12 | ok |
+| `doubts.fee.result.0.08` | 4 | 4 | 12 | ok |
 | `doubts.due.prompt` | 12 | 12 | 18 | ok |
 | `doubts.due.options.1` | 2 | 2 | 3 | ok |
 | `doubts.due.options.5` | 2 | 2 | 3 | ok |
@@ -111,17 +118,37 @@ The Chladni prototype page carries about 1,500 words of visible English (body te
 | `doubts.due.result.1` | 7 | 7 | 12 | ok |
 | `doubts.due.result.5` | 7 | 7 | 12 | ok |
 | `doubts.due.result.empty` | 6 | 6 | 12 | ok |
-| `doubts.owner.prompt` | 14 | 13 | 18 | ok |
+| `doubts.owner.prompt` | 11 | 11 | 18 | ok |
 | `doubts.owner.options.one` | 2 | 2 | 3 | ok |
 | `doubts.owner.options.two` | 2 | 2 | 3 | ok |
-| `doubts.owner.result.one` | 4 | 5 | 12 | ok |
+| `doubts.owner.result.one` | 4 | 4 | 12 | ok |
 | `doubts.owner.result.two` | 4 | 5 | 12 | ok |
 | `overlay_note` | 8 | 9 | 14 | ok |
-| `answer.template` | 10 | 10 | 20 | ok |
+| `answer.template` | 12 | 14 | 20 | ok |
+| `engine_room.ledger.checks.one` | 4 | 4 | 6 | ok |
+| `engine_room.ledger.checks.other` | 4 | 4 | 6 | ok |
+| `engine_room.ledger.refused.one` | 2 | 2 | 6 | ok |
+| `engine_room.ledger.refused.other` | 2 | 2 | 6 | ok |
+| `engine_room.ledger.merged.one` | 2 | 2 | 6 | ok |
+| `engine_room.ledger.merged.other` | 2 | 2 | 6 | ok |
+| `engine_room.ledger.asked.one` | 2 | 2 | 6 | ok |
+| `engine_room.ledger.asked.other` | 2 | 2 | 6 | ok |
+| `engine_room.steps.matchHeader` | 2 | 2 | 8 | ok |
+| `engine_room.steps.typeRent` | 4 | 3 | 8 | ok |
+| `engine_room.steps.shapeKey` | 4 | 3 | 8 | ok |
+| `engine_room.steps.uniqueUnit` | 3 | 3 | 8 | ok |
+| `engine_room.steps.rangeDueDay` | 4 | 3 | 8 | ok |
+| `engine_room.steps.rowWidth` | 5 | 5 | 8 | ok |
+| `engine_room.steps.oneKeyPerOwner` | 4 | 4 | 8 | ok |
+| `engine_room.steps.validatePlan` | 7 | 6 | 8 | ok |
+| `engine_room.steps.mergeExactRows` | 4 | 4 | 8 | ok |
+| `engine_room.steps_asked.shapeFee` | 3 | 3 | 8 | ok |
+| `engine_room.steps_asked.blankDueDay` | 4 | 3 | 8 | ok |
+| `engine_room.steps_asked.oneKeyPerOwner` | 5 | 5 | 8 | ok |
 | `engine_room.close` | 1 | 1 | 2 | ok |
-| `handoff.line` | 11 | 10 | 20 | ok |
 | `handoff.keep` | 2 | 1 | 2 | ok |
 | `handoff.cancel` | 2 | 2 | 2 | ok |
+| `handoff.kept` | 4 | 4 | 12 | ok |
 | `about.purpose` | 14 | 17 | 40 | ok |
 | `about.provenance` | 8 | 11 | 25 | ok |
 | `about.close` | 1 | 1 | 2 | ok |
@@ -144,13 +171,14 @@ The Chladni prototype page carries about 1,500 words of visible English (body te
 | `live.doubt` | 2 | 2 | 10 | ok |
 | `live.undone` | 2 | 2 | 10 | ok |
 | `live.engine_open` | 3 | 2 | 10 | ok |
-| `live.engine_closed` | 3 | 2 | 10 | ok |
+| `live.engine_closed` | 2 | 2 | 10 | ok |
+| `result_line` | 7 | 6 | 12 | ok |
 
 Placeholder parity (EN vs PT):
 ok
 
 Rule flags (word-level, em dash, semicolon, not-X-but-Y, triad):
-none
+- pt `title` tu/gerund check: Planilha de aluguéis, tomando forma.
 
 Em dashes in all copy: 0. Failures (budget/parity/keys): 0.
 
@@ -158,26 +186,28 @@ Running word counts per beat (sum of all strings in the beat, EN / PT; budget is
 | Beat | EN total | PT total | Max per string |
 |---|---:|---:|---:|
 | chrome | 16 | 15 | 3 |
-| title | 3 | 4 | 6 |
+| title | 4 | 5 | 6 |
 | hint | 3 | 3 | 10 |
 | aria | 15 | 16 | 20 |
-| readout | 6 | 6 | 8 |
+| readout | 8 | 8 | 8 |
 | decoy | 4 | 4 | 8 |
-| doubt prompt | 36 | 34 | 18 |
-| option | 14 | 14 | 3 |
-| result | 38 | 40 | 12 |
+| doubt prompt | 31 | 30 | 18 |
+| option | 12 | 12 | 3 |
+| result | 36 | 37 | 12 |
 | overlay note | 8 | 9 | 14 |
-| answer | 10 | 10 | 20 |
+| answer | 12 | 14 | 20 |
+| ledger | 20 | 20 | 6 |
+| step label | 49 | 44 | 8 |
 | button | 6 | 5 | 2 |
-| handoff | 11 | 10 | 20 |
+| result screen | 11 | 10 | 12 |
 | about purpose | 14 | 17 | 40 |
 | provenance | 8 | 11 | 25 |
 | evidence label | 4 | 4 | 6 |
 | finding | 143 | 148 | 35 |
 | not-item | 20 | 21 | 6 |
-| aria-live | 13 | 11 | 10 |
+| aria-live | 12 | 11 | 10 |
 
-First screen (wordmark, author, GitHub, About, lang, one theme label, title, hint, dial label): EN 14, PT 15, budget 35.
-Primary path total (everything met in a full run, longest result per doubt, placeholders = 1 word): EN 120, PT 120, budget 120.
+First screen (wordmark, author, GitHub, About, lang, one theme label, title, hint, dial label): EN 15, PT 16, budget 35.
+Primary path total (everything met in a full run, longest result per doubt, placeholders = 1 word): EN 113, PT 116, budget 120.
 ```
 <!-- REPORT:END -->

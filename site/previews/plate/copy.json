@@ -13,14 +13,14 @@
       "engine": "Show the work",
       "investigation": "Research"
     },
-    "title": "A sheet, settling.",
+    "title": "A rent roll, settling.",
     "first_screen_hint": "Drag the dial.",
-    "dial_label": "Frequency",
-    "dial_aria": "Frequency dial. Arrow keys tune. Page Up and Page Down jump to the next resonance.",
+    "dial_label": "Tune",
+    "dial_aria": "Tuning dial. Arrow keys tune. Page Up and Page Down jump to the next resonance.",
     "readout": {
       "columns": "{n} columns",
       "rows": "{n} rows",
-      "owners": "{n} owners"
+      "owners": "{names} names, {keys} keys"
     },
     "columns": {
       "A": "Unit",
@@ -33,45 +33,91 @@
     "decoy_refused": "{n} columns proposed. Refused.",
     "doubts": {
       "fee": {
-        "prompt": "E7 says 0,08. Is that 8 % or 0.08 %?",
-        "options": { "8": "8 %", "0.08": "0.08 %" },
-        "result": { "8": "E7 counts as 8 %.", "0.08": "E7 counts as 0.08 %." },
+        "prompt": "E7 says 0,08. Is that 8% or 0.08%?",
+        "options": {
+          "8": "8%",
+          "0.08": "0.08%"
+        },
+        "result": {
+          "8": "E7 counts as 8%.",
+          "0.08": "E7 counts as 0.08%."
+        },
         "undo": "Undo E7"
       },
       "due": {
         "prompt": "Due is empty in F7, F8 and F11. One answer covers them.",
-        "options": { "1": "Day 1", "5": "Day 5", "empty": "Leave blank" },
-        "result": { "1": "F7, F8 and F11 read day 1.", "5": "F7, F8 and F11 read day 5.", "empty": "F7, F8 and F11 stay blank." },
+        "options": {
+          "1": "Day 1",
+          "5": "Day 5",
+          "empty": "Leave blank"
+        },
+        "result": {
+          "1": "F7, F8 and F11 read day 1.",
+          "5": "F7, F8 and F11 read day 5.",
+          "empty": "F7, F8 and F11 stay blank."
+        },
         "undo": "Undo due day"
       },
       "owner": {
-        "prompt": "M. Okafor has two payout keys: PK-4471 in C2, PK-9026 in C4. Same person?",
-        "options": { "one": "Same person", "two": "Two people" },
-        "result": { "one": "Okafor becomes one owner.", "two": "Okafor stays two owners." },
+        "prompt": "Okafor has PK-4471 in C2 and PK-9026 in C4. Same person?",
+        "options": {
+          "one": "Same person",
+          "two": "Two people"
+        },
+        "result": {
+          "one": "Okafor becomes one owner.",
+          "two": "Okafor stays two owners."
+        },
         "undo": "Undo Okafor"
       }
     },
     "overlay_note": "Kept beside the sheet. The cell is unchanged.",
     "answer": {
-      "template": "{owners} owners, {units} units: {rent} a month, {fee} in fees.",
-      "model": "Model"
+      "template": "{owners} owners, {units} units: {rent} rent a month, about {fee} in fees."
     },
     "engine_room": {
-      "title": "Engine room",
+      "title": "The work",
       "ledger": {
-        "checks": { "one": "{n} check passed without asking", "other": "{n} checks passed without asking" },
-        "refused": { "one": "{n} proposal refused", "other": "{n} proposals refused" },
-        "merged": { "one": "{n} row merged", "other": "{n} rows merged" },
-        "asked": { "one": "{n} value asked", "other": "{n} values asked" }
+        "checks": {
+          "one": "{n} passed without asking",
+          "other": "{n} passed without asking"
+        },
+        "refused": {
+          "one": "{n} refused",
+          "other": "{n} refused"
+        },
+        "merged": {
+          "one": "{n} merged",
+          "other": "{n} merged"
+        },
+        "asked": {
+          "one": "{n} asked",
+          "other": "{n} asked"
+        }
+      },
+      "steps": {
+        "matchHeader": "Headers match",
+        "typeRent": "Rent is a number",
+        "shapeKey": "Keys look like keys",
+        "uniqueUnit": "No unit twice",
+        "rangeDueDay": "Due days in range",
+        "rowWidth": "Every row has six cells",
+        "oneKeyPerOwner": "One key per owner",
+        "validatePlan": "Plan refused: header cell expected in {cell}",
+        "mergeExactRows": "{row} repeats {of}. Merged."
+      },
+      "steps_asked": {
+        "shapeFee": "Fee unclear: asked",
+        "blankDueDay": "Due day blank: asked",
+        "oneKeyPerOwner": "Two keys, one name: asked"
       },
       "source_cells": "Source cells",
       "close": "Close"
     },
     "handoff": {
-      "line": "Simulated: an account would keep this plate and your {n} answers.",
       "keep": "Keep it",
       "cancel": "Not now",
-      "kept": "Kept. Simulated, nothing is stored."
+      "kept": "Simulated. Nothing was saved."
     },
     "about": {
       "title": "About",
@@ -99,13 +145,55 @@
         "contested": "Contested"
       },
       "entries": [
-        { "kind": "research", "topic": "Cognitive load", "finding": "Load from how material is presented can be separated from load in the material itself. The evidence is from instruction, not onboarding.", "source": "Sweller 1988, 2010", "strength": "strong" },
-        { "kind": "research", "topic": "Choice overload", "finding": "Across 50 experiments, more options had an average effect near zero, with large differences between studies. This page's bet on fewer questions is a hypothesis.", "source": "Scheibehenne et al. 2010", "strength": "mixed" },
-        { "kind": "research", "topic": "Progressive disclosure", "finding": "Show what is needed first and defer the rest. Nielsen puts the practical limit at two levels.", "source": "Nielsen 2006", "strength": "practitioner" },
-        { "kind": "research", "topic": "Algorithm aversion", "finding": "After seeing an algorithm err, people lose confidence in it faster than in a person. Letting them adjust its output increased use.", "source": "Dietvorst et al. 2015, 2018", "strength": "mixed" },
-        { "kind": "research", "topic": "Automation bias", "finding": "People over-rely on imperfect automation and skip checks, experts as well as novices. Training alone does not remove it.", "source": "Parasuraman and Manzey 2010", "strength": "strong" },
-        { "kind": "research", "topic": "Value before sign-up", "finding": "Nielsen Norman Group reports that asking for registration before showing value drives people away. The usability tests behind it are not detailed.", "source": "Budiu 2014", "strength": "practitioner" },
-        { "kind": "research", "topic": "Unfinished tasks", "finding": "A 2025 meta-analysis found no memory advantage for unfinished tasks. People do tend to resume them.", "source": "Ghibellini and Meier 2025", "strength": "contested" }
+        {
+          "kind": "research",
+          "topic": "Cognitive load",
+          "finding": "Load from how material is presented can be separated from load in the material itself. The evidence is from instruction, not onboarding.",
+          "source": "Sweller 1988, 2010",
+          "strength": "strong"
+        },
+        {
+          "kind": "research",
+          "topic": "Choice overload",
+          "finding": "Across 50 experiments, more options had an average effect near zero, with large differences between studies. This page's bet on fewer questions is a hypothesis.",
+          "source": "Scheibehenne et al. 2010",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Progressive disclosure",
+          "finding": "Show what is needed first and defer the rest. Nielsen puts the practical limit at two levels.",
+          "source": "Nielsen 2006",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Algorithm aversion",
+          "finding": "After seeing an algorithm err, people lose confidence in it faster than in a person. Letting them adjust its output increased use.",
+          "source": "Dietvorst et al. 2015, 2018",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Automation bias",
+          "finding": "People over-rely on imperfect automation and skip checks, experts as well as novices. Training alone does not remove it.",
+          "source": "Parasuraman and Manzey 2010",
+          "strength": "strong"
+        },
+        {
+          "kind": "research",
+          "topic": "Value before sign-up",
+          "finding": "Nielsen Norman Group reports that asking for registration before showing value drives people away. The usability tests behind it are not detailed.",
+          "source": "Budiu 2014",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Unfinished tasks",
+          "finding": "A 2025 meta-analysis found no memory advantage for unfinished tasks. People do tend to resume them.",
+          "source": "Ghibellini and Meier 2025",
+          "strength": "contested"
+        }
       ],
       "not_title": "What this does not show",
       "not_items": [
@@ -115,14 +203,17 @@
         "That the research transfers here"
       ]
     },
-    "table_caption": "Synthetic rent roll, as typed. Row 1 is the header.",
+    "table_caption": "Synthetic rent roll, as typed.",
     "live": {
       "noise": "Out of resonance.",
       "doubt": "Question. {prompt}",
       "undone": "Answer undone.",
-      "engine_open": "Engine room open.",
-      "engine_closed": "Engine room closed."
-    }
+      "engine_open": "Showing the work.",
+      "engine_closed": "Work hidden."
+    },
+    "result_line": "Asked {asked} things. Checked {checked} without asking.",
+    "undo_chip": "{answer} · undo",
+    "merge_caption": "{row} repeats {of}. Merged."
   },
   "pt": {
     "masthead": {
@@ -138,65 +229,111 @@
       "engine": "Ver bastidores",
       "investigation": "Pesquisa"
     },
-    "title": "Uma planilha se acomoda.",
+    "title": "Planilha de aluguéis, tomando forma.",
     "first_screen_hint": "Arraste o botão.",
-    "dial_label": "Frequência",
-    "dial_aria": "Seletor de frequência. As setas sintonizam. Page Up e Page Down saltam para a próxima ressonância.",
+    "dial_label": "Sintonize",
+    "dial_aria": "Seletor de sintonia. As setas sintonizam. Page Up e Page Down saltam para a próxima ressonância.",
     "readout": {
       "columns": "{n} colunas",
       "rows": "{n} linhas",
-      "owners": "{n} donos"
+      "owners": "{names} nomes, {keys} chaves"
     },
     "columns": {
       "A": "Unidade",
-      "B": "Dono",
+      "B": "Proprietário",
       "C": "Chave de repasse",
-      "D": "Aluguel",
+      "D": "Aluguel/mês",
       "E": "Taxa",
       "F": "Vencimento"
     },
     "decoy_refused": "{n} colunas propostas. Recusadas.",
     "doubts": {
       "fee": {
-        "prompt": "E7 diz 0,08. São 8 % ou 0,08 %?",
-        "options": { "8": "8 %", "0.08": "0,08 %" },
-        "result": { "8": "E7 conta como 8 %.", "0.08": "E7 conta como 0,08 %." },
+        "prompt": "E7 diz 0,08. É 8% ou 0,08%?",
+        "options": {
+          "8": "8%",
+          "0.08": "0,08%"
+        },
+        "result": {
+          "8": "E7 conta como 8%.",
+          "0.08": "E7 conta como 0,08%."
+        },
         "undo": "Desfazer E7"
       },
       "due": {
         "prompt": "Vencimento vazio em F7, F8 e F11. Uma resposta vale para todas.",
-        "options": { "1": "Dia 1", "5": "Dia 5", "empty": "Deixar vazio" },
-        "result": { "1": "F7, F8 e F11 viram dia 1.", "5": "F7, F8 e F11 viram dia 5.", "empty": "F7, F8 e F11 seguem vazios." },
+        "options": {
+          "1": "Dia 1",
+          "5": "Dia 5",
+          "empty": "Deixar vazio"
+        },
+        "result": {
+          "1": "F7, F8 e F11 viram dia 1.",
+          "5": "F7, F8 e F11 viram dia 5.",
+          "empty": "F7, F8 e F11 seguem vazios."
+        },
         "undo": "Desfazer vencimento"
       },
       "owner": {
-        "prompt": "M. Okafor tem duas chaves: PK-4471 em C2, PK-9026 em C4. Mesma pessoa?",
-        "options": { "one": "Mesma pessoa", "two": "Duas pessoas" },
-        "result": { "one": "Okafor vira um só dono.", "two": "Okafor segue como dois donos." },
+        "prompt": "Okafor tem PK-4471 em C2 e PK-9026 em C4. Mesma pessoa?",
+        "options": {
+          "one": "Mesma pessoa",
+          "two": "Duas pessoas"
+        },
+        "result": {
+          "one": "Okafor vira um proprietário.",
+          "two": "Okafor segue como dois proprietários."
+        },
         "undo": "Desfazer Okafor"
       }
     },
     "overlay_note": "Fica ao lado da planilha. A célula não muda.",
     "answer": {
-      "template": "{owners} donos, {units} unidades: {rent} por mês, {fee} em taxas.",
-      "model": "Modelo"
+      "template": "{owners} proprietários, {units} unidades: aluguel de {rent} por mês, cerca de {fee} em taxas."
     },
     "engine_room": {
       "title": "Bastidores",
       "ledger": {
-        "checks": { "one": "{n} verificação passou sem perguntar", "other": "{n} verificações passaram sem perguntar" },
-        "refused": { "one": "{n} proposta recusada", "other": "{n} propostas recusadas" },
-        "merged": { "one": "{n} linha unificada", "other": "{n} linhas unificadas" },
-        "asked": { "one": "{n} valor perguntado", "other": "{n} valores perguntados" }
+        "checks": {
+          "one": "{n} passou sem perguntar",
+          "other": "{n} passaram sem perguntar"
+        },
+        "refused": {
+          "one": "{n} recusada",
+          "other": "{n} recusadas"
+        },
+        "merged": {
+          "one": "{n} mesclada",
+          "other": "{n} mescladas"
+        },
+        "asked": {
+          "one": "{n} pergunta",
+          "other": "{n} perguntas"
+        }
+      },
+      "steps": {
+        "matchHeader": "Cabeçalhos conferem",
+        "typeRent": "Aluguel é número",
+        "shapeKey": "Chaves parecem chaves",
+        "uniqueUnit": "Nenhuma unidade repetida",
+        "rangeDueDay": "Vencimentos no intervalo",
+        "rowWidth": "Toda linha tem seis células",
+        "oneKeyPerOwner": "Uma chave por proprietário",
+        "validatePlan": "Plano recusado: falta cabeçalho em {cell}",
+        "mergeExactRows": "{row} repete {of}. Mesclada."
+      },
+      "steps_asked": {
+        "shapeFee": "Taxa ambígua: perguntada",
+        "blankDueDay": "Vencimento vazio: perguntado",
+        "oneKeyPerOwner": "Duas chaves, um nome: perguntado"
       },
       "source_cells": "Células de origem",
       "close": "Fechar"
     },
     "handoff": {
-      "line": "Simulado: uma conta guardaria a placa e as {n} respostas.",
       "keep": "Manter",
       "cancel": "Agora não",
-      "kept": "Mantido. Simulado, nada foi salvo."
+      "kept": "Simulado. Nada foi salvo."
     },
     "about": {
       "title": "Sobre",
@@ -224,13 +361,55 @@
         "contested": "Contestada"
       },
       "entries": [
-        { "kind": "research", "topic": "Carga cognitiva", "finding": "A carga que vem da forma de apresentar o conteúdo se separa da carga do próprio conteúdo. Os estudos são de ensino, não de onboarding.", "source": "Sweller 1988, 2010", "strength": "strong" },
-        { "kind": "research", "topic": "Excesso de escolha", "finding": "Em 50 experimentos, mais opções tiveram efeito médio perto de zero, com muita variação entre os estudos. Perguntar menos é uma hipótese desta página.", "source": "Scheibehenne et al. 2010", "strength": "mixed" },
-        { "kind": "research", "topic": "Divulgação progressiva", "finding": "Mostre primeiro o necessário e adie o resto. Nielsen aponta dois níveis como limite prático.", "source": "Nielsen 2006", "strength": "practitioner" },
-        { "kind": "research", "topic": "Aversão a algoritmos", "finding": "Depois de ver um algoritmo errar, as pessoas perdem a confiança nele mais rápido do que numa pessoa. Poder ajustar o resultado aumentou o uso.", "source": "Dietvorst et al. 2015, 2018", "strength": "mixed" },
-        { "kind": "research", "topic": "Viés de automação", "finding": "As pessoas confiam demais em automação imperfeita e pulam verificações, especialistas inclusive. Treinamento sozinho não resolve.", "source": "Parasuraman e Manzey 2010", "strength": "strong" },
-        { "kind": "research", "topic": "Valor antes do cadastro", "finding": "O Nielsen Norman Group relata que pedir cadastro antes de mostrar valor afasta as pessoas. Os testes de usabilidade por trás disso não são detalhados.", "source": "Budiu 2014", "strength": "practitioner" },
-        { "kind": "research", "topic": "Tarefas inacabadas", "finding": "Uma metanálise de 2025 não achou vantagem de memória para tarefas inacabadas. As pessoas tendem, sim, a retomá-las.", "source": "Ghibellini e Meier 2025", "strength": "contested" }
+        {
+          "kind": "research",
+          "topic": "Carga cognitiva",
+          "finding": "A carga que vem da forma de apresentar o conteúdo se separa da carga do próprio conteúdo. Os estudos são de ensino, não de onboarding.",
+          "source": "Sweller 1988, 2010",
+          "strength": "strong"
+        },
+        {
+          "kind": "research",
+          "topic": "Excesso de escolha",
+          "finding": "Em 50 experimentos, mais opções tiveram efeito médio perto de zero, com muita variação entre os estudos. Perguntar menos é uma hipótese desta página.",
+          "source": "Scheibehenne et al. 2010",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Divulgação progressiva",
+          "finding": "Mostre primeiro o necessário e adie o resto. Nielsen aponta dois níveis como limite prático.",
+          "source": "Nielsen 2006",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Aversão a algoritmos",
+          "finding": "Depois de ver um algoritmo errar, as pessoas perdem a confiança nele mais rápido do que numa pessoa. Poder ajustar o resultado aumentou o uso.",
+          "source": "Dietvorst et al. 2015, 2018",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Viés de automação",
+          "finding": "As pessoas confiam demais em automação imperfeita e pulam verificações, especialistas inclusive. Treinamento sozinho não resolve.",
+          "source": "Parasuraman e Manzey 2010",
+          "strength": "strong"
+        },
+        {
+          "kind": "research",
+          "topic": "Valor antes do cadastro",
+          "finding": "O Nielsen Norman Group relata que pedir cadastro antes de mostrar valor afasta as pessoas. Os testes de usabilidade por trás disso não são detalhados.",
+          "source": "Budiu 2014",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Tarefas inacabadas",
+          "finding": "Uma metanálise de 2025 não achou vantagem de memória para tarefas inacabadas. As pessoas tendem, sim, a retomá-las.",
+          "source": "Ghibellini e Meier 2025",
+          "strength": "contested"
+        }
       ],
       "not_title": "O que isto não mostra",
       "not_items": [
@@ -240,13 +419,16 @@
         "Que a pesquisa vale aqui"
       ]
     },
-    "table_caption": "Rol de aluguéis sintético, como foi digitado. A linha 1 é o cabeçalho.",
+    "table_caption": "Planilha fictícia, do jeito que foi digitada.",
     "live": {
       "noise": "Fora de ressonância.",
       "doubt": "Pergunta. {prompt}",
       "undone": "Resposta desfeita.",
       "engine_open": "Bastidores abertos.",
       "engine_closed": "Bastidores fechados."
-    }
+    },
+    "result_line": "{asked} perguntas. {checked} conferidas sem perguntar.",
+    "undo_chip": "{answer} · desfazer",
+    "merge_caption": "{row} repete {of}. Mesclada."
   }
 }
