@@ -1,0 +1,844 @@
+{
+  "en": {
+    "masthead": {
+      "wordmark": "Unfold",
+      "author": "Gabriel Spacki",
+      "about": "About",
+      "github": "GitHub",
+      "lang": "PT",
+      "theme_light": "Light",
+      "theme_dark": "Dark",
+      "sound_on": "Sound on",
+      "sound_off": "Sound off",
+      "work": "Show the work",
+      "why": "Why it felt easy",
+      "case": "Where it comes from",
+      "research": "Research"
+    },
+    "close": "Close",
+    "title": "Start with what you have.",
+    "dial_aria": "How the list is read",
+    "dial_value": {
+      "raw": "As exported",
+      "columns": "Columns found",
+      "people": "People counted",
+      "settled": "List read"
+    },
+    "captions": {
+      "raw": "Contacts, as exported.",
+      "columns": "{n} columns, named by the top row.",
+      "people": "{n} people."
+    },
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City",
+      "birthday": "Birthday",
+      "group": "Group"
+    },
+    "groups": {
+      "work": "Work",
+      "friend": "Friend",
+      "family": "Family"
+    },
+    "cities": {
+      "sao_paulo": "São Paulo",
+      "curitiba": "Curitiba",
+      "berlin": "Berlin"
+    },
+    "merge_caption": "{name} appears twice. Merged.",
+    "refusal": "Seventh column refused: it had no title.",
+    "doubts": {
+      "show_aria": "Show {name} in the list",
+      "birthday": {
+        "prompt": "Marina Duarte's birthday is 03/04. Which date?",
+        "evidence": "Caio's 25/12 and Beto's 31/01 put the day first.",
+        "ref": "E2 and E6 read 03/04. E3 reads 25/12, E5 reads 31/01.",
+        "options": {
+          "mar4": "March 4",
+          "apr3": "April 3"
+        },
+        "result": {
+          "mar4": "Marina's birthday is March 4.",
+          "apr3": "Marina's birthday is April 3."
+        },
+        "undo_name": {
+          "mar4": "Marina's birthday: March 4",
+          "apr3": "Marina's birthday: April 3"
+        }
+      },
+      "city": {
+        "prompt": "Caio, Lia and Beto have no city. What goes there?",
+        "evidence": "All three numbers start +55 11, like Tomás's in São Paulo.",
+        "ref": "D3, D4 and D5 are empty. C3, C4 and C5 start +55 11.",
+        "options": {
+          "sp": "São Paulo",
+          "empty": "Leave empty"
+        },
+        "result": {
+          "sp": "Three cities set to São Paulo.",
+          "empty": "Three cities stay empty."
+        },
+        "undo_name": {
+          "sp": "Caio, Lia, Beto: São Paulo",
+          "empty": "Caio, Lia, Beto: no city"
+        }
+      },
+      "person": {
+        "prompt": "Marina Duarte has two emails. Same person?",
+        "evidence": "Both rows have the same phone and birthday.",
+        "ref": "B2 and B6 differ. C2 matches C6. E2 matches E6.",
+        "options": {
+          "same": "Same person",
+          "two": "Two people"
+        },
+        "result": {
+          "same": "Now {n} people.",
+          "two": "Still {n} people."
+        },
+        "undo_name": {
+          "same": "Marina Duarte: same person",
+          "two": "Marina Duarte: two people"
+        }
+      }
+    },
+    "overlay_note": "Kept beside the list. Nothing in it changed.",
+    "rail": {
+      "count": {
+        "one": "{n} answer",
+        "other": "{n} answers"
+      },
+      "undo": "Undo",
+      "list_aria": "Your answers"
+    },
+    "undo_chip": "{answer} · undo",
+    "value": {
+      "unit": {
+        "one": "person",
+        "other": "people"
+      },
+      "places": {
+        "all": "All in {cities}.",
+        "some": "{n} have a city: {cities}."
+      },
+      "march": {
+        "none": "No birthdays in March.",
+        "one": "One birthday in March: {name}.",
+        "many": "{n} birthdays in March."
+      }
+    },
+    "handoff": {
+      "text": "Save {n} people to an account?",
+      "keep": "Save",
+      "cancel": "Not now",
+      "kept": "Simulated. Nothing was saved."
+    },
+    "work": {
+      "title": "What was done without asking",
+      "ref_label": "In the sheet",
+      "ledger": {
+        "checks": {
+          "one": "{n} passed without asking",
+          "other": "{n} passed without asking"
+        },
+        "refused": {
+          "one": "{n} refused",
+          "other": "{n} refused"
+        },
+        "merged": {
+          "one": "{n} merged",
+          "other": "{n} merged"
+        },
+        "asked": {
+          "one": "{n} asked",
+          "other": "{n} asked"
+        }
+      },
+      "steps": {
+        "namedRanges": {
+          "label": "Columns named, so questions use names",
+          "ref": "Name A2:A10 · Email B2:B10 · Phone C2:C10 · City D2:D10 · Birthday E2:E10 · Group F2:F10"
+        },
+        "matchHeader": {
+          "label": "Top row matches six column names",
+          "ref": "A1:F1"
+        },
+        "shapeEmail": {
+          "label": "Emails look like emails",
+          "ref": "B2:B10"
+        },
+        "shapePhone": {
+          "label": "Phones look like phone numbers",
+          "ref": "C2:C10"
+        },
+        "validDates": {
+          "label": "Every birthday is a real date",
+          "ref": "E2:E10"
+        },
+        "knownGroups": {
+          "label": "Groups are Work, Friend or Family",
+          "ref": "F2:F10"
+        },
+        "rowWidth": {
+          "label": "Every row has six cells",
+          "ref": "A2:F10"
+        },
+        "mergeExactRows": {
+          "label": "{name} appears twice, identical. Merged.",
+          "ref": "Row {row} repeats row {of}"
+        },
+        "validatePlan": {
+          "label": "Seventh column refused: it had no title.",
+          "ref": "Proposed G1:G10. G1 is blank."
+        }
+      },
+      "steps_asked": {
+        "askBirthday": {
+          "label": "Birthday reads two ways: asked",
+          "ref": "E2, E6"
+        },
+        "askCity": {
+          "label": "City empty in three rows: asked",
+          "ref": "D3, D4, D5"
+        },
+        "askPerson": {
+          "label": "Two emails, one name: asked",
+          "ref": "B2, B6"
+        }
+      }
+    },
+    "why": {
+      "title": "Why it felt easy",
+      "moment_label": "In this demo",
+      "entries": [
+        {
+          "id": "recognise",
+          "principle": "Name things the way people know them, not by address.",
+          "moment": "Questions said Marina, Caio and Beto. None sent you to a cell.",
+          "source": "Nielsen, usability heuristics 2 and 6",
+          "strength": "practitioner"
+        },
+        {
+          "id": "value_first",
+          "principle": "Show a result before asking for an account.",
+          "moment": "You had a count and a sentence about your list before anything mentioned saving.",
+          "source": "Budiu 2014, NN/g",
+          "strength": "practitioner"
+        },
+        {
+          "id": "ask_less",
+          "principle": "Ask only what cannot be settled without the person.",
+          "moment": "Nine rows, three questions. The repeated Tomás and the untitled column needed none.",
+          "source": "Horvitz 1999",
+          "strength": "practitioner"
+        },
+        {
+          "id": "overrule",
+          "principle": "Leave nothing pre-picked, and let every answer be undone.",
+          "moment": "No option came marked. Each answer stayed in the list of answers with an undo.",
+          "source": "Dietvorst et al. 2018; McKenzie et al. 2006",
+          "strength": "mixed"
+        },
+        {
+          "id": "say_decisions",
+          "principle": "Say what the system decided on its own.",
+          "moment": "Tomás was merged and a seventh column refused. Both appeared on screen.",
+          "source": "Parasuraman and Manzey 2010",
+          "strength": "strong"
+        },
+        {
+          "id": "no_manual",
+          "principle": "Make the next step visible so no instructions are needed.",
+          "moment": "Nothing told you what to do. The question on screen was the next step.",
+          "source": "Nielsen 1998, paradox of the active user",
+          "strength": "practitioner"
+        }
+      ]
+    },
+    "case": {
+      "title": "Where it comes from",
+      "lede": "A property-management product reads a rent sheet and meets the same doubts.",
+      "pairs": [
+        {
+          "demo": "Birthday",
+          "app": "A fee typed 0,08. Is it 8% or 0.08%?"
+        },
+        {
+          "demo": "City",
+          "app": "Due day empty in three rows. One answer fills them."
+        },
+        {
+          "demo": "Two emails",
+          "app": "An owner with two payout keys. Same person?"
+        },
+        {
+          "demo": "Repeat",
+          "app": "A repeated row merged. A column without a title refused."
+        }
+      ],
+      "provenance": "Inspired by Soleira's onboarding. Independent work, synthetic data. Nothing leaves your browser."
+    },
+    "about": {
+      "title": "About",
+      "purpose": "Unfold is a case study on the psychology of getting started in any digital product. The demo imports a made-up contact list and asks only what it cannot settle.",
+      "author": "By Gabriel Spacki.",
+      "competencies": "In the repository: front-end code, a WebGL2 sand simulation, browser tests, research notes.",
+      "repo": "Source on GitHub",
+      "provenance": "Inspired by Soleira's onboarding. Independent work, synthetic data. Nothing leaves your browser."
+    },
+    "evidence": {
+      "demonstration": "Demonstration",
+      "research": "Research",
+      "hypothesis": "Hypothesis",
+      "simulated": "Simulated",
+      "synthetic": "Synthetic data",
+      "application": "Concrete application",
+      "from_list": "From your list"
+    },
+    "investigation": {
+      "title": "Research",
+      "source": "Source",
+      "strength": "Strength",
+      "strengths": {
+        "strong": "Strong",
+        "mixed": "Mixed",
+        "practitioner": "Practitioner",
+        "contested": "Contested"
+      },
+      "entries": [
+        {
+          "kind": "research",
+          "topic": "Names over addresses",
+          "finding": "72 developers found defects about 19% faster with whole-word names than with letters. A spreadsheet study found named ranges slowed non-experts. Untested here.",
+          "source": "Hofmeister et al. 2017; McKeever and McDaid 2011",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Cognitive load",
+          "finding": "Load from how material is presented can be separated from load in the material itself. The evidence is from instruction, not onboarding.",
+          "source": "Sweller 1988, 2010",
+          "strength": "strong"
+        },
+        {
+          "kind": "research",
+          "topic": "Choice overload",
+          "finding": "Across 50 experiments, more options had an average effect near zero, with large differences between studies. Asking fewer questions is a hypothesis here.",
+          "source": "Scheibehenne et al. 2010",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Progressive disclosure",
+          "finding": "Show what is needed first and defer the rest. Nielsen puts the practical limit at two levels.",
+          "source": "Nielsen 2006",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Value before sign-up",
+          "finding": "Nielsen Norman Group reports that asking for registration before showing value drives people away. The usability tests behind it are not detailed.",
+          "source": "Budiu 2014",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Mixed initiative",
+          "finding": "When unsure of a person's goal, ask or let them refine instead of guessing. Design principles from one scheduling assistant, not an effect study.",
+          "source": "Horvitz 1999",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Algorithm aversion",
+          "finding": "After seeing an algorithm err, people lose confidence in it faster than in a person. Letting them adjust its output increased use.",
+          "source": "Dietvorst et al. 2015, 2018",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Defaults read as advice",
+          "finding": "A pre-set option is read as a recommendation. That is why no answer here comes pre-selected. Studies cover savings and donation, not data.",
+          "source": "McKenzie et al. 2006; Smith et al. 2013",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Automation bias",
+          "finding": "People over-rely on imperfect automation and skip checks, experts as well as novices. Training alone does not remove it.",
+          "source": "Parasuraman and Manzey 2010",
+          "strength": "strong"
+        },
+        {
+          "kind": "research",
+          "topic": "People act before reading",
+          "finding": "People start using software at once and rarely read manuals. A long-observed pattern, known here through the Nielsen Norman Group summary.",
+          "source": "Nielsen 1998",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Tutorials",
+          "finding": "In four simple iPhone apps, 70 people: tutorial viewers succeeded no more often than those who skipped it and rated ease slightly lower. Small and unreviewed.",
+          "source": "NN/g 2020, mobile tutorials",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Self-playing demonstration",
+          "finding": "On public displays, a visible demonstration got many people to try a first gesture. No study tests a self-moving control on a web page.",
+          "source": "Walter et al. 2013",
+          "strength": "mixed"
+        }
+      ],
+      "not_title": "What this does not show",
+      "not_items": [
+        "Faster onboarding or higher conversion",
+        "That any person was tested",
+        "That model walkthroughs equal real visitors",
+        "That the sand finds the structure",
+        "That the research transfers here"
+      ]
+    },
+    "table_caption": "Synthetic contact list, as exported.",
+    "table_headers": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City",
+      "birthday": "Birthday",
+      "group": "Group"
+    },
+    "live": {
+      "doubt": "Question. {prompt}",
+      "undone": "Answer undone.",
+      "value": "{n} people. {sentence}",
+      "work_open": "Showing the work.",
+      "work_closed": "Work hidden.",
+      "panel_open": "{panel} open.",
+      "panel_closed": "Closed."
+    }
+  },
+  "pt": {
+    "masthead": {
+      "wordmark": "Unfold",
+      "author": "Gabriel Spacki",
+      "about": "Sobre",
+      "github": "GitHub",
+      "lang": "EN",
+      "theme_light": "Claro",
+      "theme_dark": "Escuro",
+      "sound_on": "Som ligado",
+      "sound_off": "Som desligado",
+      "work": "Ver bastidores",
+      "why": "Por que foi fácil",
+      "case": "De onde vem",
+      "research": "Pesquisa"
+    },
+    "close": "Fechar",
+    "title": "Comece pelo que já tem.",
+    "dial_aria": "Como a lista é lida",
+    "dial_value": {
+      "raw": "Como foi exportada",
+      "columns": "Colunas encontradas",
+      "people": "Pessoas contadas",
+      "settled": "Lista lida"
+    },
+    "captions": {
+      "raw": "Contatos, como exportados.",
+      "columns": "{n} colunas, nomeadas pela primeira linha.",
+      "people": "{n} pessoas."
+    },
+    "columns": {
+      "name": "Nome",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "city": "Cidade",
+      "birthday": "Aniversário",
+      "group": "Grupo"
+    },
+    "groups": {
+      "work": "Trabalho",
+      "friend": "Amigos",
+      "family": "Família"
+    },
+    "cities": {
+      "sao_paulo": "São Paulo",
+      "curitiba": "Curitiba",
+      "berlin": "Berlim"
+    },
+    "merge_caption": "{name} aparece duas vezes. Linhas unidas.",
+    "refusal": "Sétima coluna recusada: não tinha título.",
+    "doubts": {
+      "show_aria": "Mostrar {name} na lista",
+      "birthday": {
+        "prompt": "O aniversário da Marina Duarte está como 03/04. Qual data?",
+        "evidence": "As datas do Caio (25/12) e do Beto (31/01) começam pelo dia.",
+        "ref": "E2 e E6 dizem 03/04. E3 diz 25/12, E5 diz 31/01.",
+        "options": {
+          "mar4": "4 de março",
+          "apr3": "3 de abril"
+        },
+        "result": {
+          "mar4": "Aniversário da Marina: 4 de março.",
+          "apr3": "Aniversário da Marina: 3 de abril."
+        },
+        "undo_name": {
+          "mar4": "Aniversário da Marina: 4 de março",
+          "apr3": "Aniversário da Marina: 3 de abril"
+        }
+      },
+      "city": {
+        "prompt": "Caio, Lia e Beto estão sem cidade. O que entra ali?",
+        "evidence": "Os três telefones começam com +55 11, igual ao do Tomás, em São Paulo.",
+        "ref": "D3, D4 e D5 estão vazias. C3, C4 e C5 começam com +55 11.",
+        "options": {
+          "sp": "São Paulo",
+          "empty": "Deixar vazio"
+        },
+        "result": {
+          "sp": "Três cidades definidas como São Paulo.",
+          "empty": "Três cidades seguem vazias."
+        },
+        "undo_name": {
+          "sp": "Caio, Lia, Beto: São Paulo",
+          "empty": "Caio, Lia, Beto: sem cidade"
+        }
+      },
+      "person": {
+        "prompt": "Marina Duarte aparece com dois e-mails. É a mesma pessoa?",
+        "evidence": "As duas linhas têm o mesmo telefone e o mesmo aniversário.",
+        "ref": "B2 e B6 diferem. C2 é igual a C6. E2 é igual a E6.",
+        "options": {
+          "same": "Mesma pessoa",
+          "two": "Duas pessoas"
+        },
+        "result": {
+          "same": "Agora são {n} pessoas.",
+          "two": "Seguem {n} pessoas."
+        },
+        "undo_name": {
+          "same": "Marina Duarte: mesma pessoa",
+          "two": "Marina Duarte: duas pessoas"
+        }
+      }
+    },
+    "overlay_note": "Fica ao lado da lista. Nada nela mudou.",
+    "rail": {
+      "count": {
+        "one": "{n} resposta",
+        "other": "{n} respostas"
+      },
+      "undo": "Desfazer",
+      "list_aria": "Suas respostas"
+    },
+    "undo_chip": "{answer} · desfazer",
+    "value": {
+      "unit": {
+        "one": "pessoa",
+        "other": "pessoas"
+      },
+      "places": {
+        "all": "Todas em {cities}.",
+        "some": "{n} têm cidade: {cities}."
+      },
+      "march": {
+        "none": "Nenhum aniversário em março.",
+        "one": "Um aniversário em março: {name}.",
+        "many": "{n} aniversários em março."
+      }
+    },
+    "handoff": {
+      "text": "Salvar {n} pessoas numa conta?",
+      "keep": "Salvar",
+      "cancel": "Agora não",
+      "kept": "Simulado. Nada foi salvo."
+    },
+    "work": {
+      "title": "O que foi feito sem perguntar",
+      "ref_label": "Na planilha",
+      "ledger": {
+        "checks": {
+          "one": "{n} passou sem perguntar",
+          "other": "{n} passaram sem perguntar"
+        },
+        "refused": {
+          "one": "{n} recusada",
+          "other": "{n} recusadas"
+        },
+        "merged": {
+          "one": "{n} unida",
+          "other": "{n} unidas"
+        },
+        "asked": {
+          "one": "{n} pergunta",
+          "other": "{n} perguntas"
+        }
+      },
+      "steps": {
+        "namedRanges": {
+          "label": "Colunas nomeadas, para as perguntas usarem nomes",
+          "ref": "Nome A2:A10 · E-mail B2:B10 · Telefone C2:C10 · Cidade D2:D10 · Aniversário E2:E10 · Grupo F2:F10"
+        },
+        "matchHeader": {
+          "label": "Primeira linha bate com seis colunas",
+          "ref": "A1:F1"
+        },
+        "shapeEmail": {
+          "label": "E-mails têm cara de e-mail",
+          "ref": "B2:B10"
+        },
+        "shapePhone": {
+          "label": "Telefones têm cara de telefone",
+          "ref": "C2:C10"
+        },
+        "validDates": {
+          "label": "Todo aniversário é uma data real",
+          "ref": "E2:E10"
+        },
+        "knownGroups": {
+          "label": "Grupos são Trabalho, Amigos ou Família",
+          "ref": "F2:F10"
+        },
+        "rowWidth": {
+          "label": "Toda linha tem seis células",
+          "ref": "A2:F10"
+        },
+        "mergeExactRows": {
+          "label": "{name} aparece duas vezes, igual. Unida.",
+          "ref": "Linha {row} repete a linha {of}"
+        },
+        "validatePlan": {
+          "label": "Sétima coluna recusada: não tinha título.",
+          "ref": "Proposta G1:G10. G1 está em branco."
+        }
+      },
+      "steps_asked": {
+        "askBirthday": {
+          "label": "Aniversário lido de dois jeitos: perguntado",
+          "ref": "E2, E6"
+        },
+        "askCity": {
+          "label": "Cidade vazia em três linhas: perguntado",
+          "ref": "D3, D4, D5"
+        },
+        "askPerson": {
+          "label": "Dois e-mails, um nome: perguntado",
+          "ref": "B2, B6"
+        }
+      }
+    },
+    "why": {
+      "title": "Por que foi fácil",
+      "moment_label": "Nesta demo",
+      "entries": [
+        {
+          "id": "recognise",
+          "principle": "Chame as coisas pelo nome que as pessoas conhecem, não pelo endereço.",
+          "moment": "As perguntas falaram de Marina, Caio e Beto. Nenhuma mandou você procurar uma célula.",
+          "source": "Nielsen, heurísticas de usabilidade 2 e 6",
+          "strength": "practitioner"
+        },
+        {
+          "id": "value_first",
+          "principle": "Mostre um resultado antes de pedir uma conta.",
+          "moment": "Você viu a contagem e um resumo da sua lista antes de qualquer menção a salvar.",
+          "source": "Budiu 2014, NN/g",
+          "strength": "practitioner"
+        },
+        {
+          "id": "ask_less",
+          "principle": "Pergunte só o que não dá para resolver sem a pessoa.",
+          "moment": "Nove linhas, três perguntas. O Tomás repetido e a coluna sem título não precisaram de nenhuma.",
+          "source": "Horvitz 1999",
+          "strength": "practitioner"
+        },
+        {
+          "id": "overrule",
+          "principle": "Não pré-marque nada e deixe desfazer qualquer resposta.",
+          "moment": "Nenhuma opção veio marcada. Cada resposta ficou na lista de respostas, com desfazer.",
+          "source": "Dietvorst et al. 2018; McKenzie et al. 2006",
+          "strength": "mixed"
+        },
+        {
+          "id": "say_decisions",
+          "principle": "Diga o que o sistema decidiu sozinho.",
+          "moment": "O Tomás foi unido e uma sétima coluna foi recusada. Os dois avisos apareceram na tela.",
+          "source": "Parasuraman e Manzey 2010",
+          "strength": "strong"
+        },
+        {
+          "id": "no_manual",
+          "principle": "Deixe o próximo passo à vista para dispensar instruções.",
+          "moment": "Nada disse o que fazer. A pergunta na tela era o próximo passo.",
+          "source": "Nielsen 1998, paradoxo do usuário ativo",
+          "strength": "practitioner"
+        }
+      ]
+    },
+    "case": {
+      "title": "De onde vem",
+      "lede": "Um produto de gestão de imóveis lê uma planilha de aluguéis e enfrenta as mesmas dúvidas.",
+      "pairs": [
+        {
+          "demo": "Aniversário",
+          "app": "Uma taxa digitada 0,08. É 8% ou 0,08%?"
+        },
+        {
+          "demo": "Cidade",
+          "app": "Vencimento vazio em três linhas. Uma resposta preenche todas."
+        },
+        {
+          "demo": "Dois e-mails",
+          "app": "Um proprietário com duas chaves de repasse. Mesma pessoa?"
+        },
+        {
+          "demo": "Repetição",
+          "app": "Uma linha repetida unida. Uma coluna sem título recusada."
+        }
+      ],
+      "provenance": "Inspirado no onboarding da Soleira. Trabalho independente, dados sintéticos. Nada sai do seu navegador."
+    },
+    "about": {
+      "title": "Sobre",
+      "purpose": "Unfold é um estudo de caso sobre a psicologia de começar a usar qualquer produto digital. A demo importa uma lista de contatos inventada e pergunta só o que não consegue resolver.",
+      "author": "De Gabriel Spacki.",
+      "competencies": "No repositório: código front-end, uma simulação de areia em WebGL2, testes de navegador, notas de pesquisa.",
+      "repo": "Código no GitHub",
+      "provenance": "Inspirado no onboarding da Soleira. Trabalho independente, dados sintéticos. Nada sai do seu navegador."
+    },
+    "evidence": {
+      "demonstration": "Demonstração",
+      "research": "Pesquisa",
+      "hypothesis": "Hipótese",
+      "simulated": "Simulado",
+      "synthetic": "Dados sintéticos",
+      "application": "Aplicação concreta",
+      "from_list": "Da sua lista"
+    },
+    "investigation": {
+      "title": "Pesquisa",
+      "source": "Fonte",
+      "strength": "Força",
+      "strengths": {
+        "strong": "Forte",
+        "mixed": "Mista",
+        "practitioner": "Prática de mercado",
+        "contested": "Contestada"
+      },
+      "entries": [
+        {
+          "kind": "research",
+          "topic": "Nomes em vez de endereços",
+          "finding": "72 programadores acharam defeitos cerca de 19% mais rápido com nomes de palavras inteiras do que com letras. Um estudo com planilhas viu intervalos nomeados atrasarem não especialistas. Não testado aqui.",
+          "source": "Hofmeister et al. 2017; McKeever e McDaid 2011",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Carga cognitiva",
+          "finding": "A carga que vem da forma de apresentar o conteúdo se separa da carga do próprio conteúdo. Os estudos são de ensino, não de onboarding.",
+          "source": "Sweller 1988, 2010",
+          "strength": "strong"
+        },
+        {
+          "kind": "research",
+          "topic": "Excesso de escolha",
+          "finding": "Em 50 experimentos, mais opções tiveram efeito médio perto de zero, com muita variação entre os estudos. Perguntar menos é uma hipótese desta página.",
+          "source": "Scheibehenne et al. 2010",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Divulgação progressiva",
+          "finding": "Mostre primeiro o necessário e adie o resto. Nielsen aponta dois níveis como limite prático.",
+          "source": "Nielsen 2006",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Valor antes do cadastro",
+          "finding": "O Nielsen Norman Group relata que pedir cadastro antes de mostrar valor afasta as pessoas. Os testes de usabilidade por trás disso não são detalhados.",
+          "source": "Budiu 2014",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Iniciativa mista",
+          "finding": "Sem certeza do objetivo da pessoa, pergunte ou deixe que ela ajuste, em vez de adivinhar. Princípios de projeto de um assistente de agenda, não um estudo de efeito.",
+          "source": "Horvitz 1999",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Aversão a algoritmos",
+          "finding": "Depois de ver um algoritmo errar, as pessoas perdem a confiança nele mais rápido do que numa pessoa. Poder ajustar o resultado aumentou o uso.",
+          "source": "Dietvorst et al. 2015, 2018",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Padrão lido como conselho",
+          "finding": "Uma opção pré-definida é lida como recomendação. Por isso nenhuma resposta aqui vem pré-marcada. Os estudos tratam de poupança e doação, não de dados.",
+          "source": "McKenzie et al. 2006; Smith et al. 2013",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Viés de automação",
+          "finding": "As pessoas confiam demais em automação imperfeita e pulam verificações, especialistas inclusive. Treinamento sozinho não resolve.",
+          "source": "Parasuraman e Manzey 2010",
+          "strength": "strong"
+        },
+        {
+          "kind": "research",
+          "topic": "Agir antes de ler",
+          "finding": "As pessoas começam a usar o software de imediato e raramente leem manuais. Padrão observado há décadas, conhecido aqui pelo resumo do Nielsen Norman Group.",
+          "source": "Nielsen 1998",
+          "strength": "practitioner"
+        },
+        {
+          "kind": "research",
+          "topic": "Tutoriais",
+          "finding": "Em quatro apps simples de iPhone, com 70 pessoas, quem viu o tutorial não acertou mais do que quem pulou e achou o app um pouco mais difícil. Amostra pequena, sem revisão por pares.",
+          "source": "NN/g 2020, tutoriais móveis",
+          "strength": "mixed"
+        },
+        {
+          "kind": "research",
+          "topic": "Demonstração automática",
+          "finding": "Em telas públicas, uma demonstração visível levou muita gente a tentar um primeiro gesto. Nenhum estudo testa um controle que se move sozinho numa página web.",
+          "source": "Walter et al. 2013",
+          "strength": "mixed"
+        }
+      ],
+      "not_title": "O que isto não mostra",
+      "not_items": [
+        "Onboarding mais rápido ou mais conversão",
+        "Que alguém foi testado",
+        "Que testes com modelos valem por visitantes",
+        "Que a areia descobre a estrutura",
+        "Que a pesquisa vale aqui"
+      ]
+    },
+    "table_caption": "Lista de contatos fictícia, como exportada.",
+    "table_headers": {
+      "name": "Nome",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "city": "Cidade",
+      "birthday": "Aniversário",
+      "group": "Grupo"
+    },
+    "live": {
+      "doubt": "Pergunta. {prompt}",
+      "undone": "Resposta desfeita.",
+      "value": "{n} pessoas. {sentence}",
+      "work_open": "Bastidores abertos.",
+      "work_closed": "Bastidores fechados.",
+      "panel_open": "{panel} aberto.",
+      "panel_closed": "Fechado."
+    }
+  }
+}
