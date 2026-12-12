@@ -436,3 +436,50 @@ ins{font-size:11.5px}
   .paper{padding-left:26px}
 }
 .paper td:nth-child(5) del{display:none}
+
+/* ================= polish ================= */
+.premise{font:400 clamp(1rem,1.15vw,1.15rem)/1.35 var(--serif);color:var(--tx);margin:.7rem 0 0;max-width:40ch}
+.premise2{display:none}
+.paper td:nth-child(5) del,.paper td:nth-child(6) del{display:none}
+.steps b{font-weight:500;margin-right:0}
+@media (min-width:900px){
+  .tray{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(16px,2.2vw,30px)}
+  .paper{width:100%;--rh:clamp(21px,calc((100svh - 330px) / 19.5),30px)}
+  #stage-slot{align-self:start;margin-top:-4px}
+  .dock{grid-column:auto;width:auto;padding:0 0 12px;align-self:auto}
+  .ctl{flex-direction:row;gap:22px;text-align:left;align-items:center}
+  .dial{width:132px;height:132px;font-size:22px}
+  .readout{min-width:0}
+  .pct{justify-content:flex-start;font-size:2.4rem}
+  main:not([data-phase=hint]) .dial{width:78px;height:78px;font-size:13px}
+  main:not([data-phase=hint]) .pct{font-size:1.6rem}
+  main:not([data-phase=hint]) .readout .cap,main:not([data-phase=hint]) .readout .alt{display:none}
+  main:not([data-phase=hint]) .dock{padding-bottom:6px}
+  .lead{display:none}
+  .premise{font-size:1.15rem}
+  main[data-phase=ask] .stage h2.qprompt{font-size:clamp(1.8rem,2.6vw,2.5rem)}
+}
+@media (min-width:900px) and (max-height:880px){.dial{width:112px;height:112px;font-size:19px}}
+/* reduced motion: styled step button, readable sheet, no label clash */
+#step{border:1px solid var(--lamp);border-radius:999px;min-height:48px;padding:0 20px;background:transparent;color:var(--tx);font:italic 400 1.1rem var(--serif)}
+#step:hover{background:var(--panel)}
+.altbody{padding-top:10px}.altbody label{display:block;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){
+  .paper tbody tr,.paper tfoot tr{--a:calc(.62 + .38 * clamp(0,calc((var(--dev) - .07) * 1.3),1))}
+  .paper tbody td,.paper tfoot th,.paper tfoot td{text-shadow:none}
+}
+@media (max-width:899px){
+  .premise{margin:.4rem 0 0;font-size:1rem}
+  .premise2{display:block;font:400 .95rem/1.3 var(--serif);color:var(--tx2);margin:.1rem 0 .3rem}
+  main[data-phase=hint] .premise2{display:none}
+  .tray{padding-bottom:6px}
+  .paper tfoot{scroll-margin-bottom:54svh}
+}
+@media (max-width:480px){
+  .steps .lb{display:none}
+  .steps button{text-align:center;font-size:12px}
+  main[data-phase=ask] .stage h2.qprompt{font-size:1.25rem}
+  .paper td:first-child{white-space:nowrap}
+}
+@media (max-width:899px){main[data-phase=insight] .dock .stage{max-height:38svh}main[data-phase=insight] .n-foot,main[data-phase=insight] .premise2{display:none}}
+@media (min-width:900px){.dock{padding-left:14px}}
