@@ -73,7 +73,7 @@ void main() {
   float wS = uW.x + uW.z + uW.w + uG, wOff = max(0.0, 1.0 - wS);
   vec2 padv = vec2(uPhys2.w) / A;
   float inR = step(uRect.x - padv.x, p.x) * step(p.x, uRect.z + padv.x) * step(uRect.y - padv.y, p.y) * step(p.y, uRect.w + padv.y);
-  vec2 inS = (clamp(p, uRect.xy, uRect.zw) - p) * A;
+  vec2 inS = (clamp(p, uRect.xy + padv * 0.6, uRect.zw - padv * 0.6) - p) * A;
   float cF = 0.72 + 0.28 * clamp(uW.y, 0.0, 1.0);
   float aOff = 0.78 + 0.22 * sin(uF * 0.05 + p.x * 11.0) * sin(uF * 0.037 - p.y * 9.0);
   float aFig = mix(aOff, 1.0 - exp(-tl / L), cF);
@@ -257,7 +257,7 @@ function create2D(canvas, count) {
         const vg = hv < p.mix[3], tg = vg ? [(p.colE[Math.min(7, Math.floor(hu * 8))] - x) * ax, 0] : [0, (p.rowE[Math.min(12, Math.floor(hu * 13))] - y) * ay];
         const tnx = wc * (vc ? 0 : 1) + wr * (hr ? 1 : 0) + wo * (vo ? 0 : 1) + g * (vg ? 0 : 1), tny = wc * (vc ? 1 : 0) + wr * (hr ? 0 : 1) + wo * (vo ? 1 : 0) + g * (vg ? 1 : 0);
         const inR = (x >= R[0] - padx && x <= R[2] + padx && y >= R[1] - pady && y <= R[3] + pady) ? 1 : 0;
-        const inx = (Math.min(R[2], Math.max(R[0], x)) - x) * ax, iny = (Math.min(R[3], Math.max(R[1], y)) - y) * ay;
+        const inx = (Math.min(R[2] - padx * 0.6, Math.max(R[0] + padx * 0.6, x)) - x) * ax, iny = (Math.min(R[3] - pady * 0.6, Math.max(R[1] + pady * 0.6, y)) - y) * ay;
         const aOff = 0.78 + 0.22 * Math.sin(p.f * 0.05 + x * 11) * Math.sin(p.f * 0.037 - y * 9);
         const aFig = aOff + ((1 - Math.exp(-tl / L)) - aOff) * cF;
         const As = wc * (1 - Math.exp(-Math.hypot(...tc) / L)) + wr * (1 - Math.exp(-Math.hypot(...tr) / L)) + wo * (1 - Math.exp(-Math.hypot(...to) / L)) + g * (1 - Math.exp(-Math.hypot(...tg) / L));

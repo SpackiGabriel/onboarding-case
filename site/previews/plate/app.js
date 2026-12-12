@@ -212,7 +212,7 @@ function drawDoubtRing() {
 }
 const xmark = els.xmark;
 function drawX() {
-  const vis = S.found.decoy && params.w[1] > 0.5;
+  const vis = S.found.decoy && S.xOn && params.w[1] > 0.5;
   showSvg(xmark, vis); if (!vis) return;
   const cx = L.W * 0.5, cy = L.H * 0.46, s = 16;
   if (!xmark.firstChild) { xmark.append(svg('line', {}), svg('line', {})); }
@@ -492,7 +492,7 @@ function measure(sync = false) {
   const m = Math.min(sim.count, 2600), buf = sync ? sim.read(m) : sim.readAsync(m); if (!buf) return;
   const name = KEYS[k];
   if (name === 'decoy') {
-    if (!S.found.decoy && figureStable(buf, m)) { S.found.decoy = true; S.seenDecoy = true; intro($('#xmark')); S.msg = null; renderNotches(); onStructure(); }
+    if (!S.found.decoy && figureStable(buf, m)) { S.found.decoy = true; S.seenDecoy = true; S.xOn = true; intro($('#xmark')); S.msg = null; renderNotches(); onStructure(); }
     return;
   }
   const flag = { columns: 'cols', rows: 'rows', owners: 'own' }[name], total = { cols: 6, rows: ROWS.length, own: 5 }[flag];
@@ -542,14 +542,14 @@ function updateStatus() {
   if (S.engine) return;
   const d = dominant();
   if (d !== S.dom) {
-    const prev = S.dom; S.dom = d; if (S.msg && prev !== -2) S.msg = null;
+    const prev = S.dom; S.dom = d; if (S.msg && prev !== -2) S.msg = null; if (prev === 1 && d !== 1) S.xOn = false;
     if (d >= 0 && d !== 1 && coarse.matches && navigator.vibrate && S.found[KEYS[d]]) { try { navigator.vibrate(12); } catch {} }
   }
   if (S.msg) { setStatus(S.msg.text); return; }
   const anyFound = S.found.columns || S.found.rows || S.found.owners || S.found.decoy;
   let txt;
   if (S.dom === 0 && S.found.columns) txt = t('readout.columns', { n: checks().columns });
-  else if (S.dom === 1 && S.found.decoy) txt = t('decoy_refused', { n: 7 });
+  else if (S.dom === 1 && S.found.decoy) txt = S.xOn ? t('decoy_refused', { n: 7 }) : t('live.noise');
   else if (S.dom === 2 && S.found.rows) txt = t('readout.rows', { n: checks().rows });
   else if (S.dom === 3 && S.found.owners) txt = t('readout.owners', { n: S.answers.owner === 'one' ? checks().owners : checks().owners });
   else if (S.dom >= 0) txt = ''; // a structure is forming: nothing to say until it has settled

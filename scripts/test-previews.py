@@ -42,5 +42,6 @@ try:
      ctx.close()
   browser.close()
  print('Public preview gallery and isolated progress passed')
+ subprocess.run([sys.executable,'scripts/test-plate.py','--quick'],cwd=ROOT,check=True)
 finally:
  server.terminate();server.wait(timeout=5)

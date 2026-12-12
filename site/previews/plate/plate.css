@@ -177,7 +177,7 @@ body[data-view="engine"] .sheetwrap{opacity:1}
 .steps .n{color:var(--ink)}
 
 /* ---- status: the persistent echo of the last state change ---- */
-.status{left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom));z-index:15;margin:0;padding:0 var(--pad);text-align:center;font:italic 400 clamp(16px,1.5vw,19px)/1.3 var(--serif);min-height:26px;pointer-events:none;text-shadow:0 0 12px var(--bg),0 0 4px var(--bg)}
+.status{left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom));z-index:15;margin:0;padding:0 var(--pad);text-align:center;font:italic 400 clamp(16px,1.5vw,19px)/1.3 var(--serif);min-height:26px;pointer-events:none;text-shadow:0 0 14px var(--bg),0 0 8px var(--bg),0 0 4px var(--bg),0 0 2px var(--bg)}
 
 /* ---- the dial ---- */
 .dial{left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));height:64px;z-index:16;display:grid;place-items:center;padding:0 var(--pad)}
