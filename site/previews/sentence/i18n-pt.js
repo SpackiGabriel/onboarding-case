@@ -1,5 +1,6 @@
 window.UNFOLD_T={
 "ui": {
+"folded": "A planilha agora é uma frase.",
 "excerpt": "Células de origem desta pergunta",
 "accept": "Aceitar todas as leituras propostas",
 "toLight": "Claro",
@@ -59,7 +60,7 @@ window.UNFOLD_T={
 },
 "p2": " para ",
 "owners": {
-"raw": "dois proprietários, ou três",
+"raw": "dois proprietários, talvez três",
 "same": "dois proprietários",
 "two": "três proprietários"
 },
@@ -71,28 +72,28 @@ window.UNFOLD_T={
 "whit": "J. Whitlock",
 "p6": ", por ",
 "twokeys": {
-"raw": "duas chaves, uma pessoa ou duas",
+"raw": "duas chaves, talvez uma pessoa",
 "same": "duas chaves, uma pessoa",
 "two": "duas chaves, duas pessoas"
 },
 "p7": "; a taxa aparece como ",
 "fee": {
-"raw": "0,08, que pode ou não ser 8 por cento",
+"raw": "0,08, talvez 8 por cento",
 "pct": "8 por cento, {fee} por mês",
 "tiny": "0,08 por cento, {fee} por mês"
 },
 "p8": "; ",
 "dupc": {
-"raw": "A-102 está duas vezes na planilha e nada diz por quê",
-"drop": "A-102 aparecia duas vezes e agora conta uma",
-"keep": "A-102 aparece duas vezes e conta duas"
+"raw": "A-102 duas vezes, sem saber por quê",
+"drop": "A-102 uma vez só",
+"keep": "A-102 duas vezes, de propósito"
 },
 "p9": "; ",
 "due": {
-"raw": "três linhas não dizem quando o aluguel vence",
-"1": "o aluguel vence no {due} em todas as linhas",
-"5": "o aluguel vence no {due} em todas as linhas",
-"10": "o aluguel vence no {due} em todas as linhas"
+"raw": "três linhas sem dia de vencimento",
+"1": "vence no {due}",
+"5": "vence no {due}",
+"10": "vence no {due}"
 },
 "p10": "."
 },

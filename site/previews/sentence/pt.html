@@ -10,54 +10,53 @@
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" hreflang="en" href="index.html">
-<style>.t-hero{--hero-size:clamp(4.2rem,18vw,17rem);--hero-size-m:30vw}</style>
+<style>.t-hero{--hero-size-m:30vw}</style>
 </head>
 <body>
 <a class="sr" href="#sentence">Ir para a frase</a>
 <header class="bar">
-  <p class="mark"><b>Unfold</b><span class="cap">A psicologia de começar</span></p>
+  <p class="mark"><b>Unfold</b></p>
+  <p class="by-line mid"><span><b>Gabriel Spacki</b> · <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a></span></p>
   <nav aria-label="Idioma e tema">
-    <a class="gh" href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a>
     <span class="lang" role="group" aria-label="Idioma"><a href="index.html" hreflang="en" lang="en">EN</a><a href="pt.html" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT</a></span>
     <button type="button" id="theme"></button>
   </nav>
 </header>
 <main>
-<section class="poster" aria-labelledby="h1">
-  <h1 class="title" id="h1" aria-label="Mostre a resposta antes da conta.">
-    <span class="t-line t-small" aria-hidden="true">Mostre a</span>
-    <span class="t-line t-hero" aria-hidden="true">resposta</span>
-    <span class="t-line t-small" aria-hidden="true">antes da <span class="t-out">conta.</span></span>
-  </h1>
-  <aside class="mini" aria-hidden="true">
-    <p class="cap">A planilha que você tem: 5 das 7 linhas</p>
-    <table><thead><tr><th scope="col" class="">Unid.</th><th scope="col" class="m0">Dono</th><th scope="col" class="">Chave</th><th scope="col" class="m0">Aluguel</th><th scope="col" class="">Taxa</th><th scope="col" class="">Venc.</th></tr></thead><tbody><tr class=""><td class="">A-101</td><td class="m0">Okonjo</td><td class="">PK-4471</td><td class="m0">1.850,00</td><td class=" dz">0,08</td><td class="">5</td></tr><tr class="m0"><td class="">A-102</td><td class="m0">Okonjo</td><td class="">PK-4471</td><td class="m0">1.920,00</td><td class="">8%</td><td class="">05</td></tr><tr class=""><td class=" dz">A-102</td><td class="m0 dz">Okonjo</td><td class=" dz">PK-4471</td><td class="m0 dz">1.920,00</td><td class=" dz">8%</td><td class=" dz">05</td></tr><tr class="m0"><td class="">B-201</td><td class="m0">Whitlock</td><td class=" dz">PK-9022</td><td class="m0">2.400,00</td><td class=" dz">0,08</td><td class="">10</td></tr><tr class=""><td class="">B-202</td><td class="m0">Whitlock</td><td class=" dz">PK-7310</td><td class="m0">2.150,00</td><td class=" dz">0,08</td><td class=" dz">—</td></tr></tbody></table>
-    <p class="legend"><b class="sure">Lido</b> <span class="doubt">Dúvida</span> <span class="mono">Planilha sintética.</span></p>
-  </aside>
-  <div class="lede">
-    <p class="premise">Sete linhas de uma planilha de aluguéis. Quatro dúvidas. Resolva-as, e a planilha responde de volta.</p>
-    <div class="ctarow"><a class="go" href="#sentence">Faça uma pergunta à planilha <span aria-hidden="true">↓</span></a><p class="by">Gabriel Spacki · <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Código no GitHub</a></p></div>
+<section class="poster" aria-labelledby="h1" id="top">
+  <div class="head">
+    <h1 class="title" id="h1" aria-label="Mostre a resposta antes da conta.">
+      <span class="t-line t-small" aria-hidden="true">Mostre a</span>
+      <span class="t-line t-hero" aria-hidden="true">resposta</span>
+      <span class="t-line t-small" aria-hidden="true">antes da <span class="t-out">conta.</span></span>
+    </h1>
+    <div class="lede">
+      <p class="subline">Uma planilha bagunçada vira uma única frase. Pergunte o que quiser.</p>
+      <div class="ctarow"><a class="go" href="#sentence" id="fold">Dobre a planilha em uma frase <span aria-hidden="true">↓</span></a></div>
+    </div>
   </div>
-  <div class="facts">
-    <section aria-labelledby="what"><h2 id="what">O que é isto</h2><p>Um ensaio interativo independente sobre uma ideia: um produto pode devolver valor a partir da planilha bagunçada da própria pessoa antes de pedir uma conta. A história inteira é uma frase cujo peso tipográfico mostra o que se sabe e o que ainda é palpite.</p></section>
-    <section aria-labelledby="who"><h2 id="who">Autor</h2><p class="who">Gabriel Spacki</p><p>Projeto independente, inspirado em um onboarding real. Dados sintéticos, sem upload, sem analytics.</p></section>
-    <section aria-labelledby="stk"><h2 id="stk">Feito com</h2><p class="stack">Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa</p></section>
+  <div class="hero-sheet" id="hero-slot">
+    <div class="sheetbox big" id="sheetbox">
+      <div class="sheet-wrap" tabindex="0" role="region" aria-label="A planilha, intacta.">
+        <table class="sheet">
+          <caption>Planilha sintética de aluguéis. As células hachuradas são as quatro dúvidas. Suas respostas aparecem como notas ao lado das células, nunca dentro delas. Notas até agora: <span id="overlay-n">0</span></caption>
+          <thead><tr><th scope="col">Linha</th><th scope="col">A · Unid.</th><th scope="col">B · nome inquilino</th><th scope="col">C · PROPRIETÁRIO</th><th scope="col">D · Chave de repasse</th><th scope="col" class=n>E · Aluguel/mês</th><th scope="col">F · taxa</th><th scope="col">G · Venc.</th></tr></thead>
+          <tbody><tr id="r2"><th scope="row" class="n">2</th><td id="c-a2"><span class="o">A-101</span></td><td id="c-b2"><span class="o">Mara Ellison</span></td><td id="c-c2"><span class="o">Okonjo Holdings</span></td><td id="c-d2"><span class="o">PK-4471</span></td><td id="c-e2" class="n"><span class="o">1.850,00</span></td><td id="c-f2" class="dirty" data-q="fee"><span class="o">0,08</span></td><td id="c-g2"><span class="o">5</span></td></tr><tr id="r3"><th scope="row" class="n">3</th><td id="c-a3"><span class="o">A-102</span></td><td id="c-b3"><span class="o">Dev Rao</span></td><td id="c-c3"><span class="o">Okonjo Holdings</span></td><td id="c-d3"><span class="o">PK-4471</span></td><td id="c-e3" class="n"><span class="o">1.920,00</span></td><td id="c-f3"><span class="o">8%</span></td><td id="c-g3"><span class="o">05</span></td></tr><tr id="r4"><th scope="row" class="n">4</th><td id="c-a4" class="dirty" data-q="dup"><span class="o">A-102</span></td><td id="c-b4" class="dirty" data-q="dup"><span class="o">Dev Rao</span></td><td id="c-c4" class="dirty" data-q="dup"><span class="o">Okonjo Holdings</span></td><td id="c-d4" class="dirty" data-q="dup"><span class="o">PK-4471</span></td><td id="c-e4" class="n dirty" data-q="dup"><span class="o">1.920,00</span></td><td id="c-f4" class="dirty" data-q="dup"><span class="o">8%</span></td><td id="c-g4" class="dirty" data-q="dup"><span class="o">05</span></td></tr><tr id="r5"><th scope="row" class="n">5</th><td id="c-a5"><span class="o">B-201</span></td><td id="c-b5"><span class="o">Lien Tran</span></td><td id="c-c5"><span class="o">J. Whitlock</span></td><td id="c-d5" class="dirty" data-q="whit"><span class="o">PK-9022</span></td><td id="c-e5" class="n"><span class="o">2.400,00</span></td><td id="c-f5" class="dirty" data-q="fee"><span class="o">0,08</span></td><td id="c-g5"><span class="o">dia 10</span></td></tr><tr id="r6"><th scope="row" class="n">6</th><td id="c-a6"><span class="o">B-202</span></td><td id="c-b6"><span class="o">Tomas Berg</span></td><td id="c-c6"><span class="o">J. Whitlock</span></td><td id="c-d6" class="dirty" data-q="whit"><span class="o">PK-7310</span></td><td id="c-e6" class="n"><span class="o">2.150,00</span></td><td id="c-f6" class="dirty" data-q="fee"><span class="o">0,08</span></td><td id="c-g6" class="dirty" data-q="due"><span class="o empty">(vazio)</span></td></tr><tr id="r7"><th scope="row" class="n">7</th><td id="c-a7"><span class="o">C-301</span></td><td id="c-b7"><span class="o">Sana Idowu</span></td><td id="c-c7"><span class="o">Okonjo Holdings</span></td><td id="c-d7"><span class="o">PK-4471</span></td><td id="c-e7" class="n"><span class="o">1700</span></td><td id="c-f7"><span class="o">8 %</span></td><td id="c-g7" class="dirty" data-q="due"><span class="o empty">(vazio)</span></td></tr><tr id="r8"><th scope="row" class="n">8</th><td id="c-a8"><span class="o">C-302</span></td><td id="c-b8"><span class="o">Ines Parra</span></td><td id="c-c8"><span class="o">J. Whitlock</span></td><td id="c-d8" class="dirty" data-q="whit"><span class="o">PK-9022</span></td><td id="c-e8" class="n"><span class="o">1.580,00</span></td><td id="c-f8" class="dirty" data-q="fee"><span class="o">0,08</span></td><td id="c-g8" class="dirty" data-q="due"><span class="o empty">(vazio)</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="stage" aria-labelledby="ask-h">
-  <div class="ask">
-    <p class="secno"><b>02</b> / Pergunte</p>
-    <fieldset>
-      <legend id="ask-h">Escolha uma pergunta.</legend>
-      <label class="opt"><input type="radio" name="focus" value="all" checked><span data-n="0">Tudo, por igual</span></label><label class="opt"><input type="radio" name="focus" value="money"><span data-n="1">Quanto entra?</span></label><label class="opt"><input type="radio" name="focus" value="owner"><span data-n="2">Quem recebe?</span></label><label class="opt"><input type="radio" name="focus" value="cost"><span data-n="3">Quanto custa?</span></label><label class="opt"><input type="radio" name="focus" value="trust"><span data-n="4">No que ainda não posso confiar?</span></label>
-    </fieldset>
-  </div>
-  <div class="read">
+<section class="stage" id="stage" aria-label="Pergunte">
+  <div class="sent-col">
+    <fieldset class="seg"><legend>Pergunte à frase</legend><div class="row"><label class="opt"><input type="radio" name="focus" value="all" checked><span data-n="0">Tudo, por igual</span></label><label class="opt"><input type="radio" name="focus" value="money"><span data-n="1">Quanto entra?</span></label><label class="opt"><input type="radio" name="focus" value="owner"><span data-n="2">Quem recebe?</span></label><label class="opt"><input type="radio" name="focus" value="cost"><span data-n="3">Quanto custa?</span></label><label class="opt"><input type="radio" name="focus" value="trust"><span data-n="4">No que ainda não posso confiar?</span></label></div></fieldset>
     <p class="key" aria-hidden="true"><i class="k-b">Negrito</i> responde à sua pergunta. <i class="k-t">Fino</i> não foi perguntado. <i class="k-o">Ondulado e largo</i> é palpite: clique para responder.</p>
     <p class="sentence" id="sentence" role="group" aria-label="A planilha lida como uma frase. Cada trecho sublinhado é um botão que o liga às células de origem." data-focus="all"></p>
     <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p></div>
-
+    <button type="button" class="lnk back" id="unfold">Desdobrar de volta na planilha</button>
+  </div>
+  <div class="card-col">
     <section class="resolve" aria-labelledby="left">
       <h3 id="left"></h3>
       <ul class="chips" id="chips"></ul>
@@ -92,19 +91,7 @@
       </div>
     </section>
   </div>
-</section>
-
-<section class="source" id="sheet" aria-labelledby="src-h">
-  <p class="secno"><b>04</b> / Origem</p>
-  <h2 id="src-h">A planilha, intacta.</h2>
-  <p>Esta é toda a entrada: uma planilha sintética de aluguéis com os estragos de sempre. Cada célula rastreada acima acende aqui. Suas respostas aparecem como notas vermelhas ao lado das células, nunca dentro delas.</p>
-  <div class="sheet-wrap" tabindex="0" role="region" aria-labelledby="src-h">
-    <table class="sheet">
-      <caption>Dados sintéticos de demonstração. As linhas são numeradas como numa planilha; o cabeçalho é a linha 1. Notas de camada até agora: <span id="overlay-n">0</span></caption>
-      <thead><tr><th scope="col">Linha</th><th scope="col">A · Unid.</th><th scope="col">B · nome inquilino</th><th scope="col">C · PROPRIETÁRIO</th><th scope="col">D · Chave de repasse</th><th scope="col" class=n>E · Aluguel/mês</th><th scope="col">F · taxa</th><th scope="col">G · Venc.</th></tr></thead>
-      <tbody><tr id="r2"><th scope="row" class="n">2</th><td id="c-a2"><span class="o">A-101</span></td><td id="c-b2"><span class="o">Mara Ellison</span></td><td id="c-c2"><span class="o">Okonjo Holdings</span></td><td id="c-d2"><span class="o">PK-4471</span></td><td id="c-e2" class="n"><span class="o">1.850,00</span></td><td id="c-f2"><span class="o">0,08</span></td><td id="c-g2"><span class="o">5</span></td></tr><tr id="r3"><th scope="row" class="n">3</th><td id="c-a3"><span class="o">A-102</span></td><td id="c-b3"><span class="o">Dev Rao</span></td><td id="c-c3"><span class="o">Okonjo Holdings</span></td><td id="c-d3"><span class="o">PK-4471</span></td><td id="c-e3" class="n"><span class="o">1.920,00</span></td><td id="c-f3"><span class="o">8%</span></td><td id="c-g3"><span class="o">05</span></td></tr><tr id="r4"><th scope="row" class="n">4</th><td id="c-a4"><span class="o">A-102</span></td><td id="c-b4"><span class="o">Dev Rao</span></td><td id="c-c4"><span class="o">Okonjo Holdings</span></td><td id="c-d4"><span class="o">PK-4471</span></td><td id="c-e4" class="n"><span class="o">1.920,00</span></td><td id="c-f4"><span class="o">8%</span></td><td id="c-g4"><span class="o">05</span></td></tr><tr id="r5"><th scope="row" class="n">5</th><td id="c-a5"><span class="o">B-201</span></td><td id="c-b5"><span class="o">Lien Tran</span></td><td id="c-c5"><span class="o">J. Whitlock</span></td><td id="c-d5"><span class="o">PK-9022</span></td><td id="c-e5" class="n"><span class="o">2.400,00</span></td><td id="c-f5"><span class="o">0,08</span></td><td id="c-g5"><span class="o">dia 10</span></td></tr><tr id="r6"><th scope="row" class="n">6</th><td id="c-a6"><span class="o">B-202</span></td><td id="c-b6"><span class="o">Tomas Berg</span></td><td id="c-c6"><span class="o">J. Whitlock</span></td><td id="c-d6"><span class="o">PK-7310</span></td><td id="c-e6" class="n"><span class="o">2.150,00</span></td><td id="c-f6"><span class="o">0,08</span></td><td id="c-g6"><span class="o empty">(vazio)</span></td></tr><tr id="r7"><th scope="row" class="n">7</th><td id="c-a7"><span class="o">C-301</span></td><td id="c-b7"><span class="o">Sana Idowu</span></td><td id="c-c7"><span class="o">Okonjo Holdings</span></td><td id="c-d7"><span class="o">PK-4471</span></td><td id="c-e7" class="n"><span class="o">1700</span></td><td id="c-f7"><span class="o">8 %</span></td><td id="c-g7"><span class="o empty">(vazio)</span></td></tr><tr id="r8"><th scope="row" class="n">8</th><td id="c-a8"><span class="o">C-302</span></td><td id="c-b8"><span class="o">Ines Parra</span></td><td id="c-c8"><span class="o">J. Whitlock</span></td><td id="c-d8"><span class="o">PK-9022</span></td><td id="c-e8" class="n"><span class="o">1.580,00</span></td><td id="c-f8"><span class="o">0,08</span></td><td id="c-g8"><span class="o empty">(vazio)</span></td></tr></tbody>
-    </table>
-  </div>
+  <div class="src-slot" id="src-slot"></div>
 </section>
 
 <details class="inv" id="investigation">
@@ -118,6 +105,11 @@
     <section><h3>O que isto não prova</h3><ul class="lim"><li>Nada aqui foi testado com pessoas. Não há resultado de compreensão, usabilidade, velocidade ou conversão, e nenhum é sugerido.</li><li>Os números vêm de sete linhas inventadas. O resultado é aritmética, não medição.</li><li>As verificações são roteirizadas para esta planilha. Não são um leitor geral de planilhas e não demonstram precisão de modelo.</li><li>O produto de referência aceita um upload real antes do cadastro e guarda linhas no servidor por um tempo. Esta demo não envia nada, então não diz nada sobre essa troca.</li><li>Peso e contorno como código de certeza não foi testado. Pode ser mais lento de ler que rótulos simples.</li><li>A entrega é simulada: sem conta, sem armazenamento, sem rede. Só a escolha de tema fica salva no navegador.</li></ul></section>
   </div>
 </details>
+<section class="about" aria-label="O que é isto">
+  <section aria-labelledby="what"><h2 id="what">O que é isto</h2><p>Um ensaio interativo independente sobre uma ideia: um produto pode devolver valor a partir da planilha bagunçada da própria pessoa antes de pedir uma conta. A história inteira é uma frase cujo peso tipográfico mostra o que se sabe e o que ainda é palpite.</p></section>
+  <section aria-labelledby="who"><h2 id="who">Autor</h2><p class="who">Gabriel Spacki</p><p>Projeto independente, inspirado em um onboarding real. Dados sintéticos, sem upload, sem analytics. <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Código no GitHub</a></p></section>
+  <section aria-labelledby="stk"><h2 id="stk">Feito com</h2><p class="stack">Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa</p></section>
+</section>
 </main>
 <footer class="foot"><span>Gabriel Spacki · projeto independente, não é um produto</span><span>Fontes: Archivo e Martian Mono, SIL Open Font License 1.1 (ver fonts/)</span><a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a></footer>
 <div id="status" class="sr" role="status" aria-live="polite"></div>

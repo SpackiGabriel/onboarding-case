@@ -1,5 +1,6 @@
 window.UNFOLD_T={
 "ui": {
+"folded": "The sheet is now one sentence.",
 "excerpt": "Source cells for this question",
 "accept": "Accept all proposed readings",
 "toLight": "Light",
@@ -59,7 +60,7 @@ window.UNFOLD_T={
 },
 "p2": " for ",
 "owners": {
-"raw": "two owners, or three",
+"raw": "two owners, maybe three",
 "same": "two owners",
 "two": "three owners"
 },
@@ -71,28 +72,28 @@ window.UNFOLD_T={
 "whit": "J. Whitlock",
 "p6": ", through ",
 "twokeys": {
-"raw": "two keys, one person or two",
+"raw": "two keys, maybe one person",
 "same": "two keys, one person",
 "two": "two keys, two people"
 },
 "p7": "; the fee reads ",
 "fee": {
-"raw": "0,08 (a decimal comma: 0.08, or 8 percent?)",
+"raw": "0,08, maybe 8 percent",
 "pct": "8 percent, {fee} a month",
 "tiny": "0.08 percent, {fee} a month"
 },
 "p8": "; ",
 "dupc": {
-"raw": "A-102 sits on the sheet twice and nothing says why",
-"drop": "A-102 appeared twice and now counts once",
-"keep": "A-102 appears twice and counts twice"
+"raw": "A-102 twice, no idea why",
+"drop": "A-102 once, not twice",
+"keep": "A-102 twice, on purpose"
 },
 "p9": "; ",
 "due": {
-"raw": "three rows never say when rent is due",
-"1": "rent is due on {due} in every row",
-"5": "rent is due on {due} in every row",
-"10": "rent is due on {due} in every row"
+"raw": "three rows with no due day",
+"1": "rent due on {due}",
+"5": "rent due on {due}",
+"10": "rent due on {due}"
 },
 "p10": "."
 },
@@ -101,7 +102,7 @@ window.UNFOLD_T={
 "chip": "0,08",
 "tag": "one value, asked alone",
 "title": "Is 0,08 eight percent?",
-"why": "The sheet writes numbers with a decimal comma, as many European and Brazilian sheets do, so 0,08 is 0.08. Check against the source: three cells already say 8%, four say 0,08. Read as a percentage, 0,08 would be 0.08 %, a fee a hundred times smaller than its neighbours. Proposed: 8 percent.",
+"why": "The sheet writes decimals with a comma, so 0,08 is 0.08. Three cells say 8% outright; four say 0,08. If 0,08 were a percentage it would be 0.08 %, a hundred times smaller than its neighbours. Proposed: 8 percent.",
 "opts": [
 [
 "pct",

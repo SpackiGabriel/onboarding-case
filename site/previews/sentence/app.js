@@ -147,6 +147,7 @@
   const cellTxt = id => { const c = document.getElementById('c-' + id); const o = c && $('.o', c); return o ? o.textContent.trim() : ''; };
   function paintResolver() {
     const openN = ORDER.filter(open).length;
+    const rs = $('.resolve'); if (openN) rs.removeAttribute('data-done'); else rs.dataset.done = '1';
     left.textContent = openN ? T.ui.openN.replace('{n}', openN) : T.ui.allDone;
     chips.textContent = '';
     ORDER.forEach((k, i) => {
@@ -223,6 +224,7 @@
     if (S.dup === 'drop') { document.getElementById('r4').classList.add('struck'); ov('a4', T.ui.countedOnce); }
     if (S.due) [6, 7, 8].forEach(r => ov('g' + r, T.due[S.due]));
     if (S.whit) [5, 6, 8].forEach(r => ov('c' + r, T.whitOv[S.whit]));
+    document.querySelectorAll('.sheet td[data-q]').forEach(td => td.classList.toggle('dirty', open(td.dataset.q)));
     $('#overlay-n').textContent = ORDER.filter(k => !open(k)).length;
   }
 
@@ -277,12 +279,35 @@
     if (msg) say(msg);
   }
 
-  /* ---------- arrival: the sentence collapses into place once it is on screen ---------- */
-  if (!reduce.matches && 'IntersectionObserver' in window) {
-    sent.classList.add('pre');
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { requestAnimationFrame(() => sent.classList.remove('pre')); io.disconnect(); } }, { threshold: 0.2 });
-    io.observe(sent);
-    setTimeout(() => sent.classList.remove('pre'), 6000);
+  /* ---------- fold: the sheet collapses into the sentence ---------- */
+  const poster = $('.poster'), stage = $('#stage'), box = $('#sheetbox');
+  const heroSlot = $('#hero-slot'), srcSlot = $('#src-slot');
+  let folded = false;
+  function setFolded(f, scroll) {
+    if (f === folded) return;
+    folded = f;
+    const swap = () => {
+      if (f) {
+        stage.hidden = false; srcSlot.append(box); box.classList.remove('big'); poster.classList.add('folded');
+        if (!reduce.matches) { sent.classList.add('pre'); setTimeout(() => sent.classList.remove('pre'), 120); }
+      } else {
+        heroSlot.append(box); box.classList.add('big'); poster.classList.remove('folded'); stage.hidden = true;
+      }
+    };
+    const t = vt(swap);
+    const after = () => {
+      if (f) {
+        const r = document.querySelector('input[name=focus]:checked'); if (r) r.focus({ preventScroll: true });
+        if (scroll) stage.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+        say(T.ui.folded);
+      } else { window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); $('#fold').focus({ preventScroll: true }); }
+    };
+    if (t && t.updateCallbackDone) t.updateCallbackDone.then(after, after); else after();
   }
+  stage.hidden = true;
+  $('#fold').addEventListener('click', e => { e.preventDefault(); setFolded(true, true); });
+  $('#unfold').addEventListener('click', () => setFolded(false));
+  const hashFold = () => { if (location.hash === '#sentence') setFolded(true, true); };
+  addEventListener('hashchange', hashFold); hashFold();
   afterChange();
 })();

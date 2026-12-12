@@ -29,3 +29,11 @@ Typography is the only protagonist, so it is the cheapest, fastest, most accessi
 - Resolver: one primary button plus text links; the question shows its source cells as vermilion-boxed excerpts and lights the same cells in the sheet; accepted words animate from outline to bold.
 - EN page explains the decimal comma in the question and the sheet caption.
 - Flaky test: `scripts/test-previews.py` (`#scene-count` assertion) fails intermittently on `phase/creative-exploration` itself and passes on other runs, in both the main checkout and this worktree (with `.venv/bin` on PATH). Pre-existing, not caused by this branch.
+
+## Round 3
+- The real table is now the hero object (large, all 8 columns). Doubtful cells are hatched and wavy-underlined ("dirty") and are cleaned as each question is answered. "Fold the sheet into a sentence" moves the same table (View Transition morph) into a compact slot under the stage while the sentence arrives; "Unfold it back" reverses it. Without view transitions or with reduced motion the swap is instant.
+- About / author / built-with moved to a footer band; the masthead carries wordmark, "Gabriel Spacki · GitHub", language and theme.
+- Stage: segmented question control above the sentence; desktop sentence is sticky on the left and the doubt card sits on the right, so answering and the effect share one screen. Mobile pins the sentence at the top and the card as a bottom sheet.
+- Unresolved words now share the sheet's hatch plus a 2px (2.5px in dark) wavy underline, light and wide with solid fill, instead of outline-only. Whispered weights/opacity raised, more so in dark and on small screens.
+- Copy shortened ("maybe three", "no idea why").
+- Known: mobile pinned sentence scrolls internally on 320px; the hero sheet scrolls horizontally on phones; `test-previews.py` flakiness remains pre-existing.
