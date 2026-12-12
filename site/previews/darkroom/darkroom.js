@@ -102,7 +102,8 @@
   function qInfo(g) {
     const R = groupRows[g], q = T.q[g];
     const okRows = rows.filter((r) => r.checks.fee && r.fee === '8%').length;
-    const vars = { n: R.length, units: unitsOf(g).join(', '), unit: R[0].unit, m: okRows, k1: R[0].key, k2: R[R.length - 1].key, u1: R[0].unit, u2: R[R.length - 1].unit };
+    const nb = (s) => s.replace(/-/g, '-\u2060');
+    const vars = { n: R.length, units: nb(unitsOf(g).join(', ')), unit: nb(R[0].unit), m: okRows, k1: nb(R[0].key), k2: nb(R[R.length - 1].key), u1: nb(R[0].unit), u2: nb(R[R.length - 1].unit) };
     return { prompt: fill(q.prompt, vars), why: fill(q.why, vars), cells: R.map((r) => `${r.unit} · ${r.owner} · ${fill(q.cell, { fee: r.fee, key: r.key, unit: r.unit })}`), opts: q.opts.map((o) => ({ id: o.id, rec: o.rec, label: fill(o.label, vars) })) };
   }
   function answer(g, id) {
@@ -126,7 +127,7 @@
       $('.qcells', el).innerHTML = info.cells.map((c) => `<li>${c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</li>`).join('');
       $('.qwhy', el).textContent = info.why;
       const box = $('.qopts', el); box.replaceChildren(...info.opts.map((o) => { const b = document.createElement('button'); b.type = 'button'; b.className = o.rec ? 'opt rec' : 'opt'; const s1 = document.createElement('span'); s1.textContent = o.label; b.append(s1); if (o.rec) { const tg = document.createElement('small'); tg.textContent = T.ui.suggested; b.append(tg); } b.addEventListener('click', () => answer(g, o.id)); return b; }));
-      const st = $('.steps', el); st.replaceChildren(...ORDER.map((x, xi) => { const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.textContent = (xi + 1) + ' ' + T.q[x].short; const done = !!answers[x]; li.className = done ? 'done' : x === g ? 'cur' : ''; if (x === g) b.setAttribute('aria-current', 'step'); b.disabled = done; b.addEventListener('click', () => { focusG = x; renderStage(true); }); li.append(b); return li; }));
+      const st = $('.steps', el); st.replaceChildren(...ORDER.map((x, xi) => { const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (xi + 1) + ' ' + T.q[x].short); const nn = document.createElement('b'); nn.textContent = xi + 1; const lb = document.createElement('span'); lb.className = 'lb'; lb.textContent = ' ' + T.q[x].short; b.append(nn, lb); const done = !!answers[x]; li.className = done ? 'done' : x === g ? 'cur' : ''; if (x === g) b.setAttribute('aria-current', 'step'); b.disabled = done; b.addEventListener('click', () => { focusG = x; renderStage(true); }); li.append(b); return li; }));
     }
     if (phase === 'insight') {
       const t = totals(), el = panes.insight;
@@ -173,8 +174,8 @@
       r.tr.classList.toggle('merged', r.group === 'dup' && a === 'once');
     });
     updateStatus(true);
-    if (phaseNow !== phase) { if (mq.matches && (phase === 'ask' || phase === 'insight') && phaseNow === 'hint') paper.scrollIntoView({ block: 'start', behavior: rm.matches ? 'auto' : 'smooth' }); phaseNow = phase; }
-    if (moveFocus) { const h = $('h2', panes[phase]); if (h) { h.tabIndex = -1; h.focus({ preventScroll: false }); } }
+    if (phaseNow !== phase) { if (mq.matches && phaseNow === 'hint' && phase === 'ask') paper.scrollIntoView({ block: 'start', behavior: rm.matches ? 'auto' : 'smooth' }); if (mq.matches && phase === 'insight') setTimeout(() => { const d = tfoot.getBoundingClientRect().bottom - (innerHeight - dock.offsetHeight - 12); if (d > 0) window.scrollBy({ top: d, behavior: 'auto' }); }, 250); phaseNow = phase; }
+    if (moveFocus) { const h = $('h2', panes[phase]); if (h) { h.tabIndex = -1; h.focus({ preventScroll: mq.matches }); } }
   }
 
   /* ---------- status line (polite, debounced) ---------- */
@@ -278,7 +279,7 @@
 
   /* ---------- where the stage lives: left column on desktop, a bottom sheet with the dial on small screens ---------- */
   const mq = matchMedia('(max-width: 899px)'), dock = $('#dock'), slot = $('#stage-slot');
-  function place() { if (mq.matches) dock.append(stage); else slot.append(stage); measure(); requestFrame(); }
+  function place() { if (mq.matches) { tray.append(dock); dock.append(stage); } else { slot.prepend(dock); slot.append(stage); } measure(); requestFrame(); }
   mq.addEventListener('change', place);
 
   /* ---------- boot ---------- */
