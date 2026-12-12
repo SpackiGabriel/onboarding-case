@@ -437,7 +437,7 @@
     },
     "result_line": "{asked} perguntas. {checked} verificações.",
     "undo_chip": "{answer} · desfazer",
-    "merge_caption": "{row} repete {of}. Mesclada.",
+    "merge_caption": "{row} repete {of}. Unida.",
     "table_headers": {
       "A": "Unidade",
       "B": "Proprietário",
