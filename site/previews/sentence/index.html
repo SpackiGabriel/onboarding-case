@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unfold: show the answer before the account</title>
+<meta name="description" content="An independent interactive essay by Gabriel Spacki. A messy synthetic spreadsheet collapses into one sentence whose type weight shows what is known and what is not.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('unfold-sentence-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="pt-BR" href="pt.html">
+<style>.t-hero{--hero-size:clamp(5rem,25vw,23rem);--hero-size-m:35.5vw}</style>
+</head>
+<body>
+<a class="sr" href="#sentence">Skip to the sentence</a>
+<header class="bar">
+  <p class="cap" style="margin:0"><span>Unfold — The Psychology of Getting Started</span></p>
+  <nav aria-label="Language and theme">
+    <a href="pt.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+    <button type="button" id="theme"></button>
+  </nav>
+</header>
+<main>
+<section class="poster" aria-labelledby="h1">
+  <h1 class="title" id="h1" aria-label="Show the answer before the account.">
+    <span class="t-line t-small" aria-hidden="true">Show the</span>
+    <span class="t-line t-hero" aria-hidden="true">answer</span>
+    <span class="t-line t-small" aria-hidden="true">before the <span class="t-out">account.</span></span>
+  </h1>
+  <aside class="mess" aria-hidden="true"><p class="cap">The sheet you have</p><ul><li class="0" style="--n:0"><b>0,08</b><i></i></li><li class="0" style="--n:1"><b>8%</b><i></i></li><li class="0" style="--n:2"><b>8 %</b><i></i></li><li class="x" style="--n:3"><b>A-102</b><i>×2</i></li><li class="0" style="--n:4"><b>PK-4471</b><i></i></li><li class="x" style="--n:5"><b>J. Whitlock</b><i>PK-9022</i></li><li class="x" style="--n:6"><b>J. Whitlock</b><i>PK-7310</i></li><li class="0" style="--n:7"><b>day 10</b><i></i></li><li class="0" style="--n:8"><b>05</b><i></i></li><li class="x" style="--n:9"><b>(empty)</b><i></i></li><li class="0" style="--n:10"><b>1.850,00</b><i></i></li><li class="0" style="--n:11"><b>1700</b><i></i></li></ul><p class="mono" style="margin:.6rem 0 0;color:var(--mute)">Synthetic rent roll · 7 rows · 4 doubts</p></aside>
+  <div class="facts">
+    <section aria-labelledby="what"><h2 id="what">What this is</h2><p>An independent interactive essay on one idea: a product can return value from a person&#x27;s own messy spreadsheet before it asks for an account. The whole story is one sentence whose type weight shows what is known and what is not.</p><p class="stack">Frontend engineering · interaction design · WebGL/CSS · accessibility · research</p></section>
+    <section aria-labelledby="who"><h2 id="who">Author</h2><p class="who">Gabriel Spacki</p><p>Independent project, inspired by a real onboarding. Synthetic data, no upload, no analytics.</p><p style="margin-top:.5rem"><a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Source on GitHub</a></p></section>
+    <div class="cta"><div><a class="go" href="#sentence">Ask the sheet a question <span aria-hidden="true">↓</span></a><p class="mono" style="margin:.5rem 0 0;color:var(--mute)">About a minute. Keyboard works throughout.</p></div></div>
+  </div>
+</section>
+
+<section class="stage" aria-labelledby="ask-h">
+  <div class="ask">
+    <p class="secno"><b>02</b> / Ask</p>
+    <fieldset>
+      <legend id="ask-h">Choose a question.</legend>
+      <label class="opt"><input type="radio" name="focus" value="all" checked><span data-n="0">Everything, evenly</span></label><label class="opt"><input type="radio" name="focus" value="money"><span data-n="1">How much comes in?</span></label><label class="opt"><input type="radio" name="focus" value="owner"><span data-n="2">Who gets paid?</span></label><label class="opt"><input type="radio" name="focus" value="cost"><span data-n="3">What does it cost?</span></label><label class="opt"><input type="radio" name="focus" value="trust"><span data-n="4">What can&#x27;t I trust yet?</span></label>
+    </fieldset>
+    <p class="key">Words that answer swell. The rest thin to a whisper.<br><i class="k-b">Bold</i> answers your question. <i class="k-t">Thin</i> is not asked. <i class="k-o">Outline</i> is a guess. Click it to answer.</p>
+  </div>
+  <div class="read">
+    <p class="sentence" id="sentence" role="group" aria-label="The sheet, read as one sentence. Each underlined phrase is a button that traces it to its source cells." data-focus="all"></p>
+    <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p><a href="#sheet">Source ↓</a></div>
+
+    <section class="resolve" aria-labelledby="left">
+      <h3 id="left"></h3>
+      <ul class="chips" id="chips"></ul>
+      <div id="qbox"></div>
+      <div class="btns"><button type="button" class="btn ghost" id="accept">Accept all proposed readings</button><button type="button" class="btn ghost" id="undo">Back to the unresolved sheet</button></div>
+      <p class="note">Answers are an overlay. The sheet below is never edited, so any answer can be taken back.</p>
+    </section>
+
+    <section class="insight" id="insight" hidden aria-labelledby="ins-h">
+      <p class="secno"><b>03</b> / <span id="ins-h">First answer, after your four.</span></p>
+      <span class="num" id="ins-num"></span>
+      <p class="lbl">reaches the owners each month after a fee of <b id="ins-fee"></b>.</p>
+      <ul id="ins-list"></ul>
+      <p class="tagm"><span class="lab dem">Demonstration</span>Model on synthetic numbers: arithmetic over the cells below, not a measurement of anything.</p>
+    </section>
+
+    <section class="hand" id="hand" hidden aria-labelledby="hand-h">
+      <div id="h-idle">
+        <h3 id="hand-h">Now it asks one thing of you.</h3>
+        <p class="lead">Everything above is already yours. Keeping it is the only thing an account is for.</p>
+        <button type="button" class="bigkeep" id="keep"><span>Keep this work</span><small>simulated</small></button>
+      </div>
+      <form id="h-ask" hidden autocomplete="off">
+        <label class="mail"><span>Email. Simulated: nothing leaves this page.</span><input id="mail" type="email" placeholder="you@example.com" required></label>
+        <div class="btns"><button class="btn" type="submit">Keep it (simulated)</button></div>
+      </form>
+      <div id="h-kept" hidden>
+        <h3><span id="kept-name"></span><em> keeps this.</em></h3>
+        <p class="lead">Same sentence, same answers, same sheet. Only the margin gained a name.</p>
+        <ul class="ledger"><li><span>answers carried over</span><b id="kept-n">0</b></li><li><span>source cells altered</span><b>0</b></li><li><span>bytes sent, stored or tracked</span><b>0</b></li></ul>
+        <p class="stamp">Simulated handoff. No account exists.</p>
+        <div class="btns"><button type="button" class="btn ghost" id="back">Take it back</button></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="source" id="sheet" aria-labelledby="src-h">
+  <p class="secno"><b>04</b> / Source</p>
+  <h2 id="src-h">The sheet, untouched.</h2>
+  <p>This is the whole input: a synthetic rent roll with the usual damage. Each cell traced above lights up here. Your answers appear as red notes beside the cells, never inside them.</p>
+  <div class="sheet-wrap" tabindex="0" role="region" aria-labelledby="src-h">
+    <table class="sheet">
+      <caption>Synthetic demonstration data. Rows are numbered as in a spreadsheet; the header is row 1. Overlay notes added so far: <span id="overlay-n">0</span></caption>
+      <thead><tr><th scope="col">Row</th><th scope="col">A · Unit</th><th scope="col">B · tenant name</th><th scope="col">C · OWNER</th><th scope="col">D · Payout key</th><th scope="col" class=n>E · Rent/mo</th><th scope="col">F · fee</th><th scope="col">G · Due</th></tr></thead>
+      <tbody><tr id="r2"><th scope="row" class="n">2</th><td id="c-a2"><span class="o">A-101</span></td><td id="c-b2"><span class="o">Mara Ellison</span></td><td id="c-c2"><span class="o">Okonjo Holdings</span></td><td id="c-d2"><span class="o">PK-4471</span></td><td id="c-e2" class="n"><span class="o">1.850,00</span></td><td id="c-f2"><span class="o">0,08</span></td><td id="c-g2"><span class="o">5</span></td></tr><tr id="r3"><th scope="row" class="n">3</th><td id="c-a3"><span class="o">A-102</span></td><td id="c-b3"><span class="o">Dev Rao</span></td><td id="c-c3"><span class="o">Okonjo Holdings</span></td><td id="c-d3"><span class="o">PK-4471</span></td><td id="c-e3" class="n"><span class="o">1.920,00</span></td><td id="c-f3"><span class="o">8%</span></td><td id="c-g3"><span class="o">05</span></td></tr><tr id="r4"><th scope="row" class="n">4</th><td id="c-a4"><span class="o">A-102</span></td><td id="c-b4"><span class="o">Dev Rao</span></td><td id="c-c4"><span class="o">Okonjo Holdings</span></td><td id="c-d4"><span class="o">PK-4471</span></td><td id="c-e4" class="n"><span class="o">1.920,00</span></td><td id="c-f4"><span class="o">8%</span></td><td id="c-g4"><span class="o">05</span></td></tr><tr id="r5"><th scope="row" class="n">5</th><td id="c-a5"><span class="o">B-201</span></td><td id="c-b5"><span class="o">Lien Tran</span></td><td id="c-c5"><span class="o">J. Whitlock</span></td><td id="c-d5"><span class="o">PK-9022</span></td><td id="c-e5" class="n"><span class="o">2.400,00</span></td><td id="c-f5"><span class="o">0,08</span></td><td id="c-g5"><span class="o">day 10</span></td></tr><tr id="r6"><th scope="row" class="n">6</th><td id="c-a6"><span class="o">B-202</span></td><td id="c-b6"><span class="o">Tomas Berg</span></td><td id="c-c6"><span class="o">J. Whitlock</span></td><td id="c-d6"><span class="o">PK-7310</span></td><td id="c-e6" class="n"><span class="o">2.150,00</span></td><td id="c-f6"><span class="o">0,08</span></td><td id="c-g6"><span class="o empty">(empty)</span></td></tr><tr id="r7"><th scope="row" class="n">7</th><td id="c-a7"><span class="o">C-301</span></td><td id="c-b7"><span class="o">Sana Idowu</span></td><td id="c-c7"><span class="o">Okonjo Holdings</span></td><td id="c-d7"><span class="o">PK-4471</span></td><td id="c-e7" class="n"><span class="o">1700</span></td><td id="c-f7"><span class="o">8 %</span></td><td id="c-g7"><span class="o empty">(empty)</span></td></tr><tr id="r8"><th scope="row" class="n">8</th><td id="c-a8"><span class="o">C-302</span></td><td id="c-b8"><span class="o">Ines Parra</span></td><td id="c-c8"><span class="o">J. Whitlock</span></td><td id="c-d8"><span class="o">PK-9022</span></td><td id="c-e8" class="n"><span class="o">1.580,00</span></td><td id="c-f8"><span class="o">0,08</span></td><td id="c-g8"><span class="o empty">(empty)</span></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<details class="inv" id="investigation">
+  <summary><h2>Investigation</h2><span class="cap">open on demand <span class="plus" aria-hidden="true"></span></span></summary>
+  <div class="body">
+    <p>Nothing here is needed to use the piece. Each claim carries a label.</p>
+    <section><h3>Psychology findings that shaped it</h3>
+      <div class="tbl" tabindex="0" role="region" aria-label="Psychology findings that shaped it"><table><caption>From docs/research/psychology.md (literature pass, 2026-12-12). Reading depth varies; the full table states it. None of these measure this piece.</caption><thead><tr><th scope="col">Finding</th><th scope="col">Source</th><th scope="col">Strength</th><th scope="col">Caveat</th><th scope="col">Used here as</th></tr></thead><tbody><tr><td>Extraneous load hurts learning from instruction.</td><td>Sweller 2010, Educ Psychol Rev 22:123-138<br><a href="https://doi.org/10.1007/s10648-010-9128-5" rel="noopener">doi:10.1007/s10648-010-9128-5</a></td><td>Strong for extraneous load; the germane-load construct is contested.</td><td>Instruction studies, not onboarding or conversion. Treat the three-way load split as a heuristic.</td><td>Hypothesis: one sentence and one question at a time removes extraneous steps.</td></tr><tr><td>Two-level disclosure: answer first, source on demand.</td><td>Nielsen 2006 (NN/g); Springer &amp; Whittaker 2020, ACM TiiS 10(4)<br><a href="https://doi.org/10.1145/3374218" rel="noopener">doi:10.1145/3374218</a></td><td>Practitioner heuristic; mixed for the study, which found transparency can lower perceived accuracy when it reveals errors.</td><td>Narrow domain. Do not exceed two levels without evidence.</td><td>Hypothesis: the sentence is level one, the traced cells are level two.</td></tr><tr><td>Automation bias: people over-rely on imperfect automation.</td><td>Parasuraman &amp; Manzey 2010, Human Factors 52(3)<br><a href="https://doi.org/10.1177/0018720810376055" rel="noopener">doi:10.1177/0018720810376055</a></td><td>Strong, from review across aviation, medicine and others.</td><td>Complacency rises under multi-task load, in novices and experts.</td><td>Design: every word traces to cells; nothing is asserted without a source.</td></tr><tr><td>Algorithm aversion: seeing an algorithm err lowers confidence faster than seeing a human err.</td><td>Dietvorst, Simmons &amp; Massey 2015, JEP: General 144(1)<br><a href="https://doi.org/10.1037/xge0000033" rel="noopener">doi:10.1037/xge0000033</a></td><td>Mixed. A 61-article review finds it depends on expectations, autonomy and incentives.</td><td>Forecasting tasks, not spreadsheets.</td><td>Design: every proposal can be overridden; the default is visible, not silent.</td></tr><tr><td>Mixed initiative: ask a targeted question when unsure of the user&#x27;s goal.</td><td>Horvitz 1999, CHI &#x27;99<br><a href="https://doi.org/10.1145/302979.303030" rel="noopener">doi:10.1145/302979.303030</a></td><td>Design principles from one system, not a controlled effect. Only principles 1 and 2 were read.</td><td>Practitioner evidence only.</td><td>Design: four questions, each with a proposed answer.</td></tr><tr><td>Value before forced registration.</td><td>Budiu 2014, NN/g login walls; Acquisti et al. 2015, Science 347<br><a href="https://doi.org/10.1126/science.aaa1465" rel="noopener">doi:10.1126/science.aaa1465</a></td><td>Practitioner (NN/g, no sample sizes given); mixed for privacy literature (excerpts read).</td><td>Security needs can justify an earlier boundary. This demo is not a security guarantee.</td><td>Hypothesis: the answer arrives before the handoff, and the handoff is clearly simulated.</td></tr><tr><td>Unfinished tasks are remembered better (Zeigarnik).</td><td>Ghibellini &amp; Meier 2025, meta-analysis<br><a href="https://doi.org/10.1057/s41599-025-05000-w" rel="noopener">doi:10.1057/s41599-025-05000-w</a></td><td>Contested: no memory advantage found; a general tendency to resume.</td><td>Authors call the memory effect hard to replicate.</td><td>Not used. No engineered tension; undo is always available.</td></tr></tbody></table></div></section>
+    <section><h3>Type as the instrument</h3><p><span class="lab">Hypothesis</span>Weight, width and outline carry two things: which words answer the question you chose, and which words are still guesses. This encoding is the author&#x27;s design hypothesis. No study read for this project tests whether weight communicates certainty. Colour is never the only carrier: unresolved words are also announced to screen readers as unresolved, and the same facts sit in the table.</p></section>
+    <section><h3>Mechanisms the piece borrows</h3><p>From docs/research/soleira-public-safe.md: a paraphrase of how a private reference product behaves. No code, figures or customer data. Nothing here is a claim about outcomes.</p><ul class="mech"><li><span class="lab ">Observed in source</span>A reading is proposed first; the model does not copy the data.</li><li><span class="lab ">Observed in source</span>A separate check can refuse the proposal against the source, and relations between sheets are measured by code.</li><li><span class="lab ">Inferred</span>A proposal is trusted only after code agrees with it, not because it was fluent.</li><li><span class="lab ">Observed in source</span>An empty field becomes one question answered for all rows; a wrong value is asked about one row at a time.</li><li><span class="lab ">Observed in source</span>Ambiguity such as 0,08 being a fraction or a percent is detected by rules, not by model confidence.</li><li><span class="lab ">Observed in source</span>Answers are stored as an overlay; the original cell is never altered, so they can be reversed.</li><li><span class="lab ">Observed in source</span>Likely duplicates and same name with different payout destinations are warnings, not blockers.</li><li><span class="lab ">Historical rationale</span>The result moved from a dense dashboard to presenting the operation itself, in single-purpose scenes.</li></ul><p><span class="lab dem">Demonstration</span>Here, all of this is Demonstration: the checks are small hand-written rules over seven synthetic rows, in the browser.</p></section>
+    <section><h3>What this does not prove</h3><ul class="lim"><li>Nothing here was tested with users. There is no comprehension, usability, speed or conversion result, and none is implied.</li><li>The numbers come from seven invented rows. The insight is arithmetic, not a measurement.</li><li>The checks are scripted for this one sheet. They are not a general sheet reader and do not demonstrate model accuracy.</li><li>The reference product accepts a real upload before registration and keeps rows server-side for a time. This demo uploads nothing, so it says nothing about that trade-off.</li><li>Weight and outline as a certainty code is untested. It may be slower to read than plain labels.</li><li>The handoff is simulated: no account, no storage, no network. Only the theme choice is saved in the browser.</li></ul></section>
+  </div>
+</details>
+</main>
+<footer class="foot"><span>Gabriel Spacki · independent project, not a product</span><span>Fonts: Archivo and Martian Mono, SIL Open Font License 1.1 (see fonts/)</span><a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a></footer>
+<div id="status" class="sr" role="status" aria-live="polite"></div>
+<script src="i18n-en.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
