@@ -10,14 +10,15 @@
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" hreflang="en" href="index.html">
-<style>.t-hero{--hero-size:clamp(4.2rem,20vw,19rem);--hero-size-m:30vw}</style>
+<style>.t-hero{--hero-size:clamp(4.2rem,18vw,17rem);--hero-size-m:30vw}</style>
 </head>
 <body>
 <a class="sr" href="#sentence">Ir para a frase</a>
 <header class="bar">
-  <p class="cap" style="margin:0"><span>Unfold — A psicologia de começar</span></p>
+  <p class="mark"><b>Unfold</b><span class="cap">A psicologia de começar</span></p>
   <nav aria-label="Idioma e tema">
-    <a href="index.html" hreflang="en" lang="en">EN</a>
+    <a class="gh" href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a>
+    <span class="lang" role="group" aria-label="Idioma"><a href="index.html" hreflang="en" lang="en">EN</a><a href="pt.html" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT</a></span>
     <button type="button" id="theme"></button>
   </nav>
 </header>
@@ -28,11 +29,19 @@
     <span class="t-line t-hero" aria-hidden="true">resposta</span>
     <span class="t-line t-small" aria-hidden="true">antes da <span class="t-out">conta.</span></span>
   </h1>
-  <aside class="mess" aria-hidden="true"><p class="cap">A planilha que você tem</p><ul><li class="0" style="--n:0"><b>0,08</b><i></i></li><li class="0" style="--n:1"><b>8%</b><i></i></li><li class="0" style="--n:2"><b>8 %</b><i></i></li><li class="x" style="--n:3"><b>A-102</b><i>×2</i></li><li class="0" style="--n:4"><b>PK-4471</b><i></i></li><li class="x" style="--n:5"><b>J. Whitlock</b><i>PK-9022</i></li><li class="x" style="--n:6"><b>J. Whitlock</b><i>PK-7310</i></li><li class="0" style="--n:7"><b>dia 10</b><i></i></li><li class="0" style="--n:8"><b>05</b><i></i></li><li class="x" style="--n:9"><b>(vazio)</b><i></i></li><li class="0" style="--n:10"><b>1.850,00</b><i></i></li><li class="0" style="--n:11"><b>1700</b><i></i></li></ul><p class="mono" style="margin:.6rem 0 0;color:var(--mute)">Planilha sintética de aluguéis · 7 linhas · 4 dúvidas</p></aside>
+  <aside class="mini" aria-hidden="true">
+    <p class="cap">A planilha que você tem: 5 das 7 linhas</p>
+    <table><thead><tr><th scope="col" class="">Unid.</th><th scope="col" class="m0">Dono</th><th scope="col" class="">Chave</th><th scope="col" class="m0">Aluguel</th><th scope="col" class="">Taxa</th><th scope="col" class="">Venc.</th></tr></thead><tbody><tr class=""><td class="">A-101</td><td class="m0">Okonjo</td><td class="">PK-4471</td><td class="m0">1.850,00</td><td class=" dz">0,08</td><td class="">5</td></tr><tr class="m0"><td class="">A-102</td><td class="m0">Okonjo</td><td class="">PK-4471</td><td class="m0">1.920,00</td><td class="">8%</td><td class="">05</td></tr><tr class=""><td class=" dz">A-102</td><td class="m0 dz">Okonjo</td><td class=" dz">PK-4471</td><td class="m0 dz">1.920,00</td><td class=" dz">8%</td><td class=" dz">05</td></tr><tr class="m0"><td class="">B-201</td><td class="m0">Whitlock</td><td class=" dz">PK-9022</td><td class="m0">2.400,00</td><td class=" dz">0,08</td><td class="">10</td></tr><tr class=""><td class="">B-202</td><td class="m0">Whitlock</td><td class=" dz">PK-7310</td><td class="m0">2.150,00</td><td class=" dz">0,08</td><td class=" dz">—</td></tr></tbody></table>
+    <p class="legend"><b class="sure">Lido</b> <span class="doubt">Dúvida</span> <span class="mono">Planilha sintética.</span></p>
+  </aside>
+  <div class="lede">
+    <p class="premise">Sete linhas de uma planilha de aluguéis. Quatro dúvidas. Resolva-as, e a planilha responde de volta.</p>
+    <div class="ctarow"><a class="go" href="#sentence">Faça uma pergunta à planilha <span aria-hidden="true">↓</span></a><p class="by">Gabriel Spacki · <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Código no GitHub</a></p></div>
+  </div>
   <div class="facts">
-    <section aria-labelledby="what"><h2 id="what">O que é isto</h2><p>Um ensaio interativo independente sobre uma ideia: um produto pode devolver valor a partir da planilha bagunçada da própria pessoa antes de pedir uma conta. A história inteira é uma frase cujo peso tipográfico mostra o que se sabe e o que ainda é palpite.</p><p class="stack">Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa</p></section>
-    <section aria-labelledby="who"><h2 id="who">Autor</h2><p class="who">Gabriel Spacki</p><p>Projeto independente, inspirado em um onboarding real. Dados sintéticos, sem upload, sem analytics.</p><p style="margin-top:.5rem"><a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Código no GitHub</a></p></section>
-    <div class="cta"><div><a class="go" href="#sentence">Faça uma pergunta à planilha <span aria-hidden="true">↓</span></a><p class="mono" style="margin:.5rem 0 0;color:var(--mute)">Cerca de um minuto. Funciona só com teclado.</p></div></div>
+    <section aria-labelledby="what"><h2 id="what">O que é isto</h2><p>Um ensaio interativo independente sobre uma ideia: um produto pode devolver valor a partir da planilha bagunçada da própria pessoa antes de pedir uma conta. A história inteira é uma frase cujo peso tipográfico mostra o que se sabe e o que ainda é palpite.</p></section>
+    <section aria-labelledby="who"><h2 id="who">Autor</h2><p class="who">Gabriel Spacki</p><p>Projeto independente, inspirado em um onboarding real. Dados sintéticos, sem upload, sem analytics.</p></section>
+    <section aria-labelledby="stk"><h2 id="stk">Feito com</h2><p class="stack">Engenharia frontend · design de interação · WebGL/CSS · acessibilidade · pesquisa</p></section>
   </div>
 </section>
 
@@ -43,18 +52,17 @@
       <legend id="ask-h">Escolha uma pergunta.</legend>
       <label class="opt"><input type="radio" name="focus" value="all" checked><span data-n="0">Tudo, por igual</span></label><label class="opt"><input type="radio" name="focus" value="money"><span data-n="1">Quanto entra?</span></label><label class="opt"><input type="radio" name="focus" value="owner"><span data-n="2">Quem recebe?</span></label><label class="opt"><input type="radio" name="focus" value="cost"><span data-n="3">Quanto custa?</span></label><label class="opt"><input type="radio" name="focus" value="trust"><span data-n="4">No que ainda não posso confiar?</span></label>
     </fieldset>
-    <p class="key">As palavras que respondem incham. O resto afina até virar sussurro.<br><i class="k-b">Negrito</i> responde à sua pergunta. <i class="k-t">Fino</i> não foi perguntado. <i class="k-o">Contorno</i> é palpite. Clique para responder.</p>
   </div>
   <div class="read">
+    <p class="key" aria-hidden="true"><i class="k-b">Negrito</i> responde à sua pergunta. <i class="k-t">Fino</i> não foi perguntado. <i class="k-o">Ondulado e largo</i> é palpite: clique para responder.</p>
     <p class="sentence" id="sentence" role="group" aria-label="A planilha lida como uma frase. Cada trecho sublinhado é um botão que o liga às células de origem." data-focus="all"></p>
-    <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p><a href="#sheet">Origem ↓</a></div>
+    <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p></div>
 
     <section class="resolve" aria-labelledby="left">
       <h3 id="left"></h3>
       <ul class="chips" id="chips"></ul>
       <div id="qbox"></div>
-      <div class="btns"><button type="button" class="btn ghost" id="accept">Aceitar todas as leituras propostas</button><button type="button" class="btn ghost" id="undo">Voltar à planilha sem respostas</button></div>
-      <p class="note">As respostas são uma camada por cima. A planilha abaixo nunca é editada, então qualquer resposta pode ser desfeita.</p>
+      <p class="note">As respostas são uma camada por cima. A planilha abaixo nunca é editada, então qualquer resposta pode ser desfeita. <button type="button" class="lnk" id="undo">Recomeçar</button></p>
     </section>
 
     <section class="insight" id="insight" hidden aria-labelledby="ins-h">

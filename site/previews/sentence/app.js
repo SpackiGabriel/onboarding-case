@@ -106,10 +106,15 @@
   const traceBox = $('#trace');
   const tCap = $('.cap', traceBox), tTxt = $('#trace-text'), tCells = $('#trace-cells');
   function clearHot() { document.querySelectorAll('.sheet .tr').forEach(c => c.classList.remove('tr')); }
+  const QSRC = {
+    fee: () => cells('f', ...allRows), dup: () => cells('a', 3, 4).concat(cells('e', 3, 4)),
+    due: () => cells('g', 6, 7, 8), whit: () => cells('c', 5, 6, 8).concat(cells('d', 5, 6, 8))
+  };
+  const hot = ids => ids.forEach(id => { const c = document.getElementById('c-' + id); if (c) c.classList.add('tr'); });
   function paintTrace() {
     clearHot();
     tCells.textContent = '';
-    if (!S.trace) { tCap.textContent = T.ui.traceCap; tTxt.textContent = T.ui.traceIdle; return; }
+    if (!S.trace) { tCap.textContent = T.ui.traceCap; tTxt.textContent = T.ui.traceIdle; if (open(S.q)) hot(QSRC[S.q]()); return; }
     const k = S.trace;
     const list = k.src();
     tCap.textContent = T.ui.traceCap;
@@ -139,42 +144,54 @@
 
   /* ---------- resolver: one question at a time, bulk for the empty field ---------- */
   const chips = $('#chips'), qbox = $('#qbox'), left = $('#left');
+  const cellTxt = id => { const c = document.getElementById('c-' + id); const o = c && $('.o', c); return o ? o.textContent.trim() : ''; };
   function paintResolver() {
     const openN = ORDER.filter(open).length;
     left.textContent = openN ? T.ui.openN.replace('{n}', openN) : T.ui.allDone;
     chips.textContent = '';
     ORDER.forEach((k, i) => {
       const li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.textContent = (i + 1) + ' · ' + T.q[k].chip;
-      if (!open(k)) { b.dataset.done = '1'; b.textContent += ' · ' + T.ui.done; }
+      b.type = 'button'; b.textContent = T.q[k].chip;
+      if (!open(k)) b.dataset.done = '1';
       if (S.q === k) b.setAttribute('aria-current', 'true');
-      b.addEventListener('click', () => { S.q = k; paintResolver(); });
+      b.addEventListener('click', () => { S.q = k; paintResolver(); paintTrace(); });
       li.append(b); chips.append(li);
     });
     qbox.textContent = '';
     const Q = T.q[S.q];
     const fs = document.createElement('fieldset'); fs.className = 'q';
     const lg = document.createElement('legend'); lg.textContent = Q.title; fs.append(lg);
-    const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = Q.tag; fs.append(tag);
     const why = document.createElement('p'); why.className = 'why'; why.textContent = Q.why; fs.append(why);
+    const ex = document.createElement('p'); ex.className = 'excerpt'; ex.setAttribute('aria-label', T.ui.excerpt);
+    QSRC[S.q]().forEach(id => { const sp = document.createElement('span'); const b = document.createElement('b'); b.textContent = id.toUpperCase(); sp.append(b, ' ', cellTxt(id) || T.ui.emptyCell); ex.append(sp); });
+    fs.append(ex);
     const cur = S[S.q] || Q.proposed;
     Q.opts.forEach(([val, label]) => {
       const l = document.createElement('label'); l.className = 'ans';
       const i = document.createElement('input'); i.type = 'radio'; i.name = 'answer'; i.value = val; i.checked = val === cur;
-      l.append(i, label); fs.append(l);
+      const sp = document.createElement('span'); sp.textContent = label;
+      l.append(i, sp); fs.append(l);
     });
     const row = document.createElement('div'); row.className = 'btns';
     const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn';
     ok.textContent = open(S.q) ? T.ui.use : T.ui.change;
     ok.addEventListener('click', () => resolve(S.q, fs.querySelector('input:checked').value));
     row.append(ok);
+    if (ORDER.filter(open).length > 1 || !open(S.q)) {
+      const ac = document.createElement('button'); ac.type = 'button'; ac.className = 'lnk'; ac.textContent = T.ui.accept;
+      ac.addEventListener('click', acceptAll); row.append(ac);
+    }
     if (!open(S.q)) {
-      const un = document.createElement('button'); un.type = 'button'; un.className = 'btn ghost'; un.textContent = T.ui.reopen;
+      const un = document.createElement('button'); un.type = 'button'; un.className = 'lnk'; un.textContent = T.ui.reopen;
       un.addEventListener('click', () => { S[S.q] = null; afterChange(T.ui.reopened); });
       row.append(un);
     }
     fs.append(row);
     qbox.append(fs);
+  }
+  function flash(k) {
+    if (reduce.matches) return;
+    TOK.forEach(t => { if (t.u === k && t.el) { t.el.classList.remove('flash'); void t.el.offsetWidth; t.el.classList.add('flash'); setTimeout(() => t.el.classList.remove('flash'), 1500); } });
   }
   function resolve(k, v) {
     S[k] = v;
@@ -182,12 +199,15 @@
     document.querySelector('input[name=focus][value=trust]').checked = true;
     const nxt = ORDER.find(open); if (nxt) S.q = nxt;
     afterChange(T.q[k].said[v]);
+    flash(k);
   }
-  $('#accept').addEventListener('click', () => {
-    ORDER.forEach(k => S[k] = T.q[k].proposed);
+  function acceptAll() {
+    const was = ORDER.filter(open);
+    ORDER.forEach(k => { if (open(k)) S[k] = T.q[k].proposed; });
     S.focus = 'trust'; document.querySelector('input[name=focus][value=trust]').checked = true;
     afterChange(T.ui.acceptedAll);
-  });
+    was.forEach(flash);
+  }
   $('#undo').addEventListener('click', () => {
     ORDER.forEach(k => S[k] = null); S.q = 'fee'; S.step = 'idle'; S.trace = null;
     sent.classList.remove('kept');

@@ -10,14 +10,15 @@
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" hreflang="pt-BR" href="pt.html">
-<style>.t-hero{--hero-size:clamp(5rem,25vw,23rem);--hero-size-m:35.5vw}</style>
+<style>.t-hero{--hero-size:clamp(5rem,22vw,21rem);--hero-size-m:35.5vw}</style>
 </head>
 <body>
 <a class="sr" href="#sentence">Skip to the sentence</a>
 <header class="bar">
-  <p class="cap" style="margin:0"><span>Unfold — The Psychology of Getting Started</span></p>
+  <p class="mark"><b>Unfold</b><span class="cap">The Psychology of Getting Started</span></p>
   <nav aria-label="Language and theme">
-    <a href="pt.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+    <a class="gh" href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a>
+    <span class="lang" role="group" aria-label="Language"><a href="index.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="pt.html" hreflang="pt-BR" lang="pt-BR">PT</a></span>
     <button type="button" id="theme"></button>
   </nav>
 </header>
@@ -28,11 +29,19 @@
     <span class="t-line t-hero" aria-hidden="true">answer</span>
     <span class="t-line t-small" aria-hidden="true">before the <span class="t-out">account.</span></span>
   </h1>
-  <aside class="mess" aria-hidden="true"><p class="cap">The sheet you have</p><ul><li class="0" style="--n:0"><b>0,08</b><i></i></li><li class="0" style="--n:1"><b>8%</b><i></i></li><li class="0" style="--n:2"><b>8 %</b><i></i></li><li class="x" style="--n:3"><b>A-102</b><i>×2</i></li><li class="0" style="--n:4"><b>PK-4471</b><i></i></li><li class="x" style="--n:5"><b>J. Whitlock</b><i>PK-9022</i></li><li class="x" style="--n:6"><b>J. Whitlock</b><i>PK-7310</i></li><li class="0" style="--n:7"><b>day 10</b><i></i></li><li class="0" style="--n:8"><b>05</b><i></i></li><li class="x" style="--n:9"><b>(empty)</b><i></i></li><li class="0" style="--n:10"><b>1.850,00</b><i></i></li><li class="0" style="--n:11"><b>1700</b><i></i></li></ul><p class="mono" style="margin:.6rem 0 0;color:var(--mute)">Synthetic rent roll · 7 rows · 4 doubts</p></aside>
+  <aside class="mini" aria-hidden="true">
+    <p class="cap">The sheet you have: first 5 of 7 rows</p>
+    <table><thead><tr><th scope="col" class="">Unit</th><th scope="col" class="m0">Owner</th><th scope="col" class="">Key</th><th scope="col" class="m0">Rent</th><th scope="col" class="">Fee</th><th scope="col" class="">Due</th></tr></thead><tbody><tr class=""><td class="">A-101</td><td class="m0">Okonjo</td><td class="">PK-4471</td><td class="m0">1.850,00</td><td class=" dz">0,08</td><td class="">5</td></tr><tr class="m0"><td class="">A-102</td><td class="m0">Okonjo</td><td class="">PK-4471</td><td class="m0">1.920,00</td><td class="">8%</td><td class="">05</td></tr><tr class=""><td class=" dz">A-102</td><td class="m0 dz">Okonjo</td><td class=" dz">PK-4471</td><td class="m0 dz">1.920,00</td><td class=" dz">8%</td><td class=" dz">05</td></tr><tr class="m0"><td class="">B-201</td><td class="m0">Whitlock</td><td class=" dz">PK-9022</td><td class="m0">2.400,00</td><td class=" dz">0,08</td><td class="">10</td></tr><tr class=""><td class="">B-202</td><td class="m0">Whitlock</td><td class=" dz">PK-7310</td><td class="m0">2.150,00</td><td class=" dz">0,08</td><td class=" dz">—</td></tr></tbody></table>
+    <p class="legend"><b class="sure">Read</b> <span class="doubt">Doubt</span> <span class="mono">Synthetic rent roll.</span></p>
+  </aside>
+  <div class="lede">
+    <p class="premise">Seven rows of a rent roll. Four doubts. Resolve them, and the sheet answers back.</p>
+    <div class="ctarow"><a class="go" href="#sentence">Ask the sheet a question <span aria-hidden="true">↓</span></a><p class="by">Gabriel Spacki · <a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Source on GitHub</a></p></div>
+  </div>
   <div class="facts">
-    <section aria-labelledby="what"><h2 id="what">What this is</h2><p>An independent interactive essay on one idea: a product can return value from a person&#x27;s own messy spreadsheet before it asks for an account. The whole story is one sentence whose type weight shows what is known and what is not.</p><p class="stack">Frontend engineering · interaction design · WebGL/CSS · accessibility · research</p></section>
-    <section aria-labelledby="who"><h2 id="who">Author</h2><p class="who">Gabriel Spacki</p><p>Independent project, inspired by a real onboarding. Synthetic data, no upload, no analytics.</p><p style="margin-top:.5rem"><a href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">Source on GitHub</a></p></section>
-    <div class="cta"><div><a class="go" href="#sentence">Ask the sheet a question <span aria-hidden="true">↓</span></a><p class="mono" style="margin:.5rem 0 0;color:var(--mute)">About a minute. Keyboard works throughout.</p></div></div>
+    <section aria-labelledby="what"><h2 id="what">What this is</h2><p>An independent interactive essay on one idea: a product can return value from a person&#x27;s own messy spreadsheet before it asks for an account. Type weight shows what is known and what is not.</p></section>
+    <section aria-labelledby="who"><h2 id="who">Author</h2><p class="who">Gabriel Spacki</p><p>Independent project, inspired by a real onboarding. Synthetic data, no upload, no analytics.</p></section>
+    <section aria-labelledby="stk"><h2 id="stk">Built with</h2><p class="stack">Frontend engineering · interaction design · WebGL/CSS · accessibility · research</p></section>
   </div>
 </section>
 
@@ -43,18 +52,17 @@
       <legend id="ask-h">Choose a question.</legend>
       <label class="opt"><input type="radio" name="focus" value="all" checked><span data-n="0">Everything, evenly</span></label><label class="opt"><input type="radio" name="focus" value="money"><span data-n="1">How much comes in?</span></label><label class="opt"><input type="radio" name="focus" value="owner"><span data-n="2">Who gets paid?</span></label><label class="opt"><input type="radio" name="focus" value="cost"><span data-n="3">What does it cost?</span></label><label class="opt"><input type="radio" name="focus" value="trust"><span data-n="4">What can&#x27;t I trust yet?</span></label>
     </fieldset>
-    <p class="key">Words that answer swell. The rest thin to a whisper.<br><i class="k-b">Bold</i> answers your question. <i class="k-t">Thin</i> is not asked. <i class="k-o">Outline</i> is a guess. Click it to answer.</p>
   </div>
   <div class="read">
+    <p class="key" aria-hidden="true"><i class="k-b">Bold</i> answers your question. <i class="k-t">Thin</i> is not asked. <i class="k-o">Wavy and wide</i> is a guess: click it to answer.</p>
     <p class="sentence" id="sentence" role="group" aria-label="The sheet, read as one sentence. Each underlined phrase is a button that traces it to its source cells." data-focus="all"></p>
-    <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p><a href="#sheet">Source ↓</a></div>
+    <div class="trace" id="trace"><p class="cap"></p><p id="trace-text"></p><p class="cells" id="trace-cells"></p></div>
 
     <section class="resolve" aria-labelledby="left">
       <h3 id="left"></h3>
       <ul class="chips" id="chips"></ul>
       <div id="qbox"></div>
-      <div class="btns"><button type="button" class="btn ghost" id="accept">Accept all proposed readings</button><button type="button" class="btn ghost" id="undo">Back to the unresolved sheet</button></div>
-      <p class="note">Answers are an overlay. The sheet below is never edited, so any answer can be taken back.</p>
+      <p class="note">Answers are an overlay: the sheet below is never edited, so any answer can be taken back. <button type="button" class="lnk" id="undo">Start over</button></p>
     </section>
 
     <section class="insight" id="insight" hidden aria-labelledby="ins-h">
@@ -92,7 +100,7 @@
   <p>This is the whole input: a synthetic rent roll with the usual damage. Each cell traced above lights up here. Your answers appear as red notes beside the cells, never inside them.</p>
   <div class="sheet-wrap" tabindex="0" role="region" aria-labelledby="src-h">
     <table class="sheet">
-      <caption>Synthetic demonstration data. Rows are numbered as in a spreadsheet; the header is row 1. Overlay notes added so far: <span id="overlay-n">0</span></caption>
+      <caption>Synthetic demonstration data. Numbers use the European and Brazilian format: a dot for thousands, a comma for decimals, so 1.850,00 is 1,850.00 and 0,08 is 0.08. Rows are numbered as in a spreadsheet; the header is row 1. Overlay notes added so far: <span id="overlay-n">0</span></caption>
       <thead><tr><th scope="col">Row</th><th scope="col">A · Unit</th><th scope="col">B · tenant name</th><th scope="col">C · OWNER</th><th scope="col">D · Payout key</th><th scope="col" class=n>E · Rent/mo</th><th scope="col">F · fee</th><th scope="col">G · Due</th></tr></thead>
       <tbody><tr id="r2"><th scope="row" class="n">2</th><td id="c-a2"><span class="o">A-101</span></td><td id="c-b2"><span class="o">Mara Ellison</span></td><td id="c-c2"><span class="o">Okonjo Holdings</span></td><td id="c-d2"><span class="o">PK-4471</span></td><td id="c-e2" class="n"><span class="o">1.850,00</span></td><td id="c-f2"><span class="o">0,08</span></td><td id="c-g2"><span class="o">5</span></td></tr><tr id="r3"><th scope="row" class="n">3</th><td id="c-a3"><span class="o">A-102</span></td><td id="c-b3"><span class="o">Dev Rao</span></td><td id="c-c3"><span class="o">Okonjo Holdings</span></td><td id="c-d3"><span class="o">PK-4471</span></td><td id="c-e3" class="n"><span class="o">1.920,00</span></td><td id="c-f3"><span class="o">8%</span></td><td id="c-g3"><span class="o">05</span></td></tr><tr id="r4"><th scope="row" class="n">4</th><td id="c-a4"><span class="o">A-102</span></td><td id="c-b4"><span class="o">Dev Rao</span></td><td id="c-c4"><span class="o">Okonjo Holdings</span></td><td id="c-d4"><span class="o">PK-4471</span></td><td id="c-e4" class="n"><span class="o">1.920,00</span></td><td id="c-f4"><span class="o">8%</span></td><td id="c-g4"><span class="o">05</span></td></tr><tr id="r5"><th scope="row" class="n">5</th><td id="c-a5"><span class="o">B-201</span></td><td id="c-b5"><span class="o">Lien Tran</span></td><td id="c-c5"><span class="o">J. Whitlock</span></td><td id="c-d5"><span class="o">PK-9022</span></td><td id="c-e5" class="n"><span class="o">2.400,00</span></td><td id="c-f5"><span class="o">0,08</span></td><td id="c-g5"><span class="o">day 10</span></td></tr><tr id="r6"><th scope="row" class="n">6</th><td id="c-a6"><span class="o">B-202</span></td><td id="c-b6"><span class="o">Tomas Berg</span></td><td id="c-c6"><span class="o">J. Whitlock</span></td><td id="c-d6"><span class="o">PK-7310</span></td><td id="c-e6" class="n"><span class="o">2.150,00</span></td><td id="c-f6"><span class="o">0,08</span></td><td id="c-g6"><span class="o empty">(empty)</span></td></tr><tr id="r7"><th scope="row" class="n">7</th><td id="c-a7"><span class="o">C-301</span></td><td id="c-b7"><span class="o">Sana Idowu</span></td><td id="c-c7"><span class="o">Okonjo Holdings</span></td><td id="c-d7"><span class="o">PK-4471</span></td><td id="c-e7" class="n"><span class="o">1700</span></td><td id="c-f7"><span class="o">8 %</span></td><td id="c-g7"><span class="o empty">(empty)</span></td></tr><tr id="r8"><th scope="row" class="n">8</th><td id="c-a8"><span class="o">C-302</span></td><td id="c-b8"><span class="o">Ines Parra</span></td><td id="c-c8"><span class="o">J. Whitlock</span></td><td id="c-d8"><span class="o">PK-9022</span></td><td id="c-e8" class="n"><span class="o">1.580,00</span></td><td id="c-f8"><span class="o">0,08</span></td><td id="c-g8"><span class="o empty">(empty)</span></td></tr></tbody>
     </table>

@@ -1,5 +1,7 @@
 window.UNFOLD_T={
 "ui": {
+"excerpt": "Células de origem desta pergunta",
+"accept": "Aceitar todas as leituras propostas",
 "toLight": "Claro",
 "toDark": "Escuro",
 "toLightLong": "Mudar para o tema claro",

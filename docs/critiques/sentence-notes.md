@@ -21,3 +21,11 @@ Typography is the only protagonist, so it is the cheapest, fastest, most accessi
 - The sentence is long (about 230 characters); at 320px it is many lines. The resolver sits below it, so on desktop the question panel needs a scroll after choosing a word.
 - Checks are scripted for this one sheet, not a general reader. The Space key does not activate sentence words.
 - Pre-existing `scripts/test-previews.py` fails at an assertion about another preview (`#scene-count`); this branch touches none of those files.
+
+## Round 2 (after blind critic, REFINE)
+- Hero sheet is now a real mini-spreadsheet (headers, cell borders): read cells are heavy mono, the four doubts are light, wide, in a vermilion box, so the weight vocabulary is taught before any text. Mobile shows a 3-row, 4-column strip.
+- A plain premise sentence and the CTA sit in the hero (above the fold at 390x844 and 320x640); wordmark, GitHub link and a two-state EN/PT switch are in the header. Credit tags moved into a lower band.
+- Sentence cut to about 7 lines (max ~3.3rem, 34em measure); legend sits directly above it. Unresolved words carry a pulsing wavy underline as the click invitation (pulse disabled under reduced motion). Whispered and hesitant weights are raised on small screens.
+- Resolver: one primary button plus text links; the question shows its source cells as vermilion-boxed excerpts and lights the same cells in the sheet; accepted words animate from outline to bold.
+- EN page explains the decimal comma in the question and the sheet caption.
+- Flaky test: `scripts/test-previews.py` (`#scene-count` assertion) fails intermittently on `phase/creative-exploration` itself and passes on other runs, in both the main checkout and this worktree (with `.venv/bin` on PATH). Pre-existing, not caused by this branch.

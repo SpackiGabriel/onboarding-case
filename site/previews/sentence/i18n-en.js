@@ -1,5 +1,7 @@
 window.UNFOLD_T={
 "ui": {
+"excerpt": "Source cells for this question",
+"accept": "Accept all proposed readings",
 "toLight": "Light",
 "toDark": "Dark",
 "toLightLong": "Switch to the light theme",
@@ -75,7 +77,7 @@ window.UNFOLD_T={
 },
 "p7": "; the fee reads ",
 "fee": {
-"raw": "0,08, which may or may not be 8 percent",
+"raw": "0,08 (a decimal comma: 0.08, or 8 percent?)",
 "pct": "8 percent, {fee} a month",
 "tiny": "0.08 percent, {fee} a month"
 },
@@ -99,7 +101,7 @@ window.UNFOLD_T={
 "chip": "0,08",
 "tag": "one value, asked alone",
 "title": "Is 0,08 eight percent?",
-"why": "Check against the source: three cells already say 8%, four say 0,08. Read as a percentage, 0,08 would be 0.08 %, a fee a hundred times smaller than its neighbours. Proposed: 8 percent.",
+"why": "The sheet writes numbers with a decimal comma, as many European and Brazilian sheets do, so 0,08 is 0.08. Check against the source: three cells already say 8%, four say 0,08. Read as a percentage, 0,08 would be 0.08 %, a fee a hundred times smaller than its neighbours. Proposed: 8 percent.",
 "opts": [
 [
 "pct",
