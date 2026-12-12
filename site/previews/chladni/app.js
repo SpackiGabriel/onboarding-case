@@ -40,6 +40,9 @@ const live = $('#live');
 function say(msg) { live.textContent = ''; requestAnimationFrame(() => { live.textContent = msg; }); }
 const fmt = new Intl.NumberFormat(S.locale, { maximumFractionDigits: 0 });
 const resName = k => ({ columns: S.res_names[0], rows: S.res_names[1], owners: S.res_names[2] }[k]);
+const narrow = matchMedia('(max-width:560px)');
+const OWN_KEYS = ['PK-4471', 'PK-9026', 'PK-2208', 'PK-3157', 'PK-6640', 'PK-1893'];
+let showRent = false, rentBy = {};
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 // ---------- params ----------
@@ -138,6 +141,8 @@ function renderMode() {
   plateEl.style.setProperty('--wc', w[0].toFixed(2)); plateEl.style.setProperty('--wr', w[2].toFixed(2)); plateEl.style.setProperty('--wo', w[3].toFixed(2));
   // owner labels follow the split
   const sp = ownerSplit(state.f), own = params.own;
+  showRent = ITEM_KEYS.every(k => state.answers[k]) && state.view === 'insight';
+  if (showRent) { rentBy = {}; reading(state.answers).keys.forEach(k => { rentBy[k.key] = k.rent; }); }
   $$('.lab.own li').forEach((li, i) => {
     const okafor = i < 2, ni = i < 2 ? 0 : i - 1;
     li.hidden = okafor && i === 1 && sp < 0.5;
@@ -145,9 +150,11 @@ function renderMode() {
     li.classList.toggle('low', i === 4);
     li.style.left = (PX(own[i]) * 100) + '%';
     const b = $('b', li), s = $('span', li);
-    b.textContent = i === 1 ? '' : OWN_NAMES[ni];
+    const nm = OWN_NAMES[ni];
+    b.textContent = i === 1 ? '' : (narrow.matches ? (s => s.length > 6 ? s.slice(0, 5) + '.' : s)(nm.split(' ').pop()) : nm);
     s.textContent = okafor ? (sp < 0.5 ? '' : (i === 0 ? '·4471' : '·9026')) : '';
     if (i >= 2) s.textContent = '';
+    if (showRent) { const r = rentBy[OWN_KEYS[i]]; s.textContent = r ? fmt.format(r) : ''; s.classList.add('rent'); } else s.classList.remove('rent');
   });
   positionHot();
 }
@@ -217,12 +224,14 @@ function renderInsight() {
   const dueList = [...r.due].sort((a, b) => (a[0] == null) - (b[0] == null) || a[0] - b[0])
     .map(([d, n]) => d == null ? S.ins_due_unknown.replace('{n}', n) : S.ins_due_item.replace('{d}', d).replace('{n}', n)).join(', ');
   const rows = r.keys.map(k => `<tr${k.owner === 'M. Okafor' ? ' class="okf"' : ''}><th scope="row">${k.key}</th><td>${k.owner}</td><td>${k.units}</td><td>${fmt.format(k.rent)}</td></tr>`).join('');
-  el.innerHTML = `<h2>${S.ins_h}</h2><p class="sub">${S.ins_sub}</p>
-  <ul class="stats"><li><b>${r.units}</b><span>${S.ins_units}</span></li><li><b>${r.merged ? checksOwners() : r.owners}</b><span>${r.merged ? S.ins_owners : S.ins_keys}</span></li><li><b>${fmt.format(r.rent)}</b><span>${S.ins_rent}</span></li></ul>
-  <table class="keytable"><caption>${S.ins_cap}</caption><thead><tr><th scope="col">${S.ins_th[0]}</th><th scope="col">${S.ins_th[1]}</th><th scope="col">${S.ins_th[2]}</th><th scope="col">${S.ins_th[3]}</th></tr></thead><tbody>${rows}</tbody></table>
+  const top = r.keys[0];
+  el.innerHTML = `<h2>${S.ins_h}</h2>
+  <p class="big"><b>${fmt.format(r.rent)}</b> <span>${S.ins_rent}</span></p>
+  <p class="sub">${S.ins_line.replace('{units}', r.units).replace('{keys}', r.merged ? checksOwners() : r.owners).replace('{top}', top.key).replace('{amt}', fmt.format(top.rent))}</p>
   <p class="ins-line">${S.ins_due.replace('{list}', dueList)}</p>
   <p class="ins-line">${S.ins_fee.replace('{fee}', fmt.format(r.fee))}</p>
   ${r.merged ? `<p class="ins-line">${S.ins_merge}</p>` : ''}
+  <details class="more"><summary>${S.ins_cap}</summary><table class="keytable"><thead><tr><th scope="col">${S.ins_th[0]}</th><th scope="col">${S.ins_th[1]}</th><th scope="col">${S.ins_th[2]}</th><th scope="col">${S.ins_th[3]}</th></tr></thead><tbody>${rows}</tbody></table></details>
   <div class="actions"><button type="button" class="btn" id="keep">${S.keep}</button><button type="button" class="btn ghost" id="revisit">${S.revisit}</button></div>`;
   $('#keep').onclick = () => $('#handoff').showModal();
   $('#revisit').onclick = () => { state.view = 'ask'; renderUI(); $(`.chips button[data-item=${state.sel}]`)?.focus(); };
@@ -283,7 +292,7 @@ $$('.qf input').forEach(inp => inp.addEventListener('change', () => {
   say(S.live_answer);
   const nxt = ITEM_KEYS.find(x => avail(x) && !state.answers[x]);
   if (nxt) { state.sel = nxt; }
-  if (ITEM_KEYS.every(x => state.answers[x])) { say(S.live_all); state.view = 'insight'; }
+  if (ITEM_KEYS.every(x => state.answers[x])) { say(S.live_all); state.view = 'insight'; if (Math.abs(state.f - RES.owners.f) > 12) tuneTo(RES.owners.f, 1100); }
   if (reduced) { syncParams(); settle(); }
   const delay = reduced ? 0 : 1300;
   renderUI();
@@ -303,6 +312,8 @@ $$('.undo').forEach(b => b.addEventListener('click', () => {
 const det = $('#investigation');
 $('#open-inv').addEventListener('click', () => { det.open = true; det.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); $('summary', det).focus({ preventScroll: true }); });
 if (location.hash === '#investigation') det.open = true;
+const mast = $('#mast'), menuBtn = $('#menu');
+menuBtn.addEventListener('click', () => { const o = mast.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
 const themeBtn = $('#theme');
 function themeLabel() { const d = isDark(); themeBtn.textContent = d ? S.theme_to_light : S.theme_to_dark; themeBtn.setAttribute('aria-label', d ? S.theme_aria_light : S.theme_aria_dark); }
 themeBtn.addEventListener('click', () => {
@@ -315,6 +326,8 @@ rmQuery.addEventListener('change', () => { reduced = rmQuery.matches; if (reduce
 $('#handoff').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
 // first interaction: retire the drag hint, never leave focus parked on the skip link
+let touched = false;
+['pointerdown', 'keydown'].forEach(ev => plateEl.closest('.stage').addEventListener(ev, () => { touched = true; }, { capture: true }));
 const hintEl = $('.drag-hint');
 const retireHint = () => hintEl.classList.add('gone');
 freq.addEventListener('input', retireHint);
@@ -328,6 +341,7 @@ if (reduced) {
 } else {
   state.f = 112; freq.value = 112; syncParams(); renderUI();
   start();
-  setTimeout(() => { if (!tween && state.f < 130 && !drag) tuneTo(RES.columns.f, 1500); }, 650);
+  // a first, noisy look. If nobody touches the dial, demonstrate one settle after a few seconds.
+  setTimeout(() => { if (!touched && !tween && !drag) tuneTo(RES.columns.f, 2200); }, 4200);
 }
 window.__plate = { state, params, sim, settle, tuneTo, setFreq, renderUI, get order() { return state.order; }, kind: sim.kind, checks: checks() };
