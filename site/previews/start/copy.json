@@ -10,7 +10,7 @@
       "theme_dark": "Dark",
       "sound_on": "Sound on",
       "sound_off": "Sound off",
-      "work": "Done without asking",
+      "work": "The work",
       "why": "Why it felt easy",
       "case": "Where it comes from",
       "research": "Research",
@@ -54,7 +54,7 @@
       "birthday": {
         "prompt": "Marina Duarte's birthday is 03/04. Which date?",
         "evidence": "Caio's 25/12 puts the day first.",
-        "ref": "E2 and E6 read 03/04. E3 reads 25/12, E5 reads 31/01.",
+        "ref": "Both Marina rows say 03/04.",
         "options": {
           "mar4": "March 4",
           "apr3": "April 3"
@@ -71,7 +71,7 @@
       "city": {
         "prompt": "Caio, Lia and Beto have no city. What goes there?",
         "evidence": "Their numbers start +55 11, like Tomás's in São Paulo.",
-        "ref": "D3, D4 and D5 are empty. C3, C4 and C5 start +55 11.",
+        "ref": "Their phone numbers all start +55 11.",
         "options": {
           "sp": "São Paulo",
           "empty": "Leave empty"
@@ -88,7 +88,7 @@
       "person": {
         "prompt": "Marina Duarte has two emails. Same person?",
         "evidence": "Same phone and birthday.",
-        "ref": "B2 and B6 differ. C2 matches C6. E2 matches E6.",
+        "ref": "Both Marina rows share phone and birthday.",
         "options": {
           "same": "Same person",
           "two": "Two people"
@@ -128,12 +128,12 @@
       }
     },
     "handoff": {
-      "text": "First request: save {n} people?",
+      "text": "Save these {n} people?",
       "keep": "Save",
       "kept": "Simulated. Nothing was saved."
     },
     "work": {
-      "title": "What was done without asking",
+      "title": "What it did on its own",
       "ref_label": "Where",
       "ledger": {
         "checks": {
@@ -205,7 +205,9 @@
           "ref": "B2, B6"
         }
       },
-      "note": "Your answers sit beside the list. Nothing in it changed."
+      "note": "Your answers sit beside the list. Nothing in it changed.",
+      "group_decided": "What it decided",
+      "group_asked": "What it asked"
     },
     "why": {
       "title": "Why it felt easy",
@@ -216,44 +218,57 @@
           "principle": "Name things the way people know them, not by address.",
           "moment": "Questions said Marina, Caio and Beto. None sent you to a cell.",
           "source": "Nielsen, usability heuristics 2 and 6",
-          "strength": "practitioner"
+          "strength": "practitioner",
+          "why": "People read a name at a glance. An address means looking something up.",
+          "cite": "Nielsen heuristics 2 and 6 · practitioner"
         },
         {
           "id": "value_first",
           "principle": "Show a result before asking for an account.",
           "moment": "You had a count and a sentence about your list before anything mentioned saving.",
           "source": "Budiu 2014, NN/g",
-          "strength": "practitioner"
+          "strength": "practitioner",
+          "why": "Asking for an account first gives people a reason to leave.",
+          "cite": "Budiu 2014 · practitioner"
         },
         {
           "id": "ask_less",
           "principle": "Ask only what cannot be settled without the person.",
           "moment": "Nine rows, three questions. The repeated Tomás and the untitled column needed none.",
           "source": "Horvitz 1999",
-          "strength": "practitioner"
+          "strength": "practitioner",
+          "why": "Each question costs attention, so ask only when the system cannot know.",
+          "cite": "Horvitz 1999 · practitioner"
         },
         {
           "id": "overrule",
           "principle": "Leave nothing pre-picked, and let every answer be undone.",
           "moment": "No option came marked. Each answer stayed in the list of answers with an undo.",
           "source": "Dietvorst et al. 2018, McKenzie et al. 2006",
-          "strength": "mixed"
+          "strength": "mixed",
+          "why": "Pre-picked answers read as advice, and people trust what they can change.",
+          "cite": "Dietvorst 2018, McKenzie 2006 · mixed"
         },
         {
           "id": "say_decisions",
           "principle": "Say what the system decided on its own.",
           "moment": "Tomás was merged and a seventh column refused. Both appeared on screen.",
           "source": "Parasuraman and Manzey 2010",
-          "strength": "strong"
+          "strength": "strong",
+          "why": "People check less when automation works silently, so say what it did.",
+          "cite": "Parasuraman and Manzey 2010 · strong"
         },
         {
           "id": "no_manual",
           "principle": "Make the next step visible so no instructions are needed.",
           "moment": "Nothing told you what to do. The question on screen was the next step.",
           "source": "Nielsen 1998, paradox of the active user",
-          "strength": "practitioner"
+          "strength": "practitioner",
+          "why": "People start using things at once and rarely read instructions.",
+          "cite": "Nielsen 1998 · practitioner"
         }
-      ]
+      ],
+      "cite_toggle": "Source"
     },
     "case": {
       "title": "Where it comes from",
@@ -416,12 +431,16 @@
       "work_open": "Showing the work.",
       "work_closed": "Work hidden.",
       "panel_open": "{panel} open.",
-      "panel_closed": "Closed."
+      "panel_closed": "Closed.",
+      "question": "Question {i} of {total}. {prompt}",
+      "result": "Result. {counter}. {line}",
+      "focus_return": "Closed. Back on {control}."
     },
     "result": {
       "counter": "{asked} asked, {handled} handled",
-      "line": "It asked only what it could not know."
-    }
+      "line": "The rest was already in your list."
+    },
+    "skip_link": "Skip to the question"
   },
   "pt": {
     "masthead": {
@@ -434,7 +453,7 @@
       "theme_dark": "Escuro",
       "sound_on": "Som ligado",
       "sound_off": "Som desligado",
-      "work": "Feito sem perguntar",
+      "work": "Bastidores",
       "why": "Por que foi fácil",
       "case": "De onde vem",
       "research": "Pesquisa",
@@ -477,8 +496,8 @@
       "show_aria": "Mostrar {name} na lista",
       "birthday": {
         "prompt": "Aniversário da Marina Duarte: 03/04. Qual data?",
-        "evidence": "Em 25/12 (Caio), o dia vem primeiro.",
-        "ref": "E2 e E6 dizem 03/04. E3 diz 25/12, E5 diz 31/01.",
+        "evidence": "No 25/12 do Caio, o dia vem primeiro.",
+        "ref": "As duas linhas da Marina dizem 03/04.",
         "options": {
           "mar4": "4 de março",
           "apr3": "3 de abril"
@@ -493,9 +512,9 @@
         }
       },
       "city": {
-        "prompt": "Caio, Lia e Beto estão sem cidade. O que entra?",
+        "prompt": "Caio, Lia e Beto estão sem cidade. Qual cidade?",
         "evidence": "Os três têm +55 11, como o Tomás (São Paulo).",
-        "ref": "D3, D4 e D5 estão vazias. C3, C4 e C5 começam com +55 11.",
+        "ref": "Os telefones dos três começam com +55 11.",
         "options": {
           "sp": "São Paulo",
           "empty": "Deixar vazio"
@@ -512,7 +531,7 @@
       "person": {
         "prompt": "Marina Duarte tem dois e-mails. Mesma pessoa?",
         "evidence": "Mesmo telefone e aniversário.",
-        "ref": "B2 e B6 diferem. C2 é igual a C6. E2 é igual a E6.",
+        "ref": "As duas linhas da Marina têm o mesmo telefone e aniversário.",
         "options": {
           "same": "Mesma pessoa",
           "two": "Duas pessoas"
@@ -552,12 +571,12 @@
       }
     },
     "handoff": {
-      "text": "Primeiro pedido: salvar {n} pessoas?",
+      "text": "Salvar estas {n} pessoas?",
       "keep": "Salvar",
       "kept": "Simulado. Nada foi salvo."
     },
     "work": {
-      "title": "O que foi feito sem perguntar",
+      "title": "O que foi feito sozinho",
       "ref_label": "Onde",
       "ledger": {
         "checks": {
@@ -629,7 +648,9 @@
           "ref": "B2, B6"
         }
       },
-      "note": "Suas respostas ficam ao lado da lista. Nada nela mudou."
+      "note": "Suas respostas ficam ao lado da lista. Nada nela mudou.",
+      "group_decided": "O que decidiu",
+      "group_asked": "O que perguntou"
     },
     "why": {
       "title": "Por que foi fácil",
@@ -640,44 +661,57 @@
           "principle": "Chame as coisas pelo nome que as pessoas conhecem, não pelo endereço.",
           "moment": "As perguntas falaram de Marina, Caio e Beto. Nenhuma mandou você procurar uma célula.",
           "source": "Nielsen, heurísticas de usabilidade 2 e 6",
-          "strength": "practitioner"
+          "strength": "practitioner",
+          "why": "Um nome se entende de relance. Um endereço obriga a procurar.",
+          "cite": "Nielsen, heurísticas 2 e 6 · prática"
         },
         {
           "id": "value_first",
           "principle": "Mostre um resultado antes de pedir uma conta.",
           "moment": "Você viu a contagem e um resumo da sua lista antes de qualquer menção a salvar.",
           "source": "Budiu 2014, NN/g",
-          "strength": "practitioner"
+          "strength": "practitioner",
+          "why": "Pedir conta antes de mostrar algo dá à pessoa um motivo para sair.",
+          "cite": "Budiu 2014 · prática"
         },
         {
           "id": "ask_less",
           "principle": "Pergunte só o que não dá para resolver sem a pessoa.",
           "moment": "Nove linhas, três perguntas. O Tomás repetido e a coluna sem título não precisaram de nenhuma.",
           "source": "Horvitz 1999",
-          "strength": "practitioner"
+          "strength": "practitioner",
+          "why": "Cada pergunta custa atenção, então só pergunte quando o sistema não tem como saber.",
+          "cite": "Horvitz 1999 · prática"
         },
         {
           "id": "overrule",
           "principle": "Não pré-marque nada e deixe desfazer qualquer resposta.",
           "moment": "Nenhuma opção veio marcada. Cada resposta ficou na lista de respostas, com desfazer.",
           "source": "Dietvorst et al. 2018, McKenzie et al. 2006",
-          "strength": "mixed"
+          "strength": "mixed",
+          "why": "Resposta pré-marcada soa como conselho, e as pessoas confiam no que podem mudar.",
+          "cite": "Dietvorst 2018, McKenzie 2006 · mista"
         },
         {
           "id": "say_decisions",
           "principle": "Diga o que o sistema decidiu sozinho.",
           "moment": "O Tomás foi unido e uma sétima coluna foi recusada. Os dois avisos apareceram na tela.",
           "source": "Parasuraman e Manzey 2010",
-          "strength": "strong"
+          "strength": "strong",
+          "why": "As pessoas conferem menos quando a automação trabalha em silêncio, então diga o que ela fez.",
+          "cite": "Parasuraman e Manzey 2010 · forte"
         },
         {
           "id": "no_manual",
           "principle": "Deixe o próximo passo à vista para dispensar instruções.",
           "moment": "Nada disse o que fazer. A pergunta na tela era o próximo passo.",
           "source": "Nielsen 1998, paradoxo do usuário ativo",
-          "strength": "practitioner"
+          "strength": "practitioner",
+          "why": "As pessoas começam a usar de imediato e raramente leem instruções.",
+          "cite": "Nielsen 1998 · prática"
         }
-      ]
+      ],
+      "cite_toggle": "Fonte"
     },
     "case": {
       "title": "De onde vem",
@@ -726,7 +760,7 @@
       "strengths": {
         "strong": "Evidência forte",
         "mixed": "Evidência mista",
-        "practitioner": "Relato de profissionais",
+        "practitioner": "Evidência prática",
         "contested": "Evidência contestada"
       },
       "entries": [
@@ -840,11 +874,15 @@
       "work_open": "Bastidores abertos.",
       "work_closed": "Bastidores fechados.",
       "panel_open": "{panel} aberto.",
-      "panel_closed": "Fechado."
+      "panel_closed": "Fechado.",
+      "question": "Pergunta {i} de {total}. {prompt}",
+      "result": "Resultado. {counter}. {line}",
+      "focus_return": "Fechado. De volta em {control}."
     },
     "result": {
       "counter": "{asked} perguntas, {handled} resolvidas",
-      "line": "Só perguntou o que não sabia."
-    }
+      "line": "O resto já estava na sua lista."
+    },
+    "skip_link": "Ir para a pergunta"
   }
 }

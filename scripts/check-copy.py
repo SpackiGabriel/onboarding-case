@@ -29,7 +29,7 @@ BUDGET = [
  (r'^about\.purpose$', 40, 'about purpose'), (r'^(about|case)\.provenance$', 25, 'provenance'),
  (r'^evidence\.', 6, 'evidence label'),
  (r'^investigation\.entries\[\d+\]\.finding$', 35, 'finding'), (r'^investigation\.not_items\[', 7, 'not-item'),
- (r'^close$', 2, 'button'), (r'^masthead\.', 5, 'chrome'), (r'^live\.', 10, 'aria-live'),
+ (r'^close$', 2, 'button'), (r'^skip_link$', 5, 'skip'), (r'^why\.entries\[\d+\]\.why$', 16, 'why line'), (r'^why\.entries\[\d+\]\.cite$', 8, 'cite'), (r'^doubts\.\w+\.ref$', 12, 'ref'), (r'^work\.group_', 4, 'group'), (r'^masthead\.', 5, 'chrome'), (r'^live\.', 10, 'aria-live'),
 ]
 BANNED = {'en': r"journey|landscape|tapestry|seamless|effortless|unlock|empower|leverage|robust|crucial|pivotal|intelligent|smart|magic|under the hood|dive in|let's|simply|\bjust\b|quickly|delve|showcas|underscore|testament|oops|uh-oh|welcome",
           'pt': r"jornada|paisagem|tapete|tapeçaria|fluida|sem costura|desbloque|potencializ|alavanc|robust|crucial|fundamental|inteligente|mágic|nos bastidores d|mergulh|vamos|simplesmente|rapidamente|ops\b|bem-vind|destarte|outrossim|doravante|vou estar|estaremos|cenário"}
@@ -94,7 +94,7 @@ out(f'Case panel body words (excl. provenance): EN {cw(en)}, PT {cw(pt)}, budget
 if cw(en) > 60 or cw(pt) > 60: fails += 1
 # coordinate lint: no cell coordinates in primary strings (exempt: secondary evidence refs)
 COORD = re.compile(r'\b[A-Z]{1,2}\d{1,3}\b')
-EXEMPT = re.compile(r'\.ref$|^work\.steps|^investigation|^about|^why|^evidence|^doubts\.show_aria')
+EXEMPT = re.compile(r'^work\.steps|^investigation|^about|^why|^evidence|^doubts\.show_aria')
 coord = [f'{l} `{k}`: {v}' for l, d in (('en', en), ('pt', pt)) for k, v in d.items() if COORD.search(v) and not (EXEMPT.search(k) and (k.endswith('.ref') or k.startswith('work.steps') and k.endswith('.ref')))]
 out('Coordinate lint (primary strings): ' + ('; '.join(coord) if coord else 'ok'))
 fails += len(coord)
