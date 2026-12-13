@@ -11,17 +11,18 @@
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem('unfold-start-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="start.css">
-<noscript><style>html,body{overflow:auto!important;height:auto!important}#sand,.marks,.draw,.dial,.caption,#raw,#flow{display:none!important}.nojs{display:table!important;margin:16px}</style></noscript>
+<noscript><style>html,body{overflow:auto!important;height:auto!important}#sand,.marks,.draw,.dial,#raw,.over,.rail{display:none!important}.nojs{display:table!important;margin:16px}</style></noscript>
 </head>
 <body data-view="plate">
 <div class="raw" id="raw" aria-hidden="true"></div>
 <canvas id="sand" aria-hidden="true"></canvas>
 <header class="mast">
-  <span class="mk">Unfold</span>
+  <span class="brand"><span class="mk">Unfold</span><span class="tagl" id="tagline">A psicologia do primeiro uso.</span></span>
   <span class="sp"></span>
-  <button type="button" id="b-work" aria-haspopup="dialog">Ver bastidores</button>
+  <button type="button" id="b-work" aria-haspopup="dialog">Feito sem perguntar</button>
   <button type="button" id="b-more" popovertarget="more" aria-expanded="false" aria-label="Por que foi fácil · De onde vem · Pesquisa · Sobre">&middot;&middot;&middot;</button>
   <div id="more" popover>
+    <button type="button" id="b-work2" class="only-narrow" aria-haspopup="dialog">Feito sem perguntar</button>
     <button type="button" id="b-why" aria-haspopup="dialog">Por que foi fácil</button>
     <button type="button" id="b-case" aria-haspopup="dialog">De onde vem</button>
     <button type="button" id="b-research" aria-haspopup="dialog">Pesquisa</button>
@@ -32,27 +33,28 @@
   </div>
 </header>
 <main id="stage">
-  <h1 id="title" class="title">Comece pelo que já tem.</h1>
-  <div class="marks" id="marks"><ol id="m-cols"></ol><ol id="m-rows"></ol><ol id="m-ppl"></ol><ol id="m-cells"></ol></div>
-  <svg class="draw" id="draw" aria-hidden="true"><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/></svg>
-  <p class="caption" id="caption" aria-hidden="true"></p>
-  <section class="flow" id="flow" aria-live="off">
-    <ul class="rail" id="rail" aria-label="Suas respostas"></ul>
-    <fieldset class="doubt" id="doubt" hidden><legend id="doubt-q"></legend><p class="ev" id="doubt-ev"></p><div class="opts" id="opts"></div><details class="ref" id="doubt-ref"><summary></summary><p></p></details></fieldset>
-    <p class="ack" id="ack" hidden></p>
-    <section class="result" id="result" hidden aria-labelledby="res-n">
-      <p class="big"><strong class="num" id="res-n"></strong> <span id="res-u"></span></p>
-      <p class="sent" id="res-s"></p>
-      <div class="offer" id="offer"><p id="offer-t"></p><div class="row"><button type="button" id="h-keep"></button><button type="button" id="h-no"></button><button type="button" class="link" id="r-work"></button></div></div>
-    </section>
+  <h1 id="title" class="sr">Comece pelo que já tem.</h1>
+  <div class="marks" id="marks"><ol id="m-cols"></ol><ol id="m-rows"></ol><ol id="m-ppl"></ol><ol id="m-cells"></ol><ol id="m-guess"></ol></div>
+  <svg class="draw" id="draw" aria-hidden="true"><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/><rect id="ring" class="ring" hidden/><path id="leader" class="leader" hidden/></svg>
+  <ul class="rail" id="rail" aria-label="Suas respostas"></ul>
+  <p class="raw-cap" id="rawcap" hidden></p>
+  <fieldset class="doubt over" id="doubt" hidden><legend id="doubt-q"></legend><p class="ev" id="doubt-ev"></p><div class="opts" id="opts"></div><details class="ref" id="doubt-ref"><summary></summary><p></p></details></fieldset>
+  <p class="ack over" id="ack" hidden></p>
+  <section class="result over" id="result" hidden aria-labelledby="res-n">
+    <p class="big"><strong class="num" id="res-n"></strong> <span id="res-u"></span></p>
+    <p class="sent" id="res-s"></p>
+    <p class="count" id="res-c"></p>
+    <p class="line" id="res-l"></p>
+    <div class="acts"><button type="button" class="primary" id="r-why"></button><button type="button" class="link" id="r-work"></button><button type="button" class="quiet" id="h-keep"></button></div>
+    <p class="kept" id="offer-t"></p>
   </section>
   <div class="dial" id="dial">
-    <label class="dlab" for="freq" id="dlab"></label>
     <div class="track" id="track">
       <div class="rule"></div><div id="stops"></div><div id="ghosts"></div>
       <div class="knob" id="knob"></div>
-      <input id="freq" type="range" min="0" max="100" step="1" value="20">
+      <input id="freq" type="range" min="0" max="100" step="1" value="12">
     </div>
+    <div class="ticks" id="ticks"></div>
   </div>
 </main>
 <div class="live sr" id="live" role="status" aria-live="polite"></div>

@@ -27,17 +27,18 @@ TEMPLATE = r'''<!doctype html>
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem('unfold-start-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="start.css">
-<noscript><style>html,body{overflow:auto!important;height:auto!important}#sand,.marks,.draw,.dial,.caption,#raw,#flow{display:none!important}.nojs{display:table!important;margin:16px}</style></noscript>
+<noscript><style>html,body{overflow:auto!important;height:auto!important}#sand,.marks,.draw,.dial,#raw,.over,.rail{display:none!important}.nojs{display:table!important;margin:16px}</style></noscript>
 </head>
 <body data-view="plate">
 <div class="raw" id="raw" aria-hidden="true"></div>
 <canvas id="sand" aria-hidden="true"></canvas>
 <header class="mast">
-  <span class="mk">{{wordmark}}</span>
+  <span class="brand"><span class="mk">{{wordmark}}</span><span class="tagl" id="tagline">{{tagline}}</span></span>
   <span class="sp"></span>
   <button type="button" id="b-work" aria-haspopup="dialog">{{work}}</button>
   <button type="button" id="b-more" popovertarget="more" aria-expanded="false" aria-label="{{more}}">&middot;&middot;&middot;</button>
   <div id="more" popover>
+    <button type="button" id="b-work2" class="only-narrow" aria-haspopup="dialog">{{work}}</button>
     <button type="button" id="b-why" aria-haspopup="dialog">{{why}}</button>
     <button type="button" id="b-case" aria-haspopup="dialog">{{case}}</button>
     <button type="button" id="b-research" aria-haspopup="dialog">{{research}}</button>
@@ -48,27 +49,28 @@ TEMPLATE = r'''<!doctype html>
   </div>
 </header>
 <main id="stage">
-  <h1 id="title" class="title">{{title}}</h1>
-  <div class="marks" id="marks"><ol id="m-cols"></ol><ol id="m-rows"></ol><ol id="m-ppl"></ol><ol id="m-cells"></ol></div>
-  <svg class="draw" id="draw" aria-hidden="true"><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/></svg>
-  <p class="caption" id="caption" aria-hidden="true"></p>
-  <section class="flow" id="flow" aria-live="off">
-    <ul class="rail" id="rail" aria-label="{{rail_aria}}"></ul>
-    <fieldset class="doubt" id="doubt" hidden><legend id="doubt-q"></legend><p class="ev" id="doubt-ev"></p><div class="opts" id="opts"></div><details class="ref" id="doubt-ref"><summary></summary><p></p></details></fieldset>
-    <p class="ack" id="ack" hidden></p>
-    <section class="result" id="result" hidden aria-labelledby="res-n">
-      <p class="big"><strong class="num" id="res-n"></strong> <span id="res-u"></span></p>
-      <p class="sent" id="res-s"></p>
-      <div class="offer" id="offer"><p id="offer-t"></p><div class="row"><button type="button" id="h-keep"></button><button type="button" id="h-no"></button><button type="button" class="link" id="r-work"></button></div></div>
-    </section>
+  <h1 id="title" class="sr">{{title}}</h1>
+  <div class="marks" id="marks"><ol id="m-cols"></ol><ol id="m-rows"></ol><ol id="m-ppl"></ol><ol id="m-cells"></ol><ol id="m-guess"></ol></div>
+  <svg class="draw" id="draw" aria-hidden="true"><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/><rect id="ring" class="ring" hidden/><path id="leader" class="leader" hidden/></svg>
+  <ul class="rail" id="rail" aria-label="{{rail_aria}}"></ul>
+  <p class="raw-cap" id="rawcap" hidden></p>
+  <fieldset class="doubt over" id="doubt" hidden><legend id="doubt-q"></legend><p class="ev" id="doubt-ev"></p><div class="opts" id="opts"></div><details class="ref" id="doubt-ref"><summary></summary><p></p></details></fieldset>
+  <p class="ack over" id="ack" hidden></p>
+  <section class="result over" id="result" hidden aria-labelledby="res-n">
+    <p class="big"><strong class="num" id="res-n"></strong> <span id="res-u"></span></p>
+    <p class="sent" id="res-s"></p>
+    <p class="count" id="res-c"></p>
+    <p class="line" id="res-l"></p>
+    <div class="acts"><button type="button" class="primary" id="r-why"></button><button type="button" class="link" id="r-work"></button><button type="button" class="quiet" id="h-keep"></button></div>
+    <p class="kept" id="offer-t"></p>
   </section>
   <div class="dial" id="dial">
-    <label class="dlab" for="freq" id="dlab"></label>
     <div class="track" id="track">
       <div class="rule"></div><div id="stops"></div><div id="ghosts"></div>
       <div class="knob" id="knob"></div>
-      <input id="freq" type="range" min="0" max="100" step="1" value="20">
+      <input id="freq" type="range" min="0" max="100" step="1" value="12">
     </div>
+    <div class="ticks" id="ticks"></div>
   </div>
 </main>
 <div class="live sr" id="live" role="status" aria-live="polite"></div>
@@ -93,7 +95,7 @@ for lang, name, other in (('en', 'index.html', 'pt.html'), ('pt', 'pt.html', 'in
     c = copy[lang]; m = c['masthead']
     out = (TEMPLATE.replace('{{html_lang}}', 'en' if lang == 'en' else 'pt-BR').replace('{{copy_lang}}', lang)
            .replace('{{other}}', other).replace('{{other_lang}}', 'pt-BR' if lang == 'en' else 'en').replace('{{lang_label}}', e(m['lang']))
-           .replace('{{wordmark}}', e(m['wordmark'])).replace('{{title}}', e(c['title'])).replace('{{work}}', e(m['work'])).replace('{{why}}', e(m['why']))
+           .replace('{{wordmark}}', e(m['wordmark'])).replace('{{title}}', e(c['title'])).replace('{{tagline}}', e(m['tagline'])).replace('{{work}}', e(m['work'])).replace('{{why}}', e(m['why']))
            .replace('{{case}}', e(m['case'])).replace('{{research}}', e(m['research'])).replace('{{about}}', e(m['about'])).replace('{{github}}', e(m['github']))
            .replace('{{more}}', e(' · '.join([m['why'], m['case'], m['research'], m['about']]))).replace('{{rail_aria}}', e(c['rail']['list_aria'])).replace('{{table}}', table(c)))
     (d / name).write_text(out, encoding='utf-8'); print('wrote', name, len(out))

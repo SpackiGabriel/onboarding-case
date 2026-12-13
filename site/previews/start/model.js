@@ -35,23 +35,25 @@ export const DUP_IDX = mergeExactRows().map(d => d.i);
 export const LIVE_IDX = ROWS.map((_, i) => i).filter(i => !DUP_IDX.includes(i)); // 8 rows
 
 // ---- structures the handle moves between ----
-export const STRUCT = Object.freeze(['columns', 'guess', 'rows', 'people']);
-export const STOPS = Object.freeze({ columns: 0.2, guess: 0.42, rows: 0.63, people: 0.85 });
-const PLATEAU = 0.055, RAMP = 0.085;
+// raw = the title written in sand over the faint list; then columns, rows (people as lines), people.
+export const STRUCT = Object.freeze(['columns', 'rows', 'people']);
+export const STOPS = Object.freeze({ raw: 0.12, columns: 0.38, rows: 0.64, people: 0.9 });
+const PLATEAU = 0.05, RAMP = 0.09;
 const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
-// weights of [columns, guess, rows, people]; the rest is the loose sand (the list as it arrived)
+// weights of [columns, rows, people, title]; always sum to 1, so no position is empty or broken.
+// Left of the first stop and right of the last one the sand stays on that structure.
 export function weights(h) {
-  if (h >= STOPS.people) return [0, 0, 0, 1]; // the far end stays on the last structure
-  const w = STRUCT.map(k => 1 - ss(PLATEAU, PLATEAU + RAMP, Math.abs(h - STOPS[k])));
+  const keys = ['columns', 'rows', 'people', 'raw'];
+  const w = keys.map(k => 1 - ss(PLATEAU, PLATEAU + RAMP, Math.abs(h - STOPS[k])));
+  if (h <= STOPS.raw) return [0, 0, 0, 1];
+  if (h >= STOPS.people) return [0, 0, 1, 0];
   const s = w.reduce((a, b) => a + b, 0);
-  // left of the first structure the rest is loose sand; from the first structure on, the four always sum to 1 (no empty position)
-  return (s > 1 || h >= STOPS.columns) && s > 0 ? w.map(x => x / s) : w;
+  return s > 0 ? w.map(x => x / s) : [0, 0, 0, 1];
 }
-// which caption is true at h: the dominant of the four structures and the loose state
 export function dominant(h) {
-  const w = weights(h), loose = 1 - w.reduce((a, b) => a + b, 0);
+  const w = weights(h), names = ['columns', 'rows', 'people', 'raw'];
   let k = 0; for (let i = 1; i < 4; i++) if (w[i] > w[k]) k = i;
-  return loose > w[k] ? 'loose' : STRUCT[k];
+  return names[k];
 }
 
 // ---- geometry. R = { x0, y0, x1, y1 } grain rectangle in CSS px ----
