@@ -15,7 +15,7 @@ const NOT = -9999;
 
 export function makeParams() {
   return {
-    res: [1, 1], dpr: 1, time: 0, jit: 0, w: [0, 0, 0, 1], visualW: [0, 0, 0, 1], energy: 0, pulse: 0,
+    res: [1, 1], dpr: 1, time: 0, jit: 0, w: [0, 0, 0, 1], visualW: [0, 0, 0, 1], fastW: [0, 0, 0, 1], slowW: [0, 0, 0, 1], energy: 0, pulse: 0,
     rect: [0, 0, 1, 1], colX: new Array(6).fill(0), guessX: 0, rowY: new Array(8).fill(0), pplX: new Array(8).fill(0),
     hot: [], hotAmp: 0, trail: [], quiet: 1, masks: [], dark: true, haze: true, titleBg: 0
   };
@@ -45,7 +45,7 @@ precision highp float;
 layout(location=0) in vec4 aG;
 layout(location=1) in vec2 aT;
 uniform vec2 uRes; uniform float uDpr, uTime, uJit, uGuessX, uHotAmp, uQuiet, uDark, uHaze, uTitleBg;
-uniform vec4 uW, uVisualW, uR; uniform float uEnergy, uPulse; uniform float uColX[6]; uniform float uRowY[8]; uniform float uPplX[8];
+uniform vec4 uFastW, uSlowW, uR; uniform float uPulse; uniform float uColX[6]; uniform float uRowY[8]; uniform float uPplX[8];
 uniform vec4 uHot[${NHOT}]; uniform vec3 uTrail[${NTRAIL}]; uniform vec4 uMask[${NMASK}];
 uniform vec3 uInk, uRedC;
 out vec4 vC;
@@ -67,18 +67,17 @@ void main() {
   bool hasT = aT.x > -1000.0;
   vec2 tTitle = hasT ? aT : tDust;
   if (dust > 0.5) { tCol = tDust; tRow = tDust; tPpl = tDust; }
-  // A coherent leading edge responds at once; slower grains follow in its wake.
+  // Both tracks are continuous presentation poses, never the raw target.
   float memory = 0.18 + 0.68 * hw;
-  vec4 vw = mix(uW, uVisualW, memory);
+  vec4 vw = mix(uFastW, uSlowW, memory);
   vec2 p = vw.x * tCol + vw.y * tRow + vw.z * tPpl + vw.w * tTitle;
-  // Bend paths around the direction of travel, instead of linearly teleporting a grid.
-  vec2 target = uW.x * tCol + uW.y * tRow + uW.z * tPpl + uW.w * tTitle;
-  vec2 delta = target - p;
-  vec2 perpendicular = vec2(-delta.y, delta.x) / max(length(delta), 1.0);
-  float curl = sin(hu * 37.0 + hv * 19.0 + uTime * 1.8);
-  p += perpendicular * curl * min(length(delta) * 0.36, 72.0) * uEnergy;
+  // Curvature comes from two continuous tracks (zero at equilibrium).
+  vec2 delta = (uFastW.x - uSlowW.x) * tCol + (uFastW.y - uSlowW.y) * tRow
+             + (uFastW.z - uSlowW.z) * tPpl + (uFastW.w - uSlowW.w) * tTitle;
+  float curl = sin(hu * 37.0 + hv * 19.0 + uTime * 1.8) * 0.34;
+  p += vec2(-delta.y, delta.x) * curl / sqrt(1.0 + dot(delta, delta) / 10000.0);
   // until the first answer a dim copy of the title stays behind the structure (half of the title grains)
-  float bgk = (hasT ? step(0.4, fr(hu * 91.7 + hw * 13.1)) : 0.0) * uTitleBg * (1.0 - uW.w);
+  float bgk = (hasT ? step(0.4, fr(hu * 91.7 + hw * 13.1)) : 0.0) * uTitleBg * (1.0 - vw.w);
   p = mix(p, tTitle, bgk);
   float red = 0.0;
   for (int i = 0; i < ${NHOT}; i++) { vec4 h = uHot[i]; if (h.z > h.x) { vec2 d = max(max(h.xy - p, p - h.zw), vec2(0.0)); red = max(red, 1.0 - smoothstep(0.0, 5.0, length(d))); } }
@@ -123,7 +122,7 @@ function createGL(canvas, count) {
   if (!gl) throw new Error('no webgl2');
   const pr = gl.createProgram(); gl.attachShader(pr, compile(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(pr, compile(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  const U = {}; for (const n of ['uRes', 'uDpr', 'uTime', 'uJit', 'uGuessX', 'uHotAmp', 'uQuiet', 'uDark', 'uHaze', 'uTitleBg', 'uW', 'uVisualW', 'uEnergy', 'uPulse', 'uR', 'uColX', 'uRowY', 'uPplX', 'uHot', 'uTrail', 'uMask', 'uInk', 'uRedC']) U[n] = gl.getUniformLocation(pr, n);
+  const U = {}; for (const n of ['uRes', 'uDpr', 'uTime', 'uJit', 'uGuessX', 'uHotAmp', 'uQuiet', 'uDark', 'uHaze', 'uTitleBg', 'uFastW', 'uSlowW', 'uPulse', 'uR', 'uColX', 'uRowY', 'uPplX', 'uHot', 'uTrail', 'uMask', 'uInk', 'uRedC']) U[n] = gl.getUniformLocation(pr, n);
   const buf = gl.createBuffer(), vao = gl.createVertexArray();
   gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, seedGrains(count), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
@@ -140,7 +139,7 @@ function createGL(canvas, count) {
       gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform2f(U.uRes, p.res[0], p.res[1]); gl.uniform1f(U.uDpr, p.dpr); gl.uniform1f(U.uTime, p.time); gl.uniform1f(U.uJit, p.jit);
       gl.uniform1f(U.uGuessX, p.guessX); gl.uniform1f(U.uHaze, p.haze ? 1 : 0); gl.uniform1f(U.uTitleBg, p.titleBg || 0); gl.uniform1f(U.uHotAmp, p.hotAmp); gl.uniform1f(U.uQuiet, p.quiet); gl.uniform1f(U.uDark, p.dark ? 1 : 0);
-      gl.uniform4f(U.uW, ...p.w); gl.uniform4f(U.uVisualW, ...p.visualW); gl.uniform1f(U.uEnergy, p.energy); gl.uniform1f(U.uPulse, p.pulse); gl.uniform4f(U.uR, ...p.rect); gl.uniform1fv(U.uColX, F32(p.colX)); gl.uniform1fv(U.uRowY, F32(p.rowY)); gl.uniform1fv(U.uPplX, F32(p.pplX));
+      gl.uniform4f(U.uFastW, ...p.fastW); gl.uniform4f(U.uSlowW, ...p.slowW); gl.uniform1f(U.uPulse, p.pulse); gl.uniform4f(U.uR, ...p.rect); gl.uniform1fv(U.uColX, F32(p.colX)); gl.uniform1fv(U.uRowY, F32(p.rowY)); gl.uniform1fv(U.uPplX, F32(p.pplX));
       gl.uniform4fv(U.uHot, F32(pad(p.hot, NHOT, 4))); gl.uniform3fv(U.uTrail, F32(pad(p.trail, NTRAIL, 3))); gl.uniform4fv(U.uMask, F32(pad(p.masks, NMASK, 4)));
       gl.uniform3f(U.uInk, ...INK(p.dark)); gl.uniform3f(U.uRedC, ...RED(p.dark));
       gl.bindVertexArray(vao); gl.drawArrays(gl.POINTS, 0, n); gl.bindVertexArray(null); gl.disable(gl.BLEND);
@@ -171,7 +170,7 @@ function create2D(canvas, count) {
         const ly = R[1] + (R[3] - R[1]) * hv, jc = Math.min(p.haze ? 6 : 5, Math.floor(hu * (p.haze ? 6.5 : 6))), jr = Math.min(7, Math.floor(hu * 8)), hasT = tt[i * 2] > -1000;
         const cx = jc < 6 ? p.colX[jc] + off : p.guessX + (R[2] - p.guessX) * fract(hz * 3.7 + hu * 11);
         const memory = 0.18 + 0.68 * hw;
-        const w = p.w, v = p.visualW;
+        const w = p.fastW, v = p.slowW;
         const wc = w[0] + (v[0]-w[0])*memory, wr = w[1] + (v[1]-w[1])*memory,
               wp = w[2] + (v[2]-w[2])*memory, wt = w[3] + (v[3]-w[3])*memory;
         const tx = hasT ? tt[i * 2] : dx, ty = hasT ? tt[i * 2 + 1] : dy;
@@ -179,11 +178,11 @@ function create2D(canvas, count) {
               xr = dust ? dx : R[0]+(R[2]-R[0])*hv, yr = dust ? dy : p.rowY[jr]+off,
               xp = dust ? dx : p.pplX[jr]+off, yp = dust ? dy : ly;
         let x = wc*xc+wr*xr+wp*xp+wt*tx, y = wc*yc+wr*yr+wp*yp+wt*ty;
-        const ex = w[0]*xc+w[1]*xr+w[2]*xp+w[3]*tx, ey = w[0]*yc+w[1]*yr+w[2]*yp+w[3]*ty;
-        const ddx = ex-x, ddy = ey-y, len = Math.hypot(ddx,ddy);
-        const curl = Math.sin(hu*37 + hv*19 + p.time*1.8) * Math.min(len*0.36,72) * p.energy / Math.max(len,1);
+        const ddx = (w[0]-v[0])*xc+(w[1]-v[1])*xr+(w[2]-v[2])*xp+(w[3]-v[3])*tx;
+        const ddy = (w[0]-v[0])*yc+(w[1]-v[1])*yr+(w[2]-v[2])*yp+(w[3]-v[3])*ty;
+        const curl = Math.sin(hu*37 + hv*19 + p.time*1.8) * 0.34 / Math.sqrt(1+(ddx*ddx+ddy*ddy)/10000);
         x -= ddy * curl; y += ddx * curl;
-        const bgk = (hasT && fract(hu*91.7 + hw*13.1) >= 0.4 ? 1 : 0) * p.titleBg * (1-p.w[3]);
+        const bgk = (hasT && fract(hu*91.7 + hw*13.1) >= 0.4 ? 1 : 0) * p.titleBg * (1-wt);
         x += (tx-x)*bgk; y += (ty-y)*bgk;
         let r = 0; if (!dust) for (const h of p.hot) if (h[2] > h[0] && x >= h[0] - 3 && x <= h[2] + 3 && y >= h[1] - 3 && y <= h[3] + 3) { r = p.hotAmp * (1-bgk); break; }
         const agitation = r*p.pulse*(4.5+9.5*hw), onTitle = hasT ? wt : 0;

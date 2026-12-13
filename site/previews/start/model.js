@@ -38,17 +38,16 @@ export const LIVE_IDX = ROWS.map((_, i) => i).filter(i => !DUP_IDX.includes(i));
 // raw = the title written in sand over the faint list; then columns, rows (people as lines), people.
 export const STRUCT = Object.freeze(['columns', 'rows', 'people']);
 export const STOPS = Object.freeze({ raw: 0.12, columns: 0.38, rows: 0.64, people: 0.9 });
-const PLATEAU = 0.05, RAMP = 0.09;
-const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
-// weights of [columns, rows, people, title]; always sum to 1, so no position is empty or broken.
-// Left of the first stop and right of the last one the sand stays on that structure.
+// Adjacent structures share the entire interval; zero endpoint velocity at each stop.
+const ORDER = [3, 0, 1, 2], POS = [STOPS.raw, STOPS.columns, STOPS.rows, STOPS.people];
 export function weights(h) {
-  const keys = ['columns', 'rows', 'people', 'raw'];
-  const w = keys.map(k => 1 - ss(PLATEAU, PLATEAU + RAMP, Math.abs(h - STOPS[k])));
-  if (h <= STOPS.raw) return [0, 0, 0, 1];
-  if (h >= STOPS.people) return [0, 0, 1, 0];
-  const s = w.reduce((a, b) => a + b, 0);
-  return s > 0 ? w.map(x => x / s) : [0, 0, 0, 1];
+  const w = [0, 0, 0, 0];
+  if (h <= POS[0]) { w[3] = 1; return w; }
+  if (h >= POS[3]) { w[2] = 1; return w; }
+  const i = POS.findIndex((v, j) => j > 0 && h <= v) - 1;
+  const u = (h - POS[i]) / (POS[i + 1] - POS[i]), t = u * u * (3 - 2 * u);
+  w[ORDER[i]] = 1 - t; w[ORDER[i + 1]] = t;
+  return w;
 }
 export function dominant(h) {
   const w = weights(h), names = ['columns', 'rows', 'people', 'raw'];

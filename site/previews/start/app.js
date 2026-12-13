@@ -8,7 +8,7 @@ import {
   weights, dominant, geom, peopleX, ledger, reading, sheetRow
 } from './model.js';
 import { createPlateSafe, makeParams, stateOf } from './plate.js';
-import { createWake } from './motion.js';
+import { createWake, createPose } from './motion.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -38,6 +38,7 @@ const GRAINS = (coarse.matches || innerWidth < 700) ? 22000 : 40000;
 let { sim, canvas } = createPlateSafe($('#sand'), { count: GRAINS });
 const params = makeParams();
 const wake = createWake();
+const mergePose = createPose([0], 75);
 const MAST = 48, DIAL = 96;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const ease = u => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
@@ -220,7 +221,7 @@ function renderKnob() { const tw = els.track.clientWidth, x = 30 + S.h * (tw - 6
 function syncRange() { const v = Math.round(S.h * 100); if (+els.freq.value !== v && (document.activeElement !== els.freq || S.auto)) els.freq.value = v; }
 function cancelAuto() { if (S.auto || S.script) { S.auto = null; S.script = null; S.userTook++; settleReady(); } }
 function settleReady() { if (!S.qReady) { S.qReady = true; S.ack = ''; renderFlow(); } }
-function userSet(h) { cancelAuto(); S.userMoved = true; S.h = clamp(h, 0, 1); S.inputAt = S.motionAt = performance.now(); renderFrame(performance.now()); }
+function userSet(h) { cancelAuto(); S.userMoved = true; S.h = clamp(h, 0, 1); S.inputAt = S.motionAt = performance.now(); renderKnob(); syncRange(); requestDraw(); }
 els.track.addEventListener('pointerdown', () => { cancelAuto(); S.userMoved = true; }, true);
 els.freq.addEventListener('keydown', () => { cancelAuto(); S.userMoved = true; }, true);
 els.freq.addEventListener('input', () => userSet(+els.freq.value / 100));
@@ -424,15 +425,19 @@ function frameDom(w) {
 let running = false, drawQ = 0, loopId = 0, slow = 0, last = 0, frameN = 0;
 function renderFrame(now) {
   stepAuto(now);
-  const tgt = S.answers.person === 'same' ? 1 : 0; S.merge = reduced ? tgt : S.merge + (tgt - S.merge) * 0.18; if (Math.abs(S.merge - tgt) < 0.004) S.merge = tgt;
-  const w = syncParams(now); frameDom(w); renderKnob(); syncRange();
+  const tgt = S.answers.person === 'same' ? 1 : 0; S.merge = mergePose.sample([tgt], now, reduced).value[0];
+  syncParams(now); frameDom(params.visualW); renderKnob(); syncRange();
   sim.draw(params); S.draws++; S.lastDraw = performance.now();
 }
 function loop(now) { if (!running) return; loopId = requestAnimationFrame(loop); const dt = now - last; last = now; renderFrame(now); frameN++; slow = slow * 0.95 + dt * 0.05; if (frameN > 90 && slow > 34 && sim.count > 12000) { sim.count = sim.count * 0.8; slow = 16; } }
-function start() { if (running || reduced || document.hidden || sim.lost.v) return; running = true; last = performance.now(); loopId = requestAnimationFrame(loop); }
+function start() { if (running || reduced || document.hidden || sim.lost.v) return; running = true; last = performance.now(); wake.rebaseTime(last); mergePose.rebaseTime(last); loopId = requestAnimationFrame(loop); }
 function stop() { running = false; cancelAnimationFrame(loopId); }
 function requestDraw() { if (running) return; if (drawQ) return; drawQ = requestAnimationFrame(() => { drawQ = 0; renderFrame(performance.now()); }); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+let hiddenAt = null;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = performance.now(); stop(); }
+  else { if (hiddenAt !== null && S.auto) S.auto.t0 += performance.now() - hiddenAt; hiddenAt = null; start(); }
+});
 
 // ---------- resize / relayout ----------
 function relayout() { computeL(); placeStatic(); if (!running) requestDraw(); }
