@@ -1,7 +1,7 @@
 // The equilibrium is a pure function of the contact model and the handle.
-// Presentation adds a bounded, interruptible wake: every grain has a stable identity,
-// follows the current structure immediately, and carries a differently weighted memory
-// of its previous path. Neither the wake nor its settling time gates interaction.
+// Presentation adds two continuous, interruptible tracks: each stable grain identity
+// blends their displayed poses, without reading the raw target.
+// Settling time never gates interaction.
 // WebGL and Canvas2D share the same choreography.
 
 const SEED = 0xC1AD21;
@@ -10,7 +10,7 @@ const fract = x => x - Math.floor(x);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
 
-export const THICK = 4.2, NHOT = 8, NTRAIL = 8, NMASK = 12, TRAIL_R = 64;
+export const THICK = 4.2, NHOT = 24, NTRAIL = 8, NMASK = 12, TRAIL_R = 64;
 const NOT = -9999;
 
 export function makeParams() {
@@ -44,9 +44,9 @@ const VS = `#version 300 es
 precision highp float;
 layout(location=0) in vec4 aG;
 layout(location=1) in vec2 aT;
-uniform vec2 uRes; uniform float uDpr, uTime, uJit, uGuessX, uHotAmp, uQuiet, uDark, uHaze, uTitleBg;
+uniform vec2 uRes; uniform float uDpr, uTime, uJit, uGuessX, uQuiet, uDark, uHaze, uTitleBg;
 uniform vec4 uFastW, uSlowW, uR; uniform float uPulse; uniform float uColX[6]; uniform float uRowY[8]; uniform float uPplX[8];
-uniform vec4 uHot[${NHOT}]; uniform vec3 uTrail[${NTRAIL}]; uniform vec4 uMask[${NMASK}];
+uniform vec4 uHot[${NHOT}]; uniform float uHotA[${NHOT}]; uniform vec3 uTrail[${NTRAIL}]; uniform vec4 uMask[${NMASK}]; uniform float uMaskA[${NMASK}]; uniform int uHotN, uMaskN, uTrailN;
 uniform vec3 uInk, uRedC;
 out vec4 vC;
 float fr(float x) { return x - floor(x); }
@@ -80,8 +80,8 @@ void main() {
   float bgk = (hasT ? step(0.4, fr(hu * 91.7 + hw * 13.1)) : 0.0) * uTitleBg * (1.0 - vw.w);
   p = mix(p, tTitle, bgk);
   float red = 0.0;
-  for (int i = 0; i < ${NHOT}; i++) { vec4 h = uHot[i]; if (h.z > h.x) { vec2 d = max(max(h.xy - p, p - h.zw), vec2(0.0)); red = max(red, 1.0 - smoothstep(0.0, 5.0, length(d))); } }
-  red *= uHotAmp * (1.0 - dust) * (1.0 - bgk);
+  for (int i = 0; i < uHotN; i++) { vec4 h = uHot[i]; if (h.z > h.x) { vec2 d = max(max(h.xy - p, p - h.zw), vec2(0.0)); red = max(red, uHotA[i] * (1.0 - smoothstep(0.0, 5.0, length(d)))); } }
+  red *= (1.0 - dust) * (1.0 - bgk);
   float onTitle = (hasT ? 1.0 : 0.0) * vw.w;
   // Only unresolved strands tremble. Resolved information remains calm.
   float agitation = red * uPulse * (4.5 + 9.5 * hw);
@@ -90,7 +90,7 @@ void main() {
   // Loose grains have a low-frequency circulating field; glyphs and settled lines stay legible.
   float drift = dust * (1.0 - onTitle) * (8.0 + 17.0 * hw);
   p += uJit * vec2(sin(uTime * (0.7 + hz) + hu * 50.0), cos(uTime * (0.6 + hw) + hv * 40.0)) * (0.5 + drift);
-  for (int i = 0; i < ${NTRAIL}; i++) {
+  for (int i = 0; i < uTrailN; i++) {
     vec3 t = uTrail[i]; if (t.z > 0.0) {
       vec2 d = p - t.xy; float r2 = dot(d, d), k = t.z * exp(-r2 / (${TRAIL_R.toFixed(1)} * ${TRAIL_R.toFixed(1)})), l = sqrt(r2) + 1.0;
       p += d / l * k * 30.0 + vec2(-d.y, d.x) / l * k * 14.0 * (hw - 0.5) * 2.0;
@@ -100,7 +100,7 @@ void main() {
   float a = (0.34 + 0.5 * hz) * (uDark > 0.5 ? 0.92 : 1.0);
   a *= mix(1.0, 0.5, dust * (1.0 - onTitle)) * (1.0 + 0.5 * onTitle) * mix(1.0, 0.26, bgk);
   float clear = 1.0;
-  for (int i = 0; i < ${NMASK}; i++) { vec4 m = uMask[i]; if (m.z > m.x) { vec2 d = max(max(m.xy - p, p - m.zw), vec2(0.0)); clear *= mix(0.04, 1.0, smoothstep(0.0, 26.0, length(d))); } }
+  for (int i = 0; i < uMaskN; i++) { vec4 m = uMask[i]; if (m.z > m.x) { vec2 d = max(max(m.xy - p, p - m.zw), vec2(0.0)); clear *= 1.0 - uMaskA[i] * 0.96 * (1.0 - smoothstep(0.0, 26.0, length(d))); } }
   a = mix(a, 1.0, red) * clear * mix(uQuiet, 1.0, red);
   gl_PointSize = uDpr * (0.9 + hw * 0.9) * (1.0 + 0.4 * red + 0.15 * onTitle) * 1.3;
   vec3 col = mix(uInk, uRedC, red);
@@ -122,7 +122,7 @@ function createGL(canvas, count) {
   if (!gl) throw new Error('no webgl2');
   const pr = gl.createProgram(); gl.attachShader(pr, compile(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(pr, compile(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  const U = {}; for (const n of ['uRes', 'uDpr', 'uTime', 'uJit', 'uGuessX', 'uHotAmp', 'uQuiet', 'uDark', 'uHaze', 'uTitleBg', 'uFastW', 'uSlowW', 'uPulse', 'uR', 'uColX', 'uRowY', 'uPplX', 'uHot', 'uTrail', 'uMask', 'uInk', 'uRedC']) U[n] = gl.getUniformLocation(pr, n);
+  const U = {}; for (const n of ['uRes', 'uDpr', 'uTime', 'uJit', 'uGuessX', 'uQuiet', 'uDark', 'uHaze', 'uTitleBg', 'uFastW', 'uSlowW', 'uPulse', 'uR', 'uColX', 'uRowY', 'uPplX', 'uHot', 'uHotA', 'uHotN', 'uTrail', 'uTrailN', 'uMask', 'uMaskA', 'uMaskN', 'uInk', 'uRedC']) U[n] = gl.getUniformLocation(pr, n);
   const buf = gl.createBuffer(), vao = gl.createVertexArray();
   gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, seedGrains(count), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
@@ -138,9 +138,14 @@ function createGL(canvas, count) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform2f(U.uRes, p.res[0], p.res[1]); gl.uniform1f(U.uDpr, p.dpr); gl.uniform1f(U.uTime, p.time); gl.uniform1f(U.uJit, p.jit);
-      gl.uniform1f(U.uGuessX, p.guessX); gl.uniform1f(U.uHaze, p.haze ? 1 : 0); gl.uniform1f(U.uTitleBg, p.titleBg || 0); gl.uniform1f(U.uHotAmp, p.hotAmp); gl.uniform1f(U.uQuiet, p.quiet); gl.uniform1f(U.uDark, p.dark ? 1 : 0);
+      gl.uniform1f(U.uGuessX, p.guessX); gl.uniform1f(U.uHaze, p.haze ? 1 : 0); gl.uniform1f(U.uTitleBg, p.titleBg || 0); gl.uniform1f(U.uQuiet, p.quiet); gl.uniform1f(U.uDark, p.dark ? 1 : 0);
       gl.uniform4f(U.uFastW, ...p.fastW); gl.uniform4f(U.uSlowW, ...p.slowW); gl.uniform1f(U.uPulse, p.pulse); gl.uniform4f(U.uR, ...p.rect); gl.uniform1fv(U.uColX, F32(p.colX)); gl.uniform1fv(U.uRowY, F32(p.rowY)); gl.uniform1fv(U.uPplX, F32(p.pplX));
-      gl.uniform4fv(U.uHot, F32(pad(p.hot, NHOT, 4))); gl.uniform3fv(U.uTrail, F32(pad(p.trail, NTRAIL, 3))); gl.uniform4fv(U.uMask, F32(pad(p.masks, NMASK, 4)));
+      gl.uniform1i(U.uHotN,Math.min(NHOT,p.hot.length)); gl.uniform1i(U.uMaskN,Math.min(NMASK,p.masks.length)); gl.uniform1i(U.uTrailN,Math.min(NTRAIL,p.trail.length));
+      gl.uniform4fv(U.uHot, F32(pad(p.hot.map(h=>h.slice(0,4)), NHOT, 4)));
+      gl.uniform1fv(U.uHotA, F32(Array.from({length:NHOT},(_,i)=>p.hot[i]?.[4]||0)));
+      gl.uniform3fv(U.uTrail, F32(pad(p.trail, NTRAIL, 3)));
+      gl.uniform4fv(U.uMask, F32(pad(p.masks.map(m=>m.slice(0,4)), NMASK, 4)));
+      gl.uniform1fv(U.uMaskA, F32(Array.from({length:NMASK},(_,i)=>p.masks[i]?.[4]||0)));
       gl.uniform3f(U.uInk, ...INK(p.dark)); gl.uniform3f(U.uRedC, ...RED(p.dark));
       gl.bindVertexArray(vao); gl.drawArrays(gl.POINTS, 0, n); gl.bindVertexArray(null); gl.disable(gl.BLEND);
     },
@@ -184,18 +189,32 @@ function create2D(canvas, count) {
         x -= ddy * curl; y += ddx * curl;
         const bgk = (hasT && fract(hu*91.7 + hw*13.1) >= 0.4 ? 1 : 0) * p.titleBg * (1-wt);
         x += (tx-x)*bgk; y += (ty-y)*bgk;
-        let r = 0; if (!dust) for (const h of p.hot) if (h[2] > h[0] && x >= h[0] - 3 && x <= h[2] + 3 && y >= h[1] - 3 && y <= h[3] + 3) { r = p.hotAmp * (1-bgk); break; }
+        let r = 0;
+        if (!dust) for (const h of p.hot) {
+          const dx=Math.max(h[0]-x,x-h[2],0), dy=Math.max(h[1]-y,y-h[3],0);
+          r=Math.max(r,h[4]*(1-smooth(0,5,Math.hypot(dx,dy))));
+        }
+        r *= 1-bgk;
         const agitation = r*p.pulse*(4.5+9.5*hw), onTitle = hasT ? wt : 0;
         const drift = Number(dust)*(1-onTitle)*(8+17*hw);
         x += agitation*Math.sin(p.time*(5+hz*5)+hu*42) + p.jit*Math.sin(p.time*(0.7+hz)+hu*50)*(0.5+drift);
         y += agitation*Math.cos(p.time*(4+hw*4)+hv*39) + p.jit*Math.cos(p.time*(0.6+hw)+hv*40)*(0.5+drift);
-        for (const t of p.trail) if (t[2] > 0) { const ddx = x - t[0], ddy = y - t[1], r2 = ddx * ddx + ddy * ddy, kk = t[2] * Math.exp(-r2 / (TRAIL_R * TRAIL_R)), l = Math.sqrt(r2) + 1; x += ddx / l * kk * 30; y += ddy / l * kk * 30; }
-        let a = (0.34 + 0.5 * hz) * (dust && !(hasT && wt > 0.5) ? 0.5 : 1) * (r ? 1 : p.quiet) * (1 - 0.74 * bgk);
-        for (const m of p.masks) if (m[2] > m[0] && x > m[0] && x < m[2] && y > m[1] && y < m[3]) a *= 0.04;
-        a = Math.round(a * 10) / 10; if (a <= 0) continue;
-        const key = (r ? 'r' : 'i') + a; (buckets.get(key) || buckets.set(key, []).get(key)).push(x * k, y * k);
+        for (const t of p.trail) if (t[2] > 0) { const ddx = x - t[0], ddy = y - t[1], r2 = ddx * ddx + ddy * ddy, kk = t[2] * Math.exp(-r2 / (TRAIL_R * TRAIL_R)), l = Math.sqrt(r2) + 1; x += (ddx * 30 - ddy * 14 * (hw - 0.5) * 2) / l * kk; y += (ddy * 30 + ddx * 14 * (hw - 0.5) * 2) / l * kk; }
+        let a = (0.34 + 0.5 * hz) * (p.dark ? .92 : 1) * (1-.5*Number(dust)*(1-onTitle)) * (1+.5*onTitle) * (1-.74*bgk);
+        a = (a+(1-a)*r) * (p.quiet+(1-p.quiet)*r);
+        for (const m of p.masks) {
+          const dx=Math.max(m[0]-x,x-m[2],0),dy=Math.max(m[1]-y,y-m[3],0);
+          a *= 1-.96*m[4]*(1-smooth(0,26,Math.hypot(dx,dy)));
+        }
+        a = Math.round(clamp(a,0,1)*40)/40; if (a <= 0) continue;
+        const key = Math.round(r*24) + ':' + a;
+        (buckets.get(key) || buckets.set(key, []).get(key)).push(x * k, y * k);
       }
-      for (const [key, pts] of buckets) { const c = key[0] === 'r' ? red : ink; ctx.fillStyle = `rgba(${c.join(',')},${key.slice(1)})`; for (let i = 0; i < pts.length; i += 2) ctx.fillRect(pts[i] - sz / 2, pts[i + 1] - sz / 2, sz, sz); }
+      for (const [key, pts] of buckets) {
+        const [rr,aa]=key.split(':'), mix=+rr/24, c=ink.map((v,i)=>Math.round(v+(red[i]-v)*mix));
+        ctx.fillStyle = `rgba(${c.join(',')},${aa})`;
+        for (let i = 0; i < pts.length; i += 2) ctx.fillRect(pts[i] - sz / 2, pts[i + 1] - sz / 2, sz, sz);
+      }
     },
     checksum() { const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data; let s = 0, nz = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) { nz++; s = (s * 31 + d[i - 3] + (i >> 2)) % 2147483629; } return { sum: s, lit: nz }; }
   };

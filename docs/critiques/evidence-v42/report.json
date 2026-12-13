@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "1440-en-dark",
+    "frames": 99,
+    "renderer": "webgl2",
+    "frame_ms_median": 50.0,
+    "frame_ms_p95": 83.3,
+    "normalized_weight_step_p95": 0.0526,
+    "normalized_weight_step_max": 0.059,
+    "errors": [],
+    "video": "recording.webm",
+    "contact_sheet": "contact-sheet.jpg"
+  },
+  {
+    "scenario": "390-pt-light",
+    "frames": 157,
+    "renderer": "webgl2",
+    "frame_ms_median": 16.7,
+    "frame_ms_p95": 50.0,
+    "normalized_weight_step_p95": 0.0534,
+    "normalized_weight_step_max": 0.088,
+    "errors": [],
+    "video": "recording.webm",
+    "contact_sheet": "contact-sheet.jpg"
+  },
+  {
+    "scenario": "390-en-dark-2d",
+    "frames": 180,
+    "renderer": "canvas2d",
+    "frame_ms_median": 16.7,
+    "frame_ms_p95": 33.3,
+    "normalized_weight_step_p95": 0.0542,
+    "normalized_weight_step_max": 0.0833,
+    "errors": [],
+    "video": "recording.webm",
+    "contact_sheet": "contact-sheet.jpg"
+  },
+  {
+    "scenario": "320-pt-dark-rm",
+    "frames": 11,
+    "renderer": "webgl2",
+    "frame_ms_median": 50.65,
+    "frame_ms_p95": 220.5,
+    "normalized_weight_step_p95": 1.2532,
+    "normalized_weight_step_max": 1.2532,
+    "errors": [],
+    "video": "recording.webm",
+    "contact_sheet": "contact-sheet.jpg"
+  }
+]

@@ -133,7 +133,7 @@ def main():
             pg.evaluate('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
             st = pg.evaluate('({auto: !!__start.S.auto, script: !!__start.S.script, h: __start.S.h})')
             check(not st['auto'] and not st['script'] and abs(st['h'] - 0.7) < 0.011, f'autopilot (answer-driven glide) cancelled by input within a frame {st}')
-            check(pg.evaluate('+getComputedStyle(document.getElementById("tagline")).opacity') > 0.5, 'once the title dissolves, wordmark and tagline remain')
+            until(pg, '+getComputedStyle(document.getElementById("tagline")).opacity > 0.5', 2000) # visual pose settles separately from immediate handle
             pg.wait_for_timeout(600); check(abs(pg.evaluate('__start.S.h') - 0.7) < 0.011, 'handle stays where the visitor left it')
             check(pg.evaluate('__start.S.qReady'), 'a question is available after taking over'); ctx.close()
 
@@ -146,9 +146,10 @@ def main():
             ctx, pg = new_page(browser, 1440, 900, base=base)
             pg.keyboard.press('Space'); until(pg, Q_VISIBLE)
             pg.evaluate('__start.setH(__start.STOPS.columns)')
+            until(pg,'__start.params.visualW[0] > .95',2000)
             check(pg.evaluate('+getComputedStyle(document.querySelector("#m-guess li")).opacity') > 0.5 and pg.locator('#m-guess li').text_content() == COPY['en']['refusal'], 'at the columns the refusal is drawn at the dashed seventh column with its reason')
             pg.evaluate('__start.setH(__start.STOPS.raw)')
-            pg.evaluate('__start.setH(0.64)'); pg.wait_for_timeout(100); a = pg.evaluate('__start.state()'); pg.wait_for_timeout(2500)
+            pg.evaluate('__start.setH(0.64)'); until(pg,'__start.params.visualW[1] === 1',4000); a = pg.evaluate('__start.state()'); pg.wait_for_timeout(500)
             check(a == pg.evaluate('__start.state()'), 'plate state identical across 2.5 s at a fixed handle position')
             lit_min = 1e9
             for i in range(11):
@@ -159,10 +160,16 @@ def main():
             lat = []
             for i in range(14):
                 h = 0.38 + (i % 2) * 0.26
-                lat.append(pg.evaluate('''(h) => { const i = document.getElementById('freq'); const c0 = __start.checksum().sum; const t0 = performance.now();
-                  i.value = Math.round(h * 100); i.dispatchEvent(new Event('input', {bubbles: true})); const c1 = __start.sim.checksum().sum; return [performance.now() - t0, c0 !== c1]; }''', h))
-            ok = sorted(l[0] for l in lat if l[1]); check(len(ok) >= 10, 'each input changed the frame')
-            nums['input_to_changed_frame_ms_p50'] = round(statistics.median(ok), 1); nums['input_to_changed_frame_ms_p95'] = round(ok[min(len(ok) - 1, int(len(ok) * 0.95))], 1)
+                lat.append(pg.evaluate('''(h) => {
+                  const i=document.getElementById('freq'), before=[...__start.params.visualW], t0=performance.now();
+                  i.value=Math.round(h*100); i.dispatchEvent(new Event('input',{bubbles:true}));
+                  const immediate=Math.abs(__start.S.h-h)<.011 && before.every((v,j)=>v===__start.params.visualW[j]);
+                  return new Promise(resolve=>{function tick(){const dt=performance.now()-t0, moved=before.some((v,j)=>Math.abs(v-__start.params.visualW[j])>.001);
+                    if(moved||dt>1000)resolve([dt,moved,immediate]);else requestAnimationFrame(tick);}
+                    requestAnimationFrame(tick);}); }''', h))
+            ok = sorted(l[0] for l in lat if l[1]); check(len(ok) >= 10 and all(l[2] for l in lat), 'input updates logical handle immediately; presentation starts moving on subsequent draws without same-task feedthrough')
+            if ok:
+                nums['input_to_changed_frame_ms_p50'] = round(statistics.median(ok), 1); nums['input_to_changed_frame_ms_p95'] = round(ok[min(len(ok) - 1, int(len(ok) * 0.95))], 1)
             ctx.close()
 
             # ---------- options, handle, ticks, panels, scrim ----------

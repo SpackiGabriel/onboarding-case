@@ -1,0 +1,1107 @@
+{
+  "events": [
+    {
+      "event": "answer",
+      "t": 633.6999999992549,
+      "expected": "city",
+      "question": "city",
+      "visible": true,
+      "noFeedthrough": true
+    },
+    {
+      "event": "answer",
+      "t": 806.3999999985099,
+      "expected": "person",
+      "question": "person",
+      "visible": true,
+      "noFeedthrough": true
+    },
+    {
+      "event": "answer",
+      "t": 843,
+      "expected": null,
+      "question": null,
+      "visible": true,
+      "noFeedthrough": true
+    },
+    {
+      "event": "undo",
+      "t": 1103.8999999985099
+    },
+    {
+      "event": "answer",
+      "t": 1106.3999999985099,
+      "expected": null,
+      "question": null,
+      "visible": true,
+      "noFeedthrough": true
+    },
+    {
+      "event": "scrub",
+      "t": 1136.5999999977648,
+      "h": 0.12,
+      "noFeedthrough": false
+    },
+    {
+      "event": "scrub",
+      "t": 1194.800000000745,
+      "h": 0.9,
+      "noFeedthrough": false
+    },
+    {
+      "event": "scrub",
+      "t": 1251.0999999977648,
+      "h": 0.38,
+      "noFeedthrough": false
+    },
+    {
+      "event": "scrub",
+      "t": 1307.0999999977648,
+      "h": 0.9,
+      "noFeedthrough": false
+    }
+  ],
+  "frames": [
+    {
+      "now": 641.6999999992549,
+      "h": 0.64,
+      "draw": 3,
+      "rawW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "visualW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fastW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "slowW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "questionW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "question": "city",
+      "result": false,
+      "merge": 0,
+      "hot": [
+        [
+          14,
+          219.44444444444446,
+          306,
+          227.44444444444446,
+          1
+        ],
+        [
+          14,
+          261.66666666666663,
+          306,
+          269.66666666666663,
+          1
+        ],
+        [
+          14,
+          303.8888888888889,
+          306,
+          311.8888888888889,
+          1
+        ]
+      ],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "doubt",
+          "rect": [
+            -2,
+            308,
+            322,
+            520.21875,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            89.625,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 0.62,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 667,
+      "h": 0.64,
+      "draw": 4,
+      "rawW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "visualW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fastW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "slowW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "questionW": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "question": "city",
+      "result": false,
+      "merge": 0,
+      "hot": [
+        [
+          14,
+          219.44444444444446,
+          306,
+          227.44444444444446,
+          1
+        ],
+        [
+          14,
+          261.66666666666663,
+          306,
+          269.66666666666663,
+          1
+        ],
+        [
+          14,
+          303.8888888888889,
+          306,
+          311.8888888888889,
+          1
+        ]
+      ],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "doubt",
+          "rect": [
+            -2,
+            308,
+            322,
+            520.21875,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            89.625,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 0.62,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 812.5999999977648,
+      "h": 0.9,
+      "draw": 5,
+      "rawW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "visualW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fastW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "slowW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "questionW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "question": "person",
+      "result": false,
+      "merge": 0,
+      "hot": [
+        [
+          246.25,
+          142,
+          256.25,
+          522,
+          1
+        ],
+        [
+          282.75,
+          142,
+          292.75,
+          522,
+          1
+        ]
+      ],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "doubt",
+          "rect": [
+            -2,
+            308,
+            322,
+            520.21875,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 0.62,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 830.0999999977648,
+      "h": 0.9,
+      "draw": 6,
+      "rawW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "visualW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fastW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "slowW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "questionW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "question": "person",
+      "result": false,
+      "merge": 0,
+      "hot": [
+        [
+          246.25,
+          142,
+          256.25,
+          522,
+          1
+        ],
+        [
+          282.75,
+          142,
+          292.75,
+          522,
+          1
+        ]
+      ],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "doubt",
+          "rect": [
+            -2,
+            308,
+            322,
+            520.21875,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 0.62,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 875.8999999985099,
+      "h": 0.9,
+      "draw": 7,
+      "rawW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "visualW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fastW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "slowW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "questionW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "question": null,
+      "result": true,
+      "merge": 1,
+      "hot": [],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        },
+        {
+          "key": "result",
+          "rect": [
+            -2,
+            169,
+            322,
+            538.171875,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 1,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 892.8999999985099,
+      "h": 0.9,
+      "draw": 8,
+      "rawW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "visualW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fastW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "slowW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "questionW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "question": null,
+      "result": true,
+      "merge": 1,
+      "hot": [],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        },
+        {
+          "key": "result",
+          "rect": [
+            -2,
+            169,
+            322,
+            538.171875,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 1,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 1113.3999999985099,
+      "h": 0.9,
+      "draw": 9,
+      "rawW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "visualW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fastW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "slowW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "questionW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "question": null,
+      "result": true,
+      "merge": 0,
+      "hot": [],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        },
+        {
+          "key": "result",
+          "rect": [
+            -2,
+            169,
+            322,
+            538.171875,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 1,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 1126.699999999255,
+      "h": 0.12,
+      "draw": 10,
+      "rawW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "visualW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fastW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "slowW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "questionW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "question": null,
+      "result": true,
+      "merge": 0,
+      "hot": [],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        },
+        {
+          "key": "result",
+          "rect": [
+            -2,
+            169,
+            322,
+            538.171875,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 1,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 1187.199999999255,
+      "h": 0.9,
+      "draw": 11,
+      "rawW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "visualW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fastW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "slowW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "questionW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "question": null,
+      "result": true,
+      "merge": 0,
+      "hot": [],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        },
+        {
+          "key": "result",
+          "rect": [
+            -2,
+            169,
+            322,
+            538.171875,
+            1
+          ]
+        },
+        {
+          "key": "cap",
+          "rect": [
+            -10,
+            498,
+            330,
+            539.25,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 1,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 1245.699999999255,
+      "h": 0.38,
+      "draw": 12,
+      "rawW": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "visualW": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fastW": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "slowW": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "questionW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "question": null,
+      "result": true,
+      "merge": 0,
+      "hot": [],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        },
+        {
+          "key": "result",
+          "rect": [
+            -2,
+            169,
+            322,
+            538.171875,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 1,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    },
+    {
+      "now": 1301.199999999255,
+      "h": 0.9,
+      "draw": 13,
+      "rawW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "visualW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fastW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "slowW": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "questionW": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "question": null,
+      "result": true,
+      "merge": 0,
+      "hot": [],
+      "masks": [
+        {
+          "key": "mast",
+          "rect": [
+            -10,
+            -40,
+            330,
+            42,
+            1
+          ]
+        },
+        {
+          "key": "dial",
+          "rect": [
+            10,
+            534,
+            310,
+            638,
+            1
+          ]
+        },
+        {
+          "key": "rail",
+          "rect": [
+            6,
+            38,
+            314,
+            88,
+            1
+          ]
+        },
+        {
+          "key": "result",
+          "rect": [
+            -2,
+            169,
+            322,
+            538.171875,
+            1
+          ]
+        }
+      ],
+      "cardShift": 0,
+      "pulse": 0,
+      "quiet": 1,
+      "energy": 0,
+      "renderer": "webgl2",
+      "count": 22000
+    }
+  ]
+}

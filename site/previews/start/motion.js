@@ -11,6 +11,10 @@ export function createPose(initial, tau = 90) {
         pose = pose.map((v, i) => target[i] + e * ((v - target[i]) + u * (lead[i] - target[i])));
         lead = lead.map((v, i) => target[i] + e * (v - target[i]));
       }
+      // Canonical exact rest, at a sub-pixel/sub-velocity tolerance.
+      if (pose.every((v, i) => Math.abs(v-next[i]) < 1e-9 && Math.abs(lead[i]-next[i]) < 1e-9)) {
+        pose = [...next]; lead = [...next];
+      }
       last = Math.max(last ?? now, now); target = [...next];
       return { value: [...pose], velocity: pose.map((v, i) => (lead[i] - v) / tau) };
     },

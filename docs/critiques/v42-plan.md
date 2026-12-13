@@ -7,3 +7,9 @@ Base: fc07982. See v42-motion-review.md and v42-graphics-review.md. Preserve app
 - P2: run existing checks and targeted browser scenarios (desktop/mobile, reduced, 2D); collect actual frame samples around all answers, undo and interruptions. Compare with prior evidence; distinguish numerical checks from visual judgment and hardware performance.
 
 No new commercial or usability claims. Document gaps honestly.
+
+## Execution
+
+- P0 complete and pushed as fc6d796.
+- P1 complete for the main particle, question, merge, highlight, pointer, mask, card and label channels; stable action region chosen after the first capture showed a 321px moving card.
+- P2 targeted checks and four recorded scenarios passed. See v42-results.md and evidence-v42/. Real-device performance and independent perceptual approval remain open.
