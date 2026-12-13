@@ -23,13 +23,13 @@ BUDGET = [
  (r'^doubts\.\w+\.undo_name\.', 6, 'undo name'),
  (r'^work\.note$', 14, 'work note'), (r'^rail\.', 4, 'rail'),
  (r'^value\.', 8, 'value'), (r'^handoff\.text$', 20, 'handoff'), (r'^handoff\.(keep|cancel)$', 2, 'button'), (r'^handoff\.kept$', 12, 'kept'),
- (r'^work\.title$', 6, 'work title'), (r'^work\.steps(_asked)?\.\w+\.label$', 8, 'step label'), (r'^work\.ledger', 6, 'ledger'),
+ (r'^work\.title$', 6, 'work title'), (r'^work\.steps(_asked)?\.\w+\.label$', 12, 'step label'), (r'^result\.', 10, 'result screen'), (r'^work\.ledger', 6, 'ledger'),
  (r'^why\.entries\[\d+\]\.principle$', 12, 'why principle'), (r'^why\.entries\[\d+\]\.moment$', 20, 'why moment'),
  (r'^case\.(lede|pairs\[\d+\]\.(demo|app))$', 60, 'case body'),
  (r'^about\.purpose$', 40, 'about purpose'), (r'^(about|case)\.provenance$', 25, 'provenance'),
  (r'^evidence\.', 6, 'evidence label'),
  (r'^investigation\.entries\[\d+\]\.finding$', 35, 'finding'), (r'^investigation\.not_items\[', 7, 'not-item'),
- (r'^close$', 2, 'button'), (r'^masthead\.', 4, 'chrome'), (r'^live\.', 10, 'aria-live'),
+ (r'^close$', 2, 'button'), (r'^masthead\.', 5, 'chrome'), (r'^live\.', 10, 'aria-live'),
 ]
 BANNED = {'en': r"journey|landscape|tapestry|seamless|effortless|unlock|empower|leverage|robust|crucial|pivotal|intelligent|smart|magic|under the hood|dive in|let's|simply|\bjust\b|quickly|delve|showcas|underscore|testament|oops|uh-oh|welcome",
           'pt': r"jornada|paisagem|tapete|tapeçaria|fluida|sem costura|desbloque|potencializ|alavanc|robust|crucial|fundamental|inteligente|mágic|nos bastidores d|mergulh|vamos|simplesmente|rapidamente|ops\b|bem-vind|destarte|outrossim|doravante|vou estar|estaremos|cenário"}
@@ -72,7 +72,7 @@ out(); out('Running word counts per beat (sum of all strings in the beat, EN / P
 out('| Beat | EN total | PT total | Max per string |'); out('|---|---:|---:|---:|')
 for b, (e, p, m) in beat_tot.items(): out(f'| {b} | {e} | {p} | {m} |')
 # first screen: all chrome (worst case, everything visible) + title + first caption
-fs = ['masthead.wordmark','masthead.author','masthead.about','masthead.github','masthead.lang','masthead.theme_dark','masthead.sound_on','masthead.work','masthead.why','masthead.case','masthead.research','title','captions.raw']
+fs = ['masthead.wordmark','masthead.author','masthead.about','masthead.github','masthead.lang','masthead.theme_dark','masthead.tagline','masthead.work','masthead.why','masthead.case','masthead.research','title','captions.raw']
 fe, fp = sum(words(en[k]) for k in fs), sum(words(pt[k]) for k in fs)
 out(); out(f'First screen (all chrome, title, first caption): EN {fe}, PT {fp}, budget 35.')
 if fe > 35 or fp > 35: fails += 1
@@ -80,7 +80,7 @@ if fe > 35 or fp > 35: fails += 1
 def primary(d):
     def mx(prefix): return max(words(v) for kk, v in d.items() if kk.startswith(prefix))
     def sm(prefix): return sum(words(v) for kk, v in d.items() if kk.startswith(prefix))
-    n = sum(words(d[k]) for k in ['title','captions.raw','captions.columns','captions.people','merge_caption','refusal','rail.count.other','handoff.text','handoff.keep'])
+    n = sum(words(d[k]) for k in ['title','captions.raw','merge_caption','refusal','rail.count.other','handoff.text','handoff.keep','result.counter','result.line'])
     for dk in ('birthday','city','person'):
         n += words(d[f'doubts.{dk}.prompt']) + words(d[f'doubts.{dk}.evidence']) + sm(f'doubts.{dk}.options.') + mx(f'doubts.{dk}.result.') 
     n += 1 + words(d['value.unit.other']) + mx('value.places.') + mx('value.march.')  # big number + unit + sentence

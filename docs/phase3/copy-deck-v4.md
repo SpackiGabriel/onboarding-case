@@ -68,39 +68,50 @@ Nielsen heuristics 2 and 6 (practitioner), Budiu 2014 (practitioner), Horvitz 19
 - `masthead` carries four on-demand labels (work, why, case, research). If the first screen feels crowded, `case` can move into About.
 - The WHY title "Why it felt easy" presumes the experience was easy. It is the owner's wording; it is a claim about feeling, not a measured result.
 
+## Round 2 (naive-visitor proxy runs and blind critic; proxies are not user evidence)
+
+- `refusal`: "Ignored a seventh column: no title." PT "Coluna sem título descartada." One calm caption.
+- End of run: `result.counter` "{asked} asked, {handled} handled" plus `result.line` "It asked only what it could not know." Next steps reuse masthead labels: `masthead.why` primary, `masthead.work` ("Done without asking") secondary, `handoff.keep` quiet third. `handoff.text` admits it is the first request: "First request: save {n} people?". `handoff.cancel` deleted (no dead end).
+- `value.places.{all,some}` now "{n} cities: {cities}." and "{n} cities: {cities}. {missing} have none." Variants checked: city sp/empty x March none/one/many all read correctly.
+- PT: "Continuam vazios", "Agora são {n} pessoas"; strength tags are plain ("Relato de profissionais", "Evidência mista"); `investigation.strength` is now "Evidence".
+- Work panel: every `label` is a plain sentence; `ref` holds ranges and rows; `work.ref_label` is "Where".
+- `dial_value` gives per-tick names (raw, columns, people, asked, settled), at most 2 words. `dial_aria` unchanged; no usage text anywhere.
+- `masthead.tagline` "The psychology of getting started." keeps the thesis visible.
+- Deleted to hold 120 words: `captions.columns`, `captions.people` (sand labels and `value` carry them); `captions.raw` stays. Sound label no longer counted on first screen (icon button).
+
 ## Lint report (generated)
 
 <!-- REPORT:START -->
 ```
 | Key | EN words | PT words | Budget | Status |
 |---|---:|---:|---:|---|
-| `masthead.wordmark` | 1 | 1 | 4 | ok |
-| `masthead.author` | 2 | 2 | 4 | ok |
-| `masthead.about` | 1 | 1 | 4 | ok |
-| `masthead.github` | 1 | 1 | 4 | ok |
-| `masthead.lang` | 1 | 1 | 4 | ok |
-| `masthead.theme_light` | 1 | 1 | 4 | ok |
-| `masthead.theme_dark` | 1 | 1 | 4 | ok |
-| `masthead.sound_on` | 2 | 2 | 4 | ok |
-| `masthead.sound_off` | 2 | 2 | 4 | ok |
-| `masthead.work` | 3 | 2 | 4 | ok |
-| `masthead.why` | 4 | 4 | 4 | ok |
-| `masthead.case` | 4 | 3 | 4 | ok |
-| `masthead.research` | 1 | 1 | 4 | ok |
+| `masthead.wordmark` | 1 | 1 | 5 | ok |
+| `masthead.author` | 2 | 2 | 5 | ok |
+| `masthead.about` | 1 | 1 | 5 | ok |
+| `masthead.github` | 1 | 1 | 5 | ok |
+| `masthead.lang` | 1 | 1 | 5 | ok |
+| `masthead.theme_light` | 1 | 1 | 5 | ok |
+| `masthead.theme_dark` | 1 | 1 | 5 | ok |
+| `masthead.sound_on` | 2 | 2 | 5 | ok |
+| `masthead.sound_off` | 2 | 2 | 5 | ok |
+| `masthead.work` | 3 | 3 | 5 | ok |
+| `masthead.why` | 4 | 4 | 5 | ok |
+| `masthead.case` | 4 | 3 | 5 | ok |
+| `masthead.research` | 1 | 1 | 5 | ok |
+| `masthead.tagline` | 5 | 5 | 5 | ok |
 | `close` | 1 | 1 | 2 | ok |
 | `title` | 5 | 5 | 6 | ok |
 | `dial_aria` | 5 | 5 | 6 | ok |
-| `dial_value.raw` | 2 | 3 | 6 | ok |
-| `dial_value.columns` | 2 | 2 | 6 | ok |
-| `dial_value.people` | 2 | 2 | 6 | ok |
-| `dial_value.settled` | 2 | 2 | 6 | ok |
+| `dial_value.raw` | 2 | 2 | 6 | ok |
+| `dial_value.columns` | 1 | 1 | 6 | ok |
+| `dial_value.people` | 1 | 1 | 6 | ok |
+| `dial_value.asked` | 1 | 1 | 6 | ok |
+| `dial_value.settled` | 1 | 1 | 6 | ok |
 | `captions.raw` | 3 | 3 | 8 | ok |
-| `captions.columns` | 3 | 3 | 8 | ok |
-| `captions.people` | 2 | 2 | 8 | ok |
 | `merge_caption` | 4 | 6 | 8 | ok |
-| `refusal` | 7 | 5 | 10 | ok |
+| `refusal` | 6 | 4 | 10 | ok |
 | `doubts.birthday.prompt` | 7 | 7 | 18 | ok |
-| `doubts.birthday.evidence` | 9 | 10 | 14 | ok |
+| `doubts.birthday.evidence` | 6 | 7 | 14 | ok |
 | `doubts.birthday.options.mar4` | 2 | 3 | 3 | ok |
 | `doubts.birthday.options.apr3` | 2 | 3 | 3 | ok |
 | `doubts.birthday.result.mar4` | 4 | 4 | 12 | ok |
@@ -108,18 +119,18 @@ Nielsen heuristics 2 and 6 (practitioner), Budiu 2014 (practitioner), Horvitz 19
 | `doubts.birthday.undo_name.mar4` | 4 | 6 | 6 | ok |
 | `doubts.birthday.undo_name.apr3` | 4 | 6 | 6 | ok |
 | `doubts.city.prompt` | 10 | 10 | 18 | ok |
-| `doubts.city.evidence` | 10 | 11 | 14 | ok |
+| `doubts.city.evidence` | 10 | 10 | 14 | ok |
 | `doubts.city.options.sp` | 2 | 2 | 3 | ok |
 | `doubts.city.options.empty` | 2 | 2 | 3 | ok |
-| `doubts.city.result.sp` | 5 | 4 | 12 | ok |
+| `doubts.city.result.sp` | 4 | 4 | 12 | ok |
 | `doubts.city.result.empty` | 4 | 4 | 12 | ok |
 | `doubts.city.undo_name.sp` | 5 | 5 | 6 | ok |
 | `doubts.city.undo_name.empty` | 5 | 5 | 6 | ok |
 | `doubts.person.prompt` | 7 | 7 | 18 | ok |
-| `doubts.person.evidence` | 7 | 7 | 14 | ok |
+| `doubts.person.evidence` | 4 | 4 | 14 | ok |
 | `doubts.person.options.same` | 2 | 2 | 3 | ok |
 | `doubts.person.options.two` | 2 | 2 | 3 | ok |
-| `doubts.person.result.same` | 3 | 3 | 12 | ok |
+| `doubts.person.result.same` | 3 | 4 | 12 | ok |
 | `doubts.person.result.two` | 3 | 3 | 12 | ok |
 | `doubts.person.undo_name.same` | 4 | 4 | 6 | ok |
 | `doubts.person.undo_name.two` | 4 | 4 | 6 | ok |
@@ -130,13 +141,12 @@ Nielsen heuristics 2 and 6 (practitioner), Budiu 2014 (practitioner), Horvitz 19
 | `value.unit.one` | 1 | 1 | 8 | ok |
 | `value.unit.other` | 1 | 1 | 8 | ok |
 | `value.places.all` | 3 | 3 | 8 | ok |
-| `value.places.some` | 5 | 4 | 8 | ok |
+| `value.places.some` | 6 | 6 | 8 | ok |
 | `value.march.none` | 4 | 4 | 8 | ok |
 | `value.march.one` | 5 | 5 | 8 | ok |
 | `value.march.many` | 4 | 4 | 8 | ok |
-| `handoff.text` | 6 | 5 | 20 | ok |
+| `handoff.text` | 5 | 5 | 20 | ok |
 | `handoff.keep` | 1 | 1 | 2 | ok |
-| `handoff.cancel` | 2 | 2 | 2 | ok |
 | `handoff.kept` | 4 | 4 | 12 | ok |
 | `work.title` | 5 | 6 | 6 | ok |
 | `work.ledger.checks.one` | 4 | 4 | 6 | ok |
@@ -147,18 +157,18 @@ Nielsen heuristics 2 and 6 (practitioner), Budiu 2014 (practitioner), Horvitz 19
 | `work.ledger.merged.other` | 2 | 2 | 6 | ok |
 | `work.ledger.asked.one` | 2 | 2 | 6 | ok |
 | `work.ledger.asked.other` | 2 | 2 | 6 | ok |
-| `work.steps.namedRanges.label` | 6 | 7 | 8 | ok |
-| `work.steps.matchHeader.label` | 6 | 6 | 8 | ok |
-| `work.steps.shapeEmail.label` | 4 | 5 | 8 | ok |
-| `work.steps.shapePhone.label` | 5 | 5 | 8 | ok |
-| `work.steps.validDates.label` | 6 | 6 | 8 | ok |
-| `work.steps.knownGroups.label` | 6 | 6 | 8 | ok |
-| `work.steps.rowWidth.label` | 5 | 5 | 8 | ok |
-| `work.steps.mergeExactRows.label` | 5 | 6 | 8 | ok |
-| `work.steps.validatePlan.label` | 7 | 6 | 8 | ok |
-| `work.steps_asked.askBirthday.label` | 5 | 6 | 8 | ok |
-| `work.steps_asked.askCity.label` | 6 | 6 | 8 | ok |
-| `work.steps_asked.askPerson.label` | 5 | 5 | 8 | ok |
+| `work.steps.namedRanges.label` | 10 | 10 | 12 | ok |
+| `work.steps.matchHeader.label` | 6 | 8 | 12 | ok |
+| `work.steps.shapeEmail.label` | 6 | 5 | 12 | ok |
+| `work.steps.shapePhone.label` | 7 | 5 | 12 | ok |
+| `work.steps.validDates.label` | 6 | 6 | 12 | ok |
+| `work.steps.knownGroups.label` | 7 | 7 | 12 | ok |
+| `work.steps.rowWidth.label` | 6 | 6 | 12 | ok |
+| `work.steps.mergeExactRows.label` | 6 | 7 | 12 | ok |
+| `work.steps.validatePlan.label` | 9 | 9 | 12 | ok |
+| `work.steps_asked.askBirthday.label` | 8 | 9 | 12 | ok |
+| `work.steps_asked.askCity.label` | 8 | 7 | 12 | ok |
+| `work.steps_asked.askPerson.label` | 7 | 6 | 12 | ok |
 | `work.note` | 10 | 10 | 14 | ok |
 | `why.entries[0].principle` | 10 | 12 | 12 | ok |
 | `why.entries[0].moment` | 12 | 14 | 20 | ok |
@@ -182,7 +192,7 @@ Nielsen heuristics 2 and 6 (practitioner), Budiu 2014 (practitioner), Horvitz 19
 | `case.pairs[3].demo` | 1 | 1 | 60 | ok |
 | `case.pairs[3].app` | 10 | 9 | 60 | ok |
 | `case.provenance` | 12 | 14 | 25 | ok |
-| `about.purpose` | 29 | 32 | 40 | ok |
+| `about.purpose` | 34 | 36 | 40 | ok |
 | `about.provenance` | 12 | 14 | 25 | ok |
 | `evidence.demonstration` | 1 | 1 | 6 | ok |
 | `evidence.research` | 1 | 1 | 6 | ok |
@@ -215,6 +225,8 @@ Nielsen heuristics 2 and 6 (practitioner), Budiu 2014 (practitioner), Horvitz 19
 | `live.work_closed` | 2 | 2 | 10 | ok |
 | `live.panel_open` | 2 | 2 | 10 | ok |
 | `live.panel_closed` | 1 | 1 | 10 | ok |
+| `result.counter` | 4 | 4 | 10 | ok |
+| `result.line` | 8 | 6 | 10 | ok |
 
 Placeholder parity (EN vs PT):
 ok
@@ -227,38 +239,39 @@ Em dashes in all copy: 0. Failures (budget/parity/keys): 0.
 Running word counts per beat (sum of all strings in the beat, EN / PT; budget is per string, shown as max):
 | Beat | EN total | PT total | Max per string |
 |---|---:|---:|---:|
-| chrome | 24 | 22 | 4 |
-| button | 4 | 4 | 2 |
+| chrome | 29 | 28 | 5 |
+| button | 2 | 2 | 2 |
 | title | 5 | 5 | 6 |
-| aria | 13 | 14 | 6 |
-| caption | 8 | 8 | 8 |
+| aria | 11 | 11 | 6 |
+| caption | 3 | 3 | 8 |
 | merge | 4 | 6 | 8 |
-| refusal | 7 | 5 | 10 |
+| refusal | 6 | 4 | 10 |
 | doubt prompt | 24 | 24 | 18 |
-| doubt evidence | 26 | 28 | 14 |
+| doubt evidence | 20 | 21 | 14 |
 | option | 12 | 14 | 3 |
-| result | 24 | 22 | 12 |
+| result | 23 | 23 | 12 |
 | undo name | 26 | 30 | 6 |
 | rail | 7 | 7 | 4 |
-| value | 23 | 22 | 8 |
-| handoff | 6 | 5 | 20 |
+| value | 24 | 24 | 8 |
+| handoff | 5 | 5 | 20 |
 | kept | 4 | 4 | 12 |
 | work title | 5 | 6 | 6 |
 | ledger | 20 | 20 | 6 |
-| step label | 66 | 69 | 8 |
+| step label | 86 | 85 | 12 |
 | work note | 10 | 10 | 14 |
 | why principle | 54 | 55 | 12 |
 | why moment | 80 | 88 | 20 |
 | case body | 54 | 56 | 60 |
 | provenance | 24 | 28 | 25 |
-| about purpose | 29 | 32 | 40 |
+| about purpose | 34 | 36 | 40 |
 | evidence label | 11 | 11 | 6 |
 | finding | 263 | 292 | 35 |
 | not-item | 27 | 28 | 7 |
 | aria-live | 15 | 14 | 10 |
+| result screen | 12 | 10 | 10 |
 
-First screen (all chrome, title, first caption): EN 29, PT 27, budget 35.
-Primary path total (everything met in a full run: longest result, undo name, value variants; placeholders = 1 word): EN 120, PT 120, budget 120.
+First screen (all chrome, title, first caption): EN 32, PT 31, budget 35.
+Primary path total (everything met in a full run: longest result, undo name, value variants; placeholders = 1 word): EN 119, PT 120, budget 120.
 Case panel body words (excl. provenance): EN 54, PT 56, budget 60.
 Coordinate lint (primary strings): ok
 Instruction lint: ok
