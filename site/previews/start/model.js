@@ -41,9 +41,11 @@ const PLATEAU = 0.055, RAMP = 0.085;
 const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 // weights of [columns, guess, rows, people]; the rest is the loose sand (the list as it arrived)
 export function weights(h) {
+  if (h >= STOPS.people) return [0, 0, 0, 1]; // the far end stays on the last structure
   const w = STRUCT.map(k => 1 - ss(PLATEAU, PLATEAU + RAMP, Math.abs(h - STOPS[k])));
   const s = w.reduce((a, b) => a + b, 0);
-  return s > 1 ? w.map(x => x / s) : w;
+  // left of the first structure the rest is loose sand; from the first structure on, the four always sum to 1 (no empty position)
+  return (s > 1 || h >= STOPS.columns) && s > 0 ? w.map(x => x / s) : w;
 }
 // which caption is true at h: the dominant of the four structures and the loose state
 export function dominant(h) {
@@ -53,7 +55,7 @@ export function dominant(h) {
 }
 
 // ---- geometry. R = { x0, y0, x1, y1 } grain rectangle in CSS px ----
-export const COL_N = 6, GUESS_FRAC = 0.5; // the refused seventh column is half a column wide
+export const COL_N = 6, GUESS_FRAC = 0.4; // the refused seventh column is half a column wide
 export function geom(R) {
   const rw = R.x1 - R.x0, rh = R.y1 - R.y0, colW = rw / (COL_N + GUESS_FRAC), rowH = rh / NROWS;
   const colX = Array.from({ length: COL_N }, (_, j) => R.x0 + j * colW + 1);
@@ -76,7 +78,7 @@ export function peopleX(R, merge) { // merge 0..1
 
 // ---- the three doubts ----
 export const DOUBT_ORDER = Object.freeze(['birthday', 'city', 'person']);
-export const OPTIONS = Object.freeze({ birthday: ['mar4', 'apr3'], city: ['sp', 'blank'], person: ['same', 'two'] });
+export const OPTIONS = Object.freeze({ birthday: ['mar4', 'apr3'], city: ['sp', 'empty'], person: ['same', 'two'] });
 const MARINA = [0, 4], BLANKS = [1, 2, 3];
 export const DOUBTS = Object.freeze({
   birthday: { rows: MARINA, col: G_BDAY, struct: 'columns' },
@@ -113,22 +115,21 @@ export function sharedPersonEvidence() { // the two Marina lines share phone and
 // every run: { step, cells, clean, item? }. clean = passed without asking; item names the doubt it raised.
 export function runChecks() {
   const live = LIVE_IDX, runs = [];
-  HEADERS.forEach((h, c) => runs.push({ step: 'matchHeader', cells: LETTERS[c] + '1', clean: matchHeader(h) === FIELDS[c] }));
-  runs.push({ step: 'nameFilled', cells: col(0), clean: ROWS.every(r => !!r[0]) });
-  runs.push({ step: 'emailShape', cells: col(1), clean: ROWS.every(r => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(r[1])) });
-  runs.push({ step: 'phoneShape', cells: col(2), clean: ROWS.every(r => /^\+\d{2} \d{2} [\d-]{7,}$/.test(r[2])) });
-  runs.push({ step: 'groupKnown', cells: col(5), clean: ROWS.every(r => ['Work', 'Friend', 'Family'].includes(r[5])) });
-  runs.push({ step: 'dateShape', cells: col(G_BDAY), clean: ROWS.every(r => !!dmy(r[G_BDAY])) });
+  runs.push({ step: 'namedRanges', cells: HEADERS.map((_, c) => col(c)).join(' '), clean: HEADERS.every((h, c) => matchHeader(h) === FIELDS[c]) });
+  runs.push({ step: 'matchHeader', cells: `A1:F1`, clean: HEADERS.every((h, c) => matchHeader(h) === FIELDS[c]) });
+  runs.push({ step: 'shapeEmail', cells: col(1), clean: ROWS.every(r => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(r[1])) });
+  runs.push({ step: 'shapePhone', cells: col(2), clean: ROWS.every(r => /^\+\d{2} \d{2} [\d-]{7,}$/.test(r[2])) });
+  runs.push({ step: 'validDates', cells: col(G_BDAY), clean: ROWS.every(r => { const d = dmy(r[G_BDAY]); return d && d[0] >= 1 && d[0] <= 31 && d[1] >= 1 && d[1] <= 12 || (d && d[1] > 12 && d[0] <= 12); }) });
+  runs.push({ step: 'knownGroups', cells: col(5), clean: ROWS.every(r => ['Work', 'Friend', 'Family'].includes(r[5])) });
+  runs.push({ step: 'rowWidth', cells: `A2:F${sheetRow(NROWS - 1)}`, clean: ROWS.every(r => r.length === HEADERS.length) });
   const ambiguous = live.filter(i => bothReadable(ROWS[i][G_BDAY]));
-  runs.push({ step: 'dateTwoWays', cells: ambiguous.map(i => ref(G_BDAY, i)).join(' ') || col(G_BDAY), clean: ambiguous.length === 0, item: 'birthday' });
+  runs.push({ step: 'askBirthday', cells: ambiguous.map(i => ref(G_BDAY, i)).join(' ') || col(G_BDAY), clean: ambiguous.length === 0, item: 'birthday' });
   const blank = live.filter(i => ROWS[i][G_CITY] == null);
-  runs.push({ step: 'cityBlank', cells: blank.map(i => ref(G_CITY, i)).join(' ') || col(G_CITY), clean: blank.length === 0, item: 'city' });
+  runs.push({ step: 'askCity', cells: blank.map(i => ref(G_CITY, i)).join(' ') || col(G_CITY), clean: blank.length === 0, item: 'city' });
   const byName = new Map();
   live.forEach(i => { const n = ROWS[i][0]; (byName.get(n) || byName.set(n, []).get(n)).push(i); });
-  byName.forEach((is, n) => {
-    const emails = [...new Set(is.map(i => ROWS[i][1]))];
-    runs.push({ step: 'oneEmailPerName', cells: emails.length > 1 ? emails.map(e => ref(1, is.find(i => ROWS[i][1] === e))).join(' ') : ref(1, is[0]), clean: emails.length === 1, item: emails.length > 1 ? 'person' : undefined, scope: n });
-  });
+  const twoEmails = [...byName.values()].filter(is => new Set(is.map(i => ROWS[i][1])).size > 1);
+  runs.push({ step: 'askPerson', cells: twoEmails.flatMap(is => is.map(i => ref(1, i))).join(' ') || col(1), clean: twoEmails.length === 0, item: 'person' });
   return runs;
 }
 
@@ -147,7 +148,7 @@ export function ledger() {
 }
 
 // ---- reading, computed from the sheet plus the visitor's answers (all three change the result) ----
-// answers: { birthday: 'mar4'|'apr3'|null, city: 'sp'|'blank'|null, person: 'same'|'two'|null }
+// answers: { birthday: 'mar4'|'apr3'|null, city: 'sp'|'empty'|null, person: 'same'|'two'|null }
 export function reading(answers) {
   const people = new Map(); // key -> { name, city, month }
   LIVE_IDX.forEach(i => {

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR" data-copy="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unfold · Comece pelo que já tem.</title>
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('unfold-start-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="start.css">
+<noscript><style>html,body{overflow:auto!important;height:auto!important}#sand,.marks,.draw,.dial,.caption,#raw,#flow{display:none!important}.nojs{display:table!important;margin:16px}</style></noscript>
+</head>
+<body data-view="plate">
+<div class="raw" id="raw" aria-hidden="true"></div>
+<canvas id="sand" aria-hidden="true"></canvas>
+<header class="mast">
+  <span class="mk">Unfold</span>
+  <span class="sp"></span>
+  <button type="button" id="b-work" aria-haspopup="dialog">Ver bastidores</button>
+  <button type="button" id="b-more" popovertarget="more" aria-expanded="false" aria-label="Por que foi fácil · De onde vem · Pesquisa · Sobre">&middot;&middot;&middot;</button>
+  <div id="more" popover>
+    <button type="button" id="b-why" aria-haspopup="dialog">Por que foi fácil</button>
+    <button type="button" id="b-case" aria-haspopup="dialog">De onde vem</button>
+    <button type="button" id="b-research" aria-haspopup="dialog">Pesquisa</button>
+    <button type="button" id="b-about" aria-haspopup="dialog">Sobre</button>
+    <a class="gh" href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">GitHub</a>
+    <a class="lang" href="index.html" hreflang="en" lang="en">EN</a>
+    <button type="button" id="b-theme"></button>
+  </div>
+</header>
+<main id="stage">
+  <h1 id="title" class="title">Comece pelo que já tem.</h1>
+  <div class="marks" id="marks"><ol id="m-cols"></ol><ol id="m-rows"></ol><ol id="m-ppl"></ol><ol id="m-cells"></ol></div>
+  <svg class="draw" id="draw" aria-hidden="true"><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/></svg>
+  <p class="caption" id="caption" aria-hidden="true"></p>
+  <section class="flow" id="flow" aria-live="off">
+    <ul class="rail" id="rail" aria-label="Suas respostas"></ul>
+    <fieldset class="doubt" id="doubt" hidden><legend id="doubt-q"></legend><p class="ev" id="doubt-ev"></p><div class="opts" id="opts"></div><details class="ref" id="doubt-ref"><summary></summary><p></p></details></fieldset>
+    <p class="ack" id="ack" hidden></p>
+    <section class="result" id="result" hidden aria-labelledby="res-n">
+      <p class="big"><strong class="num" id="res-n"></strong> <span id="res-u"></span></p>
+      <p class="sent" id="res-s"></p>
+      <div class="offer" id="offer"><p id="offer-t"></p><div class="row"><button type="button" id="h-keep"></button><button type="button" id="h-no"></button><button type="button" class="link" id="r-work"></button></div></div>
+    </section>
+  </section>
+  <div class="dial" id="dial">
+    <label class="dlab" for="freq" id="dlab"></label>
+    <div class="track" id="track">
+      <div class="rule"></div><div id="stops"></div><div id="ghosts"></div>
+      <div class="knob" id="knob"></div>
+      <input id="freq" type="range" min="0" max="100" step="1" value="20">
+    </div>
+  </div>
+</main>
+<div class="live sr" id="live" role="status" aria-live="polite"></div>
+<noscript><table class="nojs"><caption>Lista de contatos fictícia, como exportada.</caption><thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Telefone</th><th scope="col">Cidade</th><th scope="col">Aniversário</th><th scope="col">Grupo</th></tr></thead><tbody><tr><td>Marina Duarte</td><td>marina@studio.com</td><td>+55 11 91234-5678</td><td>São Paulo</td><td>03/04</td><td>Work</td></tr><tr><td>Caio Mendes</td><td>caio.m@mail.com</td><td>+55 11 98765-4321</td><td></td><td>25/12</td><td>Friend</td></tr><tr><td>Lia Ferraz</td><td>lia@ferraz.net</td><td>+55 11 99876-1234</td><td></td><td>14/07</td><td>Family</td></tr><tr><td>Beto Reis</td><td>beto.reis@mail.com</td><td>+55 11 97654-3210</td><td></td><td>31/01</td><td>Friend</td></tr><tr><td>Marina Duarte</td><td>marina.d@mail.com</td><td>+55 11 91234-5678</td><td>São Paulo</td><td>03/04</td><td>Friend</td></tr><tr><td>Tomás Prado</td><td>tomas@prado.io</td><td>+55 11 93456-7890</td><td>São Paulo</td><td>18/09</td><td>Work</td></tr><tr><td>Tomás Prado</td><td>tomas@prado.io</td><td>+55 11 93456-7890</td><td>São Paulo</td><td>18/09</td><td>Work</td></tr><tr><td>Iris Costa</td><td>iris.costa@mail.com</td><td>+55 41 92345-6789</td><td>Curitiba</td><td>19/11</td><td>Family</td></tr><tr><td>Otto Klein</td><td>otto@klein.de</td><td>+49 30 1234567</td><td>Berlin</td><td>22/02</td><td>Work</td></tr></tbody></table></noscript>
+<dialog id="panel" aria-labelledby="panel-h" closedby="any"><div class="pbox">
+  <header class="phead"><h1 id="panel-h"></h1><form method="dialog"><button value="close" id="panel-close"></button></form></header>
+  <div role="tablist" id="tabs" aria-label="Comece pelo que já tem."></div>
+  <div id="tp-work" role="tabpanel" aria-labelledby="tab-work" hidden></div>
+  <div id="tp-why" role="tabpanel" aria-labelledby="tab-why" hidden></div>
+  <div id="tp-case" role="tabpanel" aria-labelledby="tab-case" hidden></div>
+  <div id="tp-research" role="tabpanel" aria-labelledby="tab-research" hidden></div>
+</div></dialog>
+<dialog id="about" aria-labelledby="about-h" closedby="any"><form method="dialog" class="pbox">
+  <h1 id="about-h"></h1><p id="about-purpose"></p><p id="about-author"></p><p id="about-comp"></p><p id="about-prov"></p>
+  <div class="acts2"><a id="about-repo" href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener"></a><button value="close" id="about-close" autofocus></button></div>
+</form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
