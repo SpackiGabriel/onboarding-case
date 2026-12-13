@@ -26,7 +26,7 @@
     },
     "captions": {
       "raw": "Contacts, as exported.",
-      "columns": "{n} columns, named by the top row.",
+      "columns": "{n} columns found.",
       "people": "{n} people."
     },
     "columns": {
@@ -60,7 +60,7 @@
           "apr3": "April 3"
         },
         "result": {
-          "mar4": "Marina's birthday is March 4.",
+          "mar4": "Marina's birthday: March 4.",
           "apr3": "Marina's birthday is April 3."
         },
         "undo_name": {
@@ -70,15 +70,15 @@
       },
       "city": {
         "prompt": "Caio, Lia and Beto have no city. What goes there?",
-        "evidence": "All three numbers start +55 11, like Tomás's in São Paulo.",
+        "evidence": "Their numbers start +55 11, like Tomás's in São Paulo.",
         "ref": "D3, D4 and D5 are empty. C3, C4 and C5 start +55 11.",
         "options": {
           "sp": "São Paulo",
           "empty": "Leave empty"
         },
         "result": {
-          "sp": "Three cities set to São Paulo.",
-          "empty": "Three cities stay empty."
+          "sp": "São Paulo for all three.",
+          "empty": "All three stay empty."
         },
         "undo_name": {
           "sp": "Caio, Lia, Beto: São Paulo",
@@ -87,7 +87,7 @@
       },
       "person": {
         "prompt": "Marina Duarte has two emails. Same person?",
-        "evidence": "Both rows have the same phone and birthday.",
+        "evidence": "Same phone and birthday on both rows.",
         "ref": "B2 and B6 differ. C2 matches C6. E2 matches E6.",
         "options": {
           "same": "Same person",
@@ -103,7 +103,6 @@
         }
       }
     },
-    "overlay_note": "Kept beside the list. Nothing in it changed.",
     "rail": {
       "count": {
         "one": "{n} answer",
@@ -206,7 +205,8 @@
           "label": "Two emails, one name: asked",
           "ref": "B2, B6"
         }
-      }
+      },
+      "note": "Your answers sit beside the list. Nothing in it changed."
     },
     "why": {
       "title": "Why it felt easy",
@@ -237,7 +237,7 @@
           "id": "overrule",
           "principle": "Leave nothing pre-picked, and let every answer be undone.",
           "moment": "No option came marked. Each answer stayed in the list of answers with an undo.",
-          "source": "Dietvorst et al. 2018; McKenzie et al. 2006",
+          "source": "Dietvorst et al. 2018, McKenzie et al. 2006",
           "strength": "mixed"
         },
         {
@@ -311,7 +311,7 @@
           "kind": "research",
           "topic": "Names over addresses",
           "finding": "72 developers found defects about 19% faster with whole-word names than with letters. A spreadsheet study found named ranges slowed non-experts. Untested here.",
-          "source": "Hofmeister et al. 2017; McKeever and McDaid 2011",
+          "source": "Hofmeister et al. 2017, McKeever and McDaid 2011",
           "strength": "mixed"
         },
         {
@@ -345,7 +345,7 @@
         {
           "kind": "research",
           "topic": "Mixed initiative",
-          "finding": "When unsure of a person's goal, ask or let them refine instead of guessing. Design principles from one scheduling assistant, not an effect study.",
+          "finding": "When unsure of a person's goal, ask or let them refine. Design principles from one scheduling assistant, not an effect study.",
           "source": "Horvitz 1999",
           "strength": "practitioner"
         },
@@ -360,7 +360,7 @@
           "kind": "research",
           "topic": "Defaults read as advice",
           "finding": "A pre-set option is read as a recommendation. That is why no answer here comes pre-selected. Studies cover savings and donation, not data.",
-          "source": "McKenzie et al. 2006; Smith et al. 2013",
+          "source": "McKenzie et al. 2006, Smith et al. 2013",
           "strength": "mixed"
         },
         {
@@ -447,7 +447,7 @@
     },
     "captions": {
       "raw": "Contatos, como exportados.",
-      "columns": "{n} colunas, nomeadas pela primeira linha.",
+      "columns": "{n} colunas encontradas.",
       "people": "{n} pessoas."
     },
     "columns": {
@@ -469,20 +469,20 @@
       "berlin": "Berlim"
     },
     "merge_caption": "{name} aparece duas vezes. Linhas unidas.",
-    "refusal": "Sétima coluna recusada: não tinha título.",
+    "refusal": "Sétima coluna recusada: sem título.",
     "doubts": {
       "show_aria": "Mostrar {name} na lista",
       "birthday": {
-        "prompt": "O aniversário da Marina Duarte está como 03/04. Qual data?",
-        "evidence": "As datas do Caio (25/12) e do Beto (31/01) começam pelo dia.",
+        "prompt": "Aniversário da Marina Duarte: 03/04. Qual data?",
+        "evidence": "Em 25/12 (Caio) e 31/01 (Beto), o dia vem primeiro.",
         "ref": "E2 e E6 dizem 03/04. E3 diz 25/12, E5 diz 31/01.",
         "options": {
           "mar4": "4 de março",
           "apr3": "3 de abril"
         },
         "result": {
-          "mar4": "Aniversário da Marina: 4 de março.",
-          "apr3": "Aniversário da Marina: 3 de abril."
+          "mar4": "Marina: 4 de março.",
+          "apr3": "Marina: 3 de abril."
         },
         "undo_name": {
           "mar4": "Aniversário da Marina: 4 de março",
@@ -490,16 +490,16 @@
         }
       },
       "city": {
-        "prompt": "Caio, Lia e Beto estão sem cidade. O que entra ali?",
-        "evidence": "Os três telefones começam com +55 11, igual ao do Tomás, em São Paulo.",
+        "prompt": "Caio, Lia e Beto estão sem cidade. O que entra?",
+        "evidence": "Os três têm +55 11, como o Tomás, de São Paulo.",
         "ref": "D3, D4 e D5 estão vazias. C3, C4 e C5 começam com +55 11.",
         "options": {
           "sp": "São Paulo",
           "empty": "Deixar vazio"
         },
         "result": {
-          "sp": "Três cidades definidas como São Paulo.",
-          "empty": "Três cidades seguem vazias."
+          "sp": "Os três: São Paulo.",
+          "empty": "Os três seguem vazios."
         },
         "undo_name": {
           "sp": "Caio, Lia, Beto: São Paulo",
@@ -507,15 +507,15 @@
         }
       },
       "person": {
-        "prompt": "Marina Duarte aparece com dois e-mails. É a mesma pessoa?",
-        "evidence": "As duas linhas têm o mesmo telefone e o mesmo aniversário.",
+        "prompt": "Marina Duarte tem dois e-mails. Mesma pessoa?",
+        "evidence": "Mesmo telefone e aniversário nas duas linhas.",
         "ref": "B2 e B6 diferem. C2 é igual a C6. E2 é igual a E6.",
         "options": {
           "same": "Mesma pessoa",
           "two": "Duas pessoas"
         },
         "result": {
-          "same": "Agora são {n} pessoas.",
+          "same": "Agora: {n} pessoas.",
           "two": "Seguem {n} pessoas."
         },
         "undo_name": {
@@ -524,7 +524,6 @@
         }
       }
     },
-    "overlay_note": "Fica ao lado da lista. Nada nela mudou.",
     "rail": {
       "count": {
         "one": "{n} resposta",
@@ -627,7 +626,8 @@
           "label": "Dois e-mails, um nome: perguntado",
           "ref": "B2, B6"
         }
-      }
+      },
+      "note": "Suas respostas ficam ao lado da lista. Nada nela mudou."
     },
     "why": {
       "title": "Por que foi fácil",
@@ -658,7 +658,7 @@
           "id": "overrule",
           "principle": "Não pré-marque nada e deixe desfazer qualquer resposta.",
           "moment": "Nenhuma opção veio marcada. Cada resposta ficou na lista de respostas, com desfazer.",
-          "source": "Dietvorst et al. 2018; McKenzie et al. 2006",
+          "source": "Dietvorst et al. 2018, McKenzie et al. 2006",
           "strength": "mixed"
         },
         {
@@ -730,9 +730,9 @@
       "entries": [
         {
           "kind": "research",
-          "topic": "Nomes em vez de endereços",
+          "topic": "Nomes para as coisas",
           "finding": "72 programadores acharam defeitos cerca de 19% mais rápido com nomes de palavras inteiras do que com letras. Um estudo com planilhas viu intervalos nomeados atrasarem não especialistas. Não testado aqui.",
-          "source": "Hofmeister et al. 2017; McKeever e McDaid 2011",
+          "source": "Hofmeister et al. 2017, McKeever e McDaid 2011",
           "strength": "mixed"
         },
         {
@@ -766,7 +766,7 @@
         {
           "kind": "research",
           "topic": "Iniciativa mista",
-          "finding": "Sem certeza do objetivo da pessoa, pergunte ou deixe que ela ajuste, em vez de adivinhar. Princípios de projeto de um assistente de agenda, não um estudo de efeito.",
+          "finding": "Sem certeza do objetivo da pessoa, pergunte ou deixe que ela ajuste. Princípios de projeto de um assistente de agenda, sem estudo de efeito.",
           "source": "Horvitz 1999",
           "strength": "practitioner"
         },
@@ -781,7 +781,7 @@
           "kind": "research",
           "topic": "Padrão lido como conselho",
           "finding": "Uma opção pré-definida é lida como recomendação. Por isso nenhuma resposta aqui vem pré-marcada. Os estudos tratam de poupança e doação, não de dados.",
-          "source": "McKenzie et al. 2006; Smith et al. 2013",
+          "source": "McKenzie et al. 2006, Smith et al. 2013",
           "strength": "mixed"
         },
         {
@@ -801,7 +801,7 @@
         {
           "kind": "research",
           "topic": "Tutoriais",
-          "finding": "Em quatro apps simples de iPhone, com 70 pessoas, quem viu o tutorial não acertou mais do que quem pulou e achou o app um pouco mais difícil. Amostra pequena, sem revisão por pares.",
+          "finding": "Em quatro apps simples de iPhone, com 70 pessoas, quem viu o tutorial acertou tanto quanto quem pulou e achou o app um pouco mais difícil. Amostra pequena, sem revisão por pares.",
           "source": "NN/g 2020, tutoriais móveis",
           "strength": "mixed"
         },

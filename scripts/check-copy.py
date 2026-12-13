@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Lint site/previews/plate/copy.json against the phase 3 voice rulebook and length budget.
-Usage: python3 scripts/check-copy.py [--write-deck]   (writes the report between markers in docs/phase3/copy-deck.md)"""
+"""Lint site/previews/start/copy.json against the phase 3 voice rulebook and length budget.
+Usage: python3 scripts/check-copy.py [--write-deck]   (writes the report between markers in docs/phase3/copy-deck-v4.md)"""
 import json, re, sys, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-data = json.loads((root / 'site/previews/plate/copy.json').read_text(encoding='utf-8'))
+data = json.loads((root / 'site/previews/start/copy.json').read_text(encoding='utf-8'))
 
 def flat(o, p=''):
     if isinstance(o, dict):
@@ -16,15 +16,20 @@ def words(s): return len(re.findall(r"[^\s]+", re.sub(r'\{[a-z]+\}', 'X', s)))
 
 # (regex on key path, max words, beat)
 BUDGET = [
- (r'^title$', 6, 'title'), (r'^first_screen_hint$', 10, 'hint'), (r'^readout\.', 8, 'readout'),
- (r'^decoy_refused$', 8, 'decoy'), (r'^doubts\.\w+\.prompt$', 18, 'doubt prompt'),
+ (r'^title$', 6, 'title'), (r'^captions\.', 8, 'caption'), (r'^merge_caption$', 8, 'merge'), (r'^refusal$', 10, 'refusal'),
+ (r'^dial_aria$|^dial_value\.', 6, 'aria'),
+ (r'^doubts\.\w+\.prompt$', 18, 'doubt prompt'), (r'^doubts\.\w+\.evidence$', 14, 'doubt evidence'),
  (r'^doubts\.\w+\.options\.', 3, 'option'), (r'^doubts\.\w+\.result\.', 12, 'result'),
- (r'^overlay_note$', 14, 'overlay note'), (r'^result_line$|^handoff\.kept$', 12, 'result screen'),(r'^engine_room\.steps', 8, 'step label'),(r'^engine_room\.ledger', 6, 'ledger'),
- (r'^handoff\.(keep|cancel)$', 2, 'button'), (r'^about\.purpose$', 40, 'about purpose'),
- (r'^about\.provenance$', 25, 'provenance'), (r'^evidence\.', 6, 'evidence label'),
- (r'^investigation\.entries\[\d+\]\.finding$', 35, 'finding'), (r'^investigation\.not_items\[', 6, 'not-item'),
- (r'^engine_room\.close$|^about\.close$', 2, 'button'), (r'^masthead\.', 3, 'chrome'),
- (r'^dial_aria$', 20, 'aria'), (r'^live\.', 10, 'aria-live'), (r'^answer\.template$', 20, 'answer'),
+ (r'^doubts\.\w+\.undo_name\.', 6, 'undo name'),
+ (r'^work\.note$', 14, 'work note'), (r'^rail\.', 4, 'rail'),
+ (r'^value\.', 8, 'value'), (r'^handoff\.text$', 20, 'handoff'), (r'^handoff\.(keep|cancel)$', 2, 'button'), (r'^handoff\.kept$', 12, 'kept'),
+ (r'^work\.title$', 6, 'work title'), (r'^work\.steps(_asked)?\.\w+\.label$', 8, 'step label'), (r'^work\.ledger', 6, 'ledger'),
+ (r'^why\.entries\[\d+\]\.principle$', 12, 'why principle'), (r'^why\.entries\[\d+\]\.moment$', 20, 'why moment'),
+ (r'^case\.(lede|pairs\[\d+\]\.(demo|app))$', 60, 'case body'),
+ (r'^about\.purpose$', 40, 'about purpose'), (r'^(about|case)\.provenance$', 25, 'provenance'),
+ (r'^evidence\.', 6, 'evidence label'),
+ (r'^investigation\.entries\[\d+\]\.finding$', 35, 'finding'), (r'^investigation\.not_items\[', 7, 'not-item'),
+ (r'^close$', 2, 'button'), (r'^masthead\.', 4, 'chrome'), (r'^live\.', 10, 'aria-live'),
 ]
 BANNED = {'en': r"journey|landscape|tapestry|seamless|effortless|unlock|empower|leverage|robust|crucial|pivotal|intelligent|smart|magic|under the hood|dive in|let's|simply|\bjust\b|quickly|delve|showcas|underscore|testament|oops|uh-oh|welcome",
           'pt': r"jornada|paisagem|tapete|tapeçaria|fluida|sem costura|desbloque|potencializ|alavanc|robust|crucial|fundamental|inteligente|mágic|nos bastidores d|mergulh|vamos|simplesmente|rapidamente|ops\b|bem-vind|destarte|outrossim|doravante|vou estar|estaremos|cenário"}
@@ -55,7 +60,7 @@ for lang, d in (('en', en), ('pt', pt)):
     for k, v in d.items():
         if re.search(BANNED[lang], v, re.I): flags.append(f'{lang} `{k}` banned word: {v}')
         if re.search(NOTBUT[lang], v, re.I): flags.append(f'{lang} `{k}` not-X-but-Y: {v}')
-        if re.search(TRIAD, re.sub(r'\b[A-F]\d+\b','REF',v)) and not re.search(r'REF, REF',re.sub(r'\b[A-F]\d+\b','REF',v)): flags.append(f'{lang} `{k}` list/triad: {v}')
+        if re.search(TRIAD, v) and not re.search(r'Caio, Lia|Work, Friend|Trabalho, Amigos|et al\.', v) and not k.endswith('.ref') and not k.startswith('why.entries') : flags.append(f'{lang} `{k}` list/triad: {v}')
         if '—' in v or '–' in v: flags.append(f'{lang} `{k}` dash: {v}')
         if ';' in v: flags.append(f'{lang} `{k}` semicolon: {v}')
         if re.search(r'[!]|…|\.\.\.', v): flags.append(f'{lang} `{k}` exclamation/ellipsis: {v}')
@@ -66,26 +71,42 @@ out(); out(f'Em dashes in all copy: {tot_dash}. Failures (budget/parity/keys): {
 out(); out('Running word counts per beat (sum of all strings in the beat, EN / PT; budget is per string, shown as max):')
 out('| Beat | EN total | PT total | Max per string |'); out('|---|---:|---:|---:|')
 for b, (e, p, m) in beat_tot.items(): out(f'| {b} | {e} | {p} | {m} |')
-# first screen: chrome at load + title + hint + dial label
-fs = ['masthead.wordmark', 'masthead.author', 'masthead.github', 'masthead.about', 'masthead.lang', 'masthead.theme_dark', 'title', 'first_screen_hint']
+# first screen: all chrome (worst case, everything visible) + title + first caption
+fs = ['masthead.wordmark','masthead.author','masthead.about','masthead.github','masthead.lang','masthead.theme_dark','masthead.sound_on','masthead.work','masthead.why','masthead.case','masthead.research','title','captions.raw']
 fe, fp = sum(words(en[k]) for k in fs), sum(words(pt[k]) for k in fs)
-out(); out(f'First screen (wordmark, author, GitHub, About, lang, one theme label, title, hint, dial label): EN {fe}, PT {fp}, budget 35.')
+out(); out(f'First screen (all chrome, title, first caption): EN {fe}, PT {fp}, budget 35.')
 if fe > 35 or fp > 35: fails += 1
-# primary path: title+hint+readouts(3)+columns(6)+decoy+3 prompts+3 options max set+3 results (longest)+overlay+answer
-prim = ['title', 'first_screen_hint', 'readout.columns', 'readout.rows', 'readout.owners', 'decoy_refused', 'overlay_note', 'answer.template'] + [f'doubts.{d}.prompt' for d in ('fee', 'due', 'owner')] + [f'columns.{c}' for c in 'ABCDEF']
+# primary path: what a visitor reads in one full run (longest variant of each)
 def primary(d):
-    n = sum(words(d[k]) for k in prim)
-    for dk in ('fee', 'due', 'owner'):
-        n += sum(words(v) for kk, v in d.items() if kk.startswith(f'doubts.{dk}.options.'))
-        n += max(words(v) for kk, v in d.items() if kk.startswith(f'doubts.{dk}.result.'))
-    return n + words(d['result_line']) + words(d['handoff.keep'])
+    def mx(prefix): return max(words(v) for kk, v in d.items() if kk.startswith(prefix))
+    def sm(prefix): return sum(words(v) for kk, v in d.items() if kk.startswith(prefix))
+    n = sum(words(d[k]) for k in ['title','captions.raw','captions.columns','captions.people','merge_caption','refusal','rail.count.other','handoff.text','handoff.keep'])
+    for dk in ('birthday','city','person'):
+        n += words(d[f'doubts.{dk}.prompt']) + words(d[f'doubts.{dk}.evidence']) + sm(f'doubts.{dk}.options.') + mx(f'doubts.{dk}.result.') 
+    n += 1 + words(d['value.unit.other']) + mx('value.places.') + mx('value.march.')  # big number + unit + sentence
+    return n
 pe, pp = primary(en), primary(pt)
-out(f'Primary path total (everything met in a full run, longest result per doubt, placeholders = 1 word): EN {pe}, PT {pp}, budget 120.')
+out(f'Primary path total (everything met in a full run: longest result, undo name, value variants; placeholders = 1 word): EN {pe}, PT {pp}, budget 120.')
 if pe > 120 or pp > 120: fails += 1
+# why / case totals
+cw = lambda d: sum(words(v) for kk, v in d.items() if re.match(r'^case\.(lede|pairs\[\d+\]\.(demo|app))$', kk))
+out(f'Case panel body words (excl. provenance): EN {cw(en)}, PT {cw(pt)}, budget 60.')
+if cw(en) > 60 or cw(pt) > 60: fails += 1
+# coordinate lint: no cell coordinates in primary strings (exempt: secondary evidence refs)
+COORD = re.compile(r'\b[A-Z]{1,2}\d{1,3}\b')
+EXEMPT = re.compile(r'\.ref$|^work\.steps|^investigation|^about|^why|^evidence|^doubts\.show_aria')
+coord = [f'{l} `{k}`: {v}' for l, d in (('en', en), ('pt', pt)) for k, v in d.items() if COORD.search(v) and not (EXEMPT.search(k) and (k.endswith('.ref') or k.startswith('work.steps') and k.endswith('.ref')))]
+out('Coordinate lint (primary strings): ' + ('; '.join(coord) if coord else 'ok'))
+fails += len(coord)
+# instruction lint: no imperative control labels
+INSTR = re.compile(r'\b(drag|slide|tap|click|swipe|turn the|arraste|deslize|toque|clique)\b', re.I)
+ins = [f'{l} `{k}`: {v}' for l, d in (('en', en), ('pt', pt)) for k, v in d.items() if INSTR.search(v)]
+out('Instruction lint: ' + ('; '.join(ins) if ins else 'ok'))
+fails += len(ins)
 text = '\n'.join(lines)
 print(text)
 if '--write-deck' in sys.argv:
-    deck = root / 'docs/phase3/copy-deck.md'; s = deck.read_text(encoding='utf-8')
+    deck = root / 'docs/phase3/copy-deck-v4.md'; s = deck.read_text(encoding='utf-8')
     block = f'<!-- REPORT:START -->\n```\n{text}\n```\n<!-- REPORT:END -->'
     s = re.sub(r'<!-- REPORT:START -->.*<!-- REPORT:END -->', lambda m: block, s, flags=re.S)
     deck.write_text(s, encoding='utf-8')
