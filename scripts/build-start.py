@@ -36,7 +36,7 @@ TEMPLATE = r'''<!doctype html>
 <main id="stage">
   <h1 id="title" class="sr">{{title}}</h1>
   <div class="marks" id="marks"><ol id="m-cols"></ol><ol id="m-rows"></ol><ol id="m-ppl"></ol><ol id="m-cells"></ol><ol id="m-guess"></ol></div>
-  <svg class="draw" id="draw" aria-hidden="true"><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/><rect id="ring" class="ring" hidden/><path id="leader" class="leader" hidden/></svg>
+  <svg class="draw" id="draw" aria-hidden="true"><g id="sheet-grid" class="sheet-grid"><path id="grid-columns" pathLength="1"/><path id="grid-rows" pathLength="1"/></g><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/><rect id="ring" class="ring" hidden/><path id="leader" class="leader" hidden/></svg>
   <ul class="rail" id="rail" aria-label="{{rail_aria}}"></ul>
   <p class="raw-cap" id="rawcap" hidden></p>
   <fieldset class="doubt over" id="doubt" hidden><legend id="doubt-q"></legend><p class="ev" id="doubt-ev"></p><div class="opts" id="opts"></div><details class="ref" id="doubt-ref"><summary></summary><p></p></details></fieldset>
@@ -60,6 +60,7 @@ TEMPLATE = r'''<!doctype html>
 <header class="mast">
   <span class="brand"><span class="mk">{{wordmark}}</span><span class="tagl" id="tagline">{{tagline}}</span></span>
   <span class="sp"></span>
+  <button type="button" id="b-motion" aria-label="{{motion_pause}}" title="{{motion_pause}}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="pause-icon" d="M9 5v14M15 5v14"/><path class="play-icon" d="M9 5l10 7-10 7Z"/></svg></button>
   <button type="button" id="b-more" popovertarget="more" aria-expanded="false" aria-label="{{more}}">&middot;&middot;&middot;</button>
   <div id="more" popover>
     <button type="button" id="b-work" aria-haspopup="dialog">{{work}}</button>
@@ -96,5 +97,5 @@ for lang, name, other in (('en', 'index.html', 'pt.html'), ('pt', 'pt.html', 'in
            .replace('{{other}}', other).replace('{{other_lang}}', 'pt-BR' if lang == 'en' else 'en').replace('{{lang_label}}', e(m['lang']))
            .replace('{{wordmark}}', e(m['wordmark'])).replace('{{title}}', e(c['title'])).replace('{{tagline}}', e(m['tagline'])).replace('{{skip}}', e(c['skip_link'])).replace('{{work}}', e(m['work'])).replace('{{why}}', e(m['why']))
            .replace('{{case}}', e(m['case'])).replace('{{research}}', e(m['research'])).replace('{{about}}', e(m['about'])).replace('{{github}}', e(m['github']))
-           .replace('{{more}}', e(' · '.join([m['why'], m['case'], m['research'], m['about']]))).replace('{{rail_aria}}', e(c['rail']['list_aria'])).replace('{{table}}', table(c)))
+           .replace('{{motion_pause}}', e(m['motion_pause'])).replace('{{more}}', e(' · '.join([m['why'], m['case'], m['research'], m['about']]))).replace('{{rail_aria}}', e(c['rail']['list_aria'])).replace('{{table}}', table(c)))
     (d / name).write_text(out, encoding='utf-8'); print('wrote', name, len(out))

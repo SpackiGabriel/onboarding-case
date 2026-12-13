@@ -20,7 +20,7 @@
 <main id="stage">
   <h1 id="title" class="sr">Comece pelo que já tem.</h1>
   <div class="marks" id="marks"><ol id="m-cols"></ol><ol id="m-rows"></ol><ol id="m-ppl"></ol><ol id="m-cells"></ol><ol id="m-guess"></ol></div>
-  <svg class="draw" id="draw" aria-hidden="true"><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/><rect id="ring" class="ring" hidden/><path id="leader" class="leader" hidden/></svg>
+  <svg class="draw" id="draw" aria-hidden="true"><g id="sheet-grid" class="sheet-grid"><path id="grid-columns" pathLength="1"/><path id="grid-rows" pathLength="1"/></g><line id="g-line" class="gdash"/><g id="g-x" class="gx"><line/><line/></g><line id="strike" class="strike"/><rect id="ring" class="ring" hidden/><path id="leader" class="leader" hidden/></svg>
   <ul class="rail" id="rail" aria-label="Suas respostas"></ul>
   <p class="raw-cap" id="rawcap" hidden></p>
   <fieldset class="doubt over" id="doubt" hidden><legend id="doubt-q"></legend><p class="ev" id="doubt-ev"></p><div class="opts" id="opts"></div><details class="ref" id="doubt-ref"><summary></summary><p></p></details></fieldset>
@@ -44,6 +44,7 @@
 <header class="mast">
   <span class="brand"><span class="mk">Unfold</span><span class="tagl" id="tagline">A psicologia do primeiro uso.</span></span>
   <span class="sp"></span>
+  <button type="button" id="b-motion" aria-label="Pausar movimento" title="Pausar movimento"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="pause-icon" d="M9 5v14M15 5v14"/><path class="play-icon" d="M9 5l10 7-10 7Z"/></svg></button>
   <button type="button" id="b-more" popovertarget="more" aria-expanded="false" aria-label="Por que foi fácil · De onde vem · Pesquisa · Sobre">&middot;&middot;&middot;</button>
   <div id="more" popover>
     <button type="button" id="b-work" aria-haspopup="dialog">Bastidores</button>

@@ -1,5 +1,6 @@
 // Unfold, phase 4 round 2: "Start with what you have". The sand is the page.
-// The plate is a pure function of (handle position, answers). The page tunes the handle itself (autopilot);
+// The equilibrium is a pure function of (handle position, answers); the visual wake is independent.
+// The page tunes the handle itself (autopilot);
 // any input on the handle takes over within one frame. Reaching the result needs three answers, nothing else.
 // All visible strings come from copy.json. All numbers on screen are computed in model.js.
 import {
@@ -7,6 +8,7 @@ import {
   weights, dominant, geom, peopleX, ledger, reading, sheetRow
 } from './model.js';
 import { createPlateSafe, makeParams, stateOf } from './plate.js';
+import { createWake } from './motion.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -30,11 +32,12 @@ const GROUP = { Work: 'work', Friend: 'friend', Family: 'family' };
 const rmQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 const coarse = matchMedia('(pointer: coarse)');
-let reduced = rmQuery.matches;
+let paused = false, reduced = rmQuery.matches;
 const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches);
 const GRAINS = (coarse.matches || innerWidth < 700) ? 22000 : 40000;
 let { sim, canvas } = createPlateSafe($('#sand'), { count: GRAINS });
 const params = makeParams();
+const wake = createWake();
 const MAST = 48, DIAL = 96;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const ease = u => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
@@ -44,7 +47,7 @@ const S = {
   h: STOPS.raw, answers: { birthday: null, city: null, person: null },
   merge: 0, qReady: false, ack: '', handoff: 'offer', railOpen: false,
   auto: null, script: null, userMoved: false, userTook: 0, firstQuestionMs: null, readyMs: null,
-  trail: [], draws: 0, lastDraw: 0, titleN: 0, titleBg: 0, pointerSeen: false
+  motionAt: performance.now(), trail: [], draws: 0, lastDraw: 0, titleN: 0, titleBg: 0, pointerSeen: false
 };
 const openQ = () => DOUBT_ORDER.find(k => !S.answers[k]) || null;
 let L = null, G = null, narrow = false, vlab = false, anchor = null;
@@ -52,6 +55,7 @@ const els = {
   rail: $('#rail'), doubt: $('#doubt'), q: $('#doubt-q'), ev: $('#doubt-ev'), opts: $('#opts'), ref: $('#doubt-ref'), ack: $('#ack'), result: $('#result'), rawcap: $('#rawcap'),
   dial: $('#dial'), track: $('#track'), knob: $('#knob'), freq: $('#freq'), ticks: $('#ticks'), raw: $('#raw'), tagline: $('#tagline'),
   mCols: $('#m-cols'), mRows: $('#m-rows'), mPpl: $('#m-ppl'), mCells: $('#m-cells'), mGuess: $('#m-guess'),
+  gridCols: $('#grid-columns'), gridRows: $('#grid-rows'),
   gLine: $('#g-line'), gX: $('#g-x'), strike: $('#strike'), ring: $('#ring'), leader: $('#leader'), live: $('#live')
 };
 const say = m => { els.live.textContent = ''; requestAnimationFrame(() => { els.live.textContent = m; }); };
@@ -77,7 +81,7 @@ function applyCopy() {
   PERSON_LINES.forEach((p, k) => { if (MARINA_LINES.includes(k)) { const li = mk(els.mPpl, ROWS[p.rows[0]][1]); li.className = 'em'; li.dataset.k = k; } });
   [0, 4].forEach(i => { const li = document.createElement('li'); li.dataset.i = i; li.innerHTML = '<span class="n"></span><span class="v"></span>'; els.mCells.append(li); });
   mk(els.mGuess, t('refusal'));
-  buildRaw(); themeLabel();
+  buildRaw(); themeLabel(); motionLabel();
   $('#stops').textContent = ''; $('#ghosts').textContent = ''; els.ticks.textContent = '';
   for (const [k, stop, key] of TICKS) {
     const a = document.createElement('i'); a.className = 'stop'; a.style.setProperty('--v', stop); $('#stops').append(a);
@@ -86,6 +90,12 @@ function applyCopy() {
     b.addEventListener('pointerdown', () => { cancelAuto(); S.userMoved = true; });
     b.addEventListener('click', () => userSet(k === 'raw' ? STOPS.raw : STOPS[k])); els.ticks.append(b);
   }
+}
+function motionLabel() {
+  const b = $('#b-motion'); b.hidden = rmQuery.matches;
+  const label = t(paused ? 'masthead.motion_resume' : 'masthead.motion_pause');
+  b.setAttribute('aria-label', label); b.title = label;
+  document.body.dataset.motion = paused ? 'paused' : 'playing';
 }
 function themeLabel() { $('#b-theme').textContent = isDark() ? t('masthead.theme_light') : t('masthead.theme_dark'); }
 
@@ -131,6 +141,11 @@ function placeStatic() {
   const gx = (G.guessX + R.x1) / 2, gy = R.y0 + (R.y1 - R.y0) * 0.14, s = Math.min(10, (R.x1 - G.guessX) / 2 - 2), [a, b] = els.gX.children;
   a.setAttribute('x1', gx - s); a.setAttribute('y1', gy - s); a.setAttribute('x2', gx + s); a.setAttribute('y2', gy + s); b.setAttribute('x1', gx - s); b.setAttribute('y1', gy + s); b.setAttribute('x2', gx + s); b.setAttribute('y2', gy - s);
   ys($('li', els.mGuess), gx, gy + s + 8);
+  // Hairline traces are derived from the same sheet geometry as the particles.
+  // They provide continuity when sand changes from columns to rows, not extra UI.
+  const colEdges = [...G.colX, L.haze ? G.guessX : R.x1];
+  els.gridCols.setAttribute('d', colEdges.map(x => `M${x},${R.y0}V${R.y1}`).join(' '));
+  els.gridRows.setAttribute('d', [R.y0, ...G.rowY].map(y => `M${R.x0},${y}H${L.haze ? G.guessX : R.x1}`).join(' '));
   const sy = G.rowY[DUP_IDX[0]]; els.strike.setAttribute('x1', R.x0); els.strike.setAttribute('x2', R.x1); els.strike.setAttribute('y1', sy); els.strike.setAttribute('y2', sy);
   placeRaw(); renderKnob(); placeOver();
 }
@@ -192,12 +207,12 @@ function updateMasks() {
   if (!els.rawcap.hidden) add(els.rawcap.getBoundingClientRect(), 10);
   add(els.dial.getBoundingClientRect(), 4);
   const base = out.slice();
-  for (const sp of $$('span.hl', els.raw)) { const r = sp.getBoundingClientRect(); if (out.length < 12) out.push([r.left - 3, r.top - 3, r.right + 3, r.bottom + 3]); }
+  // Raw evidence is a subdued layer beneath the sand; it never cuts holes in the title.
   params.masks = out;
   S.maskRects = out;
   const over = ['doubt', 'ack', 'result'].map(k => vis(els[k])).filter(Boolean).map(r => [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6]);
   for (const li of $$('.marks li')) { const r = li.getBoundingClientRect(); li.classList.toggle('cl', over.some(m => r.left < m[2] && r.right > m[0] && r.top < m[3] && r.bottom > m[1])); }
-  for (const [sp, l, t0, r, b] of S.rawRects || []) sp.classList.toggle('cl', sp.classList.contains('hl') ? over.some(m => l < m[2] && r > m[0] && t0 < m[3] && b > m[1]) : base.some((m, i) => i > 0 && l < m[2] && r > m[0] && t0 < m[3] && b > m[1]));
+  for (const [sp, l, t0, r, b] of S.rawRects || []) sp.classList.toggle('cl', base.some((m, i) => i > 0 && l < m[2] && r > m[0] && t0 < m[3] && b > m[1]));
 }
 
 // ---------- handle ----------
@@ -205,7 +220,7 @@ function renderKnob() { const tw = els.track.clientWidth, x = 30 + S.h * (tw - 6
 function syncRange() { const v = Math.round(S.h * 100); if (+els.freq.value !== v && (document.activeElement !== els.freq || S.auto)) els.freq.value = v; }
 function cancelAuto() { if (S.auto || S.script) { S.auto = null; S.script = null; S.userTook++; settleReady(); } }
 function settleReady() { if (!S.qReady) { S.qReady = true; S.ack = ''; renderFlow(); } }
-function userSet(h) { cancelAuto(); S.userMoved = true; S.h = clamp(h, 0, 1); S.inputAt = performance.now(); renderFrame(performance.now()); }
+function userSet(h) { cancelAuto(); S.userMoved = true; S.h = clamp(h, 0, 1); S.inputAt = S.motionAt = performance.now(); renderFrame(performance.now()); }
 els.track.addEventListener('pointerdown', () => { cancelAuto(); S.userMoved = true; }, true);
 els.freq.addEventListener('keydown', () => { cancelAuto(); S.userMoved = true; }, true);
 els.freq.addEventListener('input', () => userSet(+els.freq.value / 100));
@@ -239,9 +254,12 @@ addEventListener('keydown', e => {
 });
 
 // ---------- the sand answers the hand from the first frame (decorative, never required) ----------
-canvas.addEventListener('pointerdown', e => { skip(); pushTrail(e); });
-canvas.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && e.buttons === 0) return; pushTrail(e); });
-function pushTrail(e) { if (reduced) return; S.trail.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (S.trail.length > 8) S.trail.shift(); requestDraw(); }
+function bindCanvas() {
+  canvas.addEventListener('pointerdown', e => { skip(); pushTrail(e); });
+  canvas.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && e.buttons === 0) return; pushTrail(e); });
+}
+bindCanvas();
+function pushTrail(e) { if (reduced) return; S.motionAt = performance.now(); S.trail.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (S.trail.length > 8) S.trail.shift(); requestDraw(); }
 function trailParams(now) { S.trail = S.trail.filter(p => now - p.t < 1000); return S.trail.map(p => [p.x, p.y, Math.pow(1 - (now - p.t) / 1000, 1.5)]); }
 
 // ---------- the title, written in sand: glyph pixels become grain targets at the raw handle position ----------
@@ -250,7 +268,7 @@ async function buildTitle() {
   try { await document.fonts.load('700 120px "Big Shoulders"'); } catch {}
   const R = L.T, W = L.W, H = L.H, key = [W, H, R.x0, R.y0, R.x1, R.y1, LANG].join();
   if (key === titleKey) return; titleKey = key;
-  const words = t('title').split(' '), boxW = (R.x1 - R.x0) * (L.wide ? 0.94 : 1), lowTop = L.wide ? R.y0 + (R.y1 - R.y0) * 0.64 : H - DIAL - 6 - (H < 700 ? 200 : 236) - 14, boxH = Math.min((R.y1 - R.y0) * 0.6, lowTop - R.y0 - 6);
+  const words = t('title').split(' '), boxW = (R.x1 - R.x0) * (L.wide ? 0.94 : 1), lowTop = L.wide ? R.y0 + (R.y1 - R.y0) * 0.64 : H - DIAL - 6 - (H < 700 ? (W <= 360 ? 252 : 226) : 236) - 14, boxH = Math.min((R.y1 - R.y0) * 0.6, lowTop - R.y0 - 6);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d', { willReadFrequently: true });
   const split = n => { const per = Math.ceil(words.length / n), out = []; for (let i = 0; i < words.length; i += per) out.push(words.slice(i, i + per).join(' ')); return out; };
   let best = null;
@@ -265,7 +283,7 @@ async function buildTitle() {
   best.lines.forEach((l, i) => ctx.fillText(l, (R.x0 + R.x1) / 2, top + i * lh));
   const d = ctx.getImageData(0, 0, W, H).data, pts = []; let area = 0;
   for (let i = 3; i < d.length; i += 4) if (d[i] > 128) area++;
-  const target = Math.min(sim.count * 0.78, 34000), st = Math.max(1.5, Math.sqrt(area / target));
+  const target = Math.min(sim.count * 0.88, 34000), st = Math.max(L.W <= 620 ? 1.15 : 1.5, Math.sqrt(area / target));
   for (let y = 0; y < H; y += st) for (let x = 0; x < W; x += st) { const jx = Math.min(W - 1, Math.floor(x + (((x * 7 + y * 13) % 5) - 2) * 0.3)), jy = Math.floor(y); if (d[(jy * W + jx) * 4 + 3] > 128) pts.push(x, y); }
   sim.setTitle(new Float32Array(pts)); S.titleN = pts.length / 2; requestDraw();
 }
@@ -322,12 +340,18 @@ function renderRail() {
 }
 function targetFor() { const k = openQ(); return k ? STOPS[DOUBTS[k].struct] : STOPS.people; }
 function answer(k, v) {
+  S.motionAt = performance.now();
   S.answers[k] = v; S.focusNext = true; S.lastAnnounced = null;
   const r = reading(S.answers);
   S.ack = t('doubts.' + k + '.result.' + v, { n: r.people }); S.lastAnnounced = null; renderFlow(); 
-  glide(targetFor(), S.h < STOPS.columns - 0.05 ? 700 : 480);
+  // The visitor may already answer the next question; the scene unfolds independently.
+  // On the first transition show the column reading before moving to the rows.
+  if (k === 'birthday' && !reduced && S.h < STOPS.columns - 0.05 && !S.userMoved)
+    glide(STOPS.columns, 560, () => glide(targetFor(), 540));
+  else glide(targetFor(), 540);
 }
 function undo(k) {
+  S.motionAt = performance.now();
   S.answers[k] = null; S.focusNext = true; S.lastAnnounced = null; S.handoff = 'offer';
   S.ack = t('live.undone'); S.lastAnnounced = null; renderFlow();
   glide(targetFor(), 480);
@@ -345,8 +369,14 @@ function hotRects(k, w) {
 }
 function syncParams(now) {
   const w = weights(S.h), k = S.qReady && !dlgOpen() ? openQ() : null;
+  const age = Math.max(0, now - S.motionAt);
+  // Unresolved questions stay alive; after the result, the ambient motion decays.
+  // The visible pause control and reduced-motion preference can snap at any time.
+  const pulse = reduced ? 0 : k ? 0.72 + 0.28 * (1 - smooth(900, 3100, age)) : 1 - smooth(1900, 4100, age);
+  const motion = wake.sample(w, now, reduced);
+  Object.assign(params, motion, { pulse });
   Object.assign(params, {
-    res: [L.W, L.H], dpr: Math.min(devicePixelRatio || 1, 2) * (L.W < 700 ? 1.1 : 1.15), time: reduced ? 0 : now / 1000, jit: reduced ? 0 : 1, w,
+    res: [L.W, L.H], dpr: Math.min(devicePixelRatio || 1, 2) * (L.W < 700 ? 1.1 : 1.15), time: reduced ? 0 : now / 1000, jit: pulse, w,
     rect: [L.R.x0, L.R.y0, L.R.x1, L.R.y1], colX: G.colX, guessX: G.guessX, rowY: LIVE_IDX.map(i => G.rowY[i]), pplX: pplX(),
     hot: hotRects(k, w), hotAmp: k ? 1 : 0, quiet: k && w[3] < 0.5 ? 0.62 : 1, dark: isDark(), trail: trailParams(now), haze: L.haze, titleBg: S.titleBg
   });
@@ -359,21 +389,29 @@ const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u
 function frameDom(w) {
   const k = S.qReady && !dlgOpen() ? openQ() : null, d = dominant(S.h);
   const o = [smooth(0.2, 0.7, w[0]), smooth(0.3, 0.8, w[1]), smooth(0.3, 0.8, w[2]), 1 - smooth(0.2, 0.8, w[3])].map(v => v.toFixed(2));
-  const key = [o.join(), k, d, w[3] > 0.5, S.merge.toFixed(2), S.h.toFixed(3), els.result.hidden, S.strikeHide, !!anchor].join('|');
+  const vw = params.visualW, key = [o.join(), vw.map(v=>v.toFixed(2)).join(), k, d, w[3] > 0.5, S.merge.toFixed(2), S.h.toFixed(3), els.result.hidden, S.strikeHide, !!anchor].join('|');
   if (key === lastKey) return; lastKey = key;
   $$('li', els.mCols).forEach(li => li.style.setProperty('--o', o[0]));
   $$('li', els.mRows).forEach(li => { const i = +li.dataset.i, hot = k && DOUBTS[k].rows.includes(i); li.classList.toggle('hot', !!hot); li.style.setProperty('--o', o[1]); });
   placePeople();
   $$('li', els.mPpl).forEach(li => { const kk = +li.dataset.k, em = li.classList.contains('em'), hot = k && DOUBTS[k].rows.some(i => PERSON_LINES[kk].rows.includes(i)); li.classList.toggle('hot', !em && !!hot); li.style.setProperty('--o', em ? (+o[2] * (1 - S.merge)).toFixed(2) : (kk === MARINA_LINES[1] ? (+o[2] * (1 - S.merge)).toFixed(2) : o[2])); });
   $$('li', els.mCells).forEach(li => li.style.setProperty('--o', k === 'birthday' ? o[0] : '0'));
+  const gridC = Math.min(1, vw[0] * 1.4 + vw[1] * 0.8 + vw[2] * 0.12);
+  const gridR = Math.min(1, vw[0] * 0.28 + vw[1] * 1.2 + vw[2] * 0.12);
+  els.gridCols.style.opacity = (gridC * 0.18).toFixed(3);
+  els.gridRows.style.opacity = (gridR * 0.18).toFixed(3);
+  els.gridCols.style.strokeDashoffset = (1 - gridC).toFixed(3);
+  els.gridRows.style.strokeDashoffset = (1 - gridR).toFixed(3);
   const refuse = +o[0] * (k === 'city' || k === 'person' ? 1 : 1);
   els.gLine.style.opacity = (refuse * 0.9).toFixed(2); els.gX.style.opacity = refuse.toFixed(2); $('li', els.mGuess).style.setProperty('--o', refuse.toFixed(2));
   els.strike.style.opacity = S.strikeHide ? 0 : o[1];
   if (anchor && anchor.k) { const idx = { columns: 0, rows: 1, people: 2 }[DOUBTS[anchor.k].struct], lo = smooth(0.5, 0.9, w[idx]).toFixed(2); els.ring.style.opacity = lo; els.leader.style.opacity = lo; }
-  const base = (0.18 * w[3] + 0.45 * w[0] + 0.22 * w[1] + 0.05 * w[2]) * (vlab ? 1.4 : 1); els.raw.style.setProperty('--ra', ((k && w[3] < 0.5 ? base * 0.55 : base) * 52).toFixed(1));
-  const hlOn = k === 'birthday' && w[3] > 0.5; let hlChanged = false;
-  for (const sp of $$('span', els.raw)) { const on = hlOn && DOUBTS.birthday.rows.includes(+sp.dataset.i) && (+sp.dataset.c === 0 || +sp.dataset.c === 4); if (sp.classList.contains('hl') !== on) { sp.classList.toggle('hl', on); hlChanged = true; } }
-  if (hlChanged) updateMasks();
+  const base = (0.18 * w[3] + 0.64 * vw[0] + 0.52 * vw[1] + 0.07 * vw[2]) * (vlab ? 1.05 : 1);
+  els.raw.style.setProperty('--ra', ((k && w[3] < 0.5 ? base * 0.75 : base) * 52).toFixed(1));
+  // Keep the two source rows recognizable, but don't make them compete with the poster.
+  const hlOn = k === 'birthday' && w[3] > 0.5;
+  for (const sp of $$('span', els.raw)) sp.classList.toggle('hl',
+    hlOn && DOUBTS.birthday.rows.includes(+sp.dataset.i) && (+sp.dataset.c === 0 || +sp.dataset.c === 4));
   root.style.setProperty('--to', o[3]);
   // the ticks name where the handle is; the sentence at the raw position is the only caption
   const state = d === 'raw' ? 'raw' : d;
@@ -383,16 +421,16 @@ function frameDom(w) {
 }
 
 // ---------- loop ----------
-let running = false, drawQ = 0, slow = 0, last = 0, frameN = 0;
+let running = false, drawQ = 0, loopId = 0, slow = 0, last = 0, frameN = 0;
 function renderFrame(now) {
   stepAuto(now);
   const tgt = S.answers.person === 'same' ? 1 : 0; S.merge = reduced ? tgt : S.merge + (tgt - S.merge) * 0.18; if (Math.abs(S.merge - tgt) < 0.004) S.merge = tgt;
   const w = syncParams(now); frameDom(w); renderKnob(); syncRange();
   sim.draw(params); S.draws++; S.lastDraw = performance.now();
 }
-function loop(now) { if (!running) return; requestAnimationFrame(loop); const dt = now - last; last = now; renderFrame(now); frameN++; slow = slow * 0.95 + dt * 0.05; if (frameN > 90 && slow > 34 && sim.count > 12000) { sim.count = sim.count * 0.8; slow = 16; } }
-function start() { if (running || reduced || document.hidden || sim.lost.v) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
-function stop() { running = false; }
+function loop(now) { if (!running) return; loopId = requestAnimationFrame(loop); const dt = now - last; last = now; renderFrame(now); frameN++; slow = slow * 0.95 + dt * 0.05; if (frameN > 90 && slow > 34 && sim.count > 12000) { sim.count = sim.count * 0.8; slow = 16; } }
+function start() { if (running || reduced || document.hidden || sim.lost.v) return; running = true; last = performance.now(); loopId = requestAnimationFrame(loop); }
+function stop() { running = false; cancelAnimationFrame(loopId); }
 function requestDraw() { if (running) return; if (drawQ) return; drawQ = requestAnimationFrame(() => { drawQ = 0; renderFrame(performance.now()); }); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
 
@@ -405,7 +443,7 @@ function resize() {
 }
 addEventListener('resize', resize);
 new ResizeObserver(() => renderKnob()).observe(els.track);
-canvas.addEventListener('webglcontextlost', () => { ({ sim, canvas } = createPlateSafe(canvas, { count: GRAINS }, true)); titleKey = ''; resize(); });
+canvas.addEventListener('webglcontextlost', () => { ({ sim, canvas } = createPlateSafe(canvas, { count: GRAINS }, true)); bindCanvas(); titleKey = ''; resize(); });
 
 // ---------- panel: why, work, case, research (one native dialog, four tabs) ----------
 const panel = $('#panel'), about = $('#about');
@@ -513,13 +551,24 @@ els.freq.value = Math.round(S.h * 100);
 resize();
 await buildTitle();
 S.readyMs = Math.round(performance.now());
+S.motionAt = performance.now();
 if (reduced) { S.qReady = true; renderFlow(); requestDraw(); }
 else {
   start(); renderKnob();
   // the page tunes itself: the handle moves, the title dissolves into columns, the first question arrives.
   runScript([{ hold: 380 }], () => { S.qReady = true; renderFlow(); });
 }
-rmQuery.addEventListener('change', () => { reduced = rmQuery.matches; if (reduced) { stop(); S.script = null; S.auto = null; settleReady(); requestDraw(); } else start(); });
+function updateMotionPreference() {
+  reduced = rmQuery.matches || paused; motionLabel();
+  if (reduced) {
+    stop();
+    if (S.auto && Object.values(S.answers).some(Boolean)) S.h = targetFor();
+    S.script = null; S.auto = null; S.trail = []; wake.reset(weights(S.h), performance.now());
+    settleReady(); requestDraw();
+  } else { S.motionAt = performance.now(); start(); }
+}
+$('#b-motion').addEventListener('click', () => { paused = !paused; updateMotionPreference(); });
+rmQuery.addEventListener('change', updateMotionPreference);
 requestAnimationFrame(() => requestAnimationFrame(() => { root.dataset.ready = '1'; }));
 
 window.__start = {

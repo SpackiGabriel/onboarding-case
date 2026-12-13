@@ -14,7 +14,9 @@
       "why": "Why it felt easy",
       "case": "Where it comes from",
       "research": "Research",
-      "tagline": "The psychology of getting started."
+      "tagline": "The psychology of getting started.",
+      "motion_pause": "Pause motion",
+      "motion_resume": "Resume motion"
     },
     "close": "Close",
     "title": "Start with what you have.",
@@ -457,7 +459,9 @@
       "why": "Por que foi fácil",
       "case": "De onde vem",
       "research": "Pesquisa",
-      "tagline": "A psicologia do primeiro uso."
+      "tagline": "A psicologia do primeiro uso.",
+      "motion_pause": "Pausar movimento",
+      "motion_resume": "Retomar movimento"
     },
     "close": "Fechar",
     "title": "Comece pelo que já tem.",

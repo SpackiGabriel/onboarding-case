@@ -1,8 +1,8 @@
-// Sand on a plate, as a pure function. No simulation, no inertia, no time-to-settle:
-// every grain has a fixed random identity and a target on each structure (a column line, a row line, a person line).
-// Its position is the weighted sum of those targets, so the first frame after any input is already the equilibrium.
-// Decorative extras (micro-jitter, the pointer's trail) are added on top and never carry information.
-// A Canvas2D fallback computes the same function for fewer grains.
+// The equilibrium is a pure function of the contact model and the handle.
+// Presentation adds a bounded, interruptible wake: every grain has a stable identity,
+// follows the current structure immediately, and carries a differently weighted memory
+// of its previous path. Neither the wake nor its settling time gates interaction.
+// WebGL and Canvas2D share the same choreography.
 
 const SEED = 0xC1AD21;
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -15,7 +15,7 @@ const NOT = -9999;
 
 export function makeParams() {
   return {
-    res: [1, 1], dpr: 1, time: 0, jit: 0, w: [0, 0, 0, 1],
+    res: [1, 1], dpr: 1, time: 0, jit: 0, w: [0, 0, 0, 1], visualW: [0, 0, 0, 1], energy: 0, pulse: 0,
     rect: [0, 0, 1, 1], colX: new Array(6).fill(0), guessX: 0, rowY: new Array(8).fill(0), pplX: new Array(8).fill(0),
     hot: [], hotAmp: 0, trail: [], quiet: 1, masks: [], dark: true, haze: true, titleBg: 0
   };
@@ -45,7 +45,7 @@ precision highp float;
 layout(location=0) in vec4 aG;
 layout(location=1) in vec2 aT;
 uniform vec2 uRes; uniform float uDpr, uTime, uJit, uGuessX, uHotAmp, uQuiet, uDark, uHaze, uTitleBg;
-uniform vec4 uW, uR; uniform float uColX[6]; uniform float uRowY[8]; uniform float uPplX[8];
+uniform vec4 uW, uVisualW, uR; uniform float uEnergy, uPulse; uniform float uColX[6]; uniform float uRowY[8]; uniform float uPplX[8];
 uniform vec4 uHot[${NHOT}]; uniform vec3 uTrail[${NTRAIL}]; uniform vec4 uMask[${NMASK}];
 uniform vec3 uInk, uRedC;
 out vec4 vC;
@@ -67,15 +67,30 @@ void main() {
   bool hasT = aT.x > -1000.0;
   vec2 tTitle = hasT ? aT : tDust;
   if (dust > 0.5) { tCol = tDust; tRow = tDust; tPpl = tDust; }
-  vec2 p = uW.x * tCol + uW.y * tRow + uW.z * tPpl + uW.w * tTitle;
+  // A coherent leading edge responds at once; slower grains follow in its wake.
+  float memory = 0.18 + 0.68 * hw;
+  vec4 vw = mix(uW, uVisualW, memory);
+  vec2 p = vw.x * tCol + vw.y * tRow + vw.z * tPpl + vw.w * tTitle;
+  // Bend paths around the direction of travel, instead of linearly teleporting a grid.
+  vec2 target = uW.x * tCol + uW.y * tRow + uW.z * tPpl + uW.w * tTitle;
+  vec2 delta = target - p;
+  vec2 perpendicular = vec2(-delta.y, delta.x) / max(length(delta), 1.0);
+  float curl = sin(hu * 37.0 + hv * 19.0 + uTime * 1.8);
+  p += perpendicular * curl * min(length(delta) * 0.36, 72.0) * uEnergy;
   // until the first answer a dim copy of the title stays behind the structure (half of the title grains)
   float bgk = (hasT ? step(0.4, fr(hu * 91.7 + hw * 13.1)) : 0.0) * uTitleBg * (1.0 - uW.w);
   p = mix(p, tTitle, bgk);
   float red = 0.0;
   for (int i = 0; i < ${NHOT}; i++) { vec4 h = uHot[i]; if (h.z > h.x) { vec2 d = max(max(h.xy - p, p - h.zw), vec2(0.0)); red = max(red, 1.0 - smoothstep(0.0, 5.0, length(d))); } }
   red *= uHotAmp * (1.0 - dust) * (1.0 - bgk);
-  float onTitle = (hasT ? 1.0 : 0.0) * uW.w;
-  p += uJit * vec2(sin(uTime * (0.7 + hz) + hu * 50.0), cos(uTime * (0.6 + hw) + hv * 40.0)) * (0.5 + 3.0 * dust * (1.0 - onTitle));
+  float onTitle = (hasT ? 1.0 : 0.0) * vw.w;
+  // Only unresolved strands tremble. Resolved information remains calm.
+  float agitation = red * uPulse * (4.5 + 9.5 * hw);
+  p += agitation * vec2(sin(uTime * (5.0 + hz * 5.0) + hu * 42.0),
+                       cos(uTime * (4.0 + hw * 4.0) + hv * 39.0));
+  // Loose grains have a low-frequency circulating field; glyphs and settled lines stay legible.
+  float drift = dust * (1.0 - onTitle) * (8.0 + 17.0 * hw);
+  p += uJit * vec2(sin(uTime * (0.7 + hz) + hu * 50.0), cos(uTime * (0.6 + hw) + hv * 40.0)) * (0.5 + drift);
   for (int i = 0; i < ${NTRAIL}; i++) {
     vec3 t = uTrail[i]; if (t.z > 0.0) {
       vec2 d = p - t.xy; float r2 = dot(d, d), k = t.z * exp(-r2 / (${TRAIL_R.toFixed(1)} * ${TRAIL_R.toFixed(1)})), l = sqrt(r2) + 1.0;
@@ -108,7 +123,7 @@ function createGL(canvas, count) {
   if (!gl) throw new Error('no webgl2');
   const pr = gl.createProgram(); gl.attachShader(pr, compile(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(pr, compile(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  const U = {}; for (const n of ['uRes', 'uDpr', 'uTime', 'uJit', 'uGuessX', 'uHotAmp', 'uQuiet', 'uDark', 'uHaze', 'uTitleBg', 'uW', 'uR', 'uColX', 'uRowY', 'uPplX', 'uHot', 'uTrail', 'uMask', 'uInk', 'uRedC']) U[n] = gl.getUniformLocation(pr, n);
+  const U = {}; for (const n of ['uRes', 'uDpr', 'uTime', 'uJit', 'uGuessX', 'uHotAmp', 'uQuiet', 'uDark', 'uHaze', 'uTitleBg', 'uW', 'uVisualW', 'uEnergy', 'uPulse', 'uR', 'uColX', 'uRowY', 'uPplX', 'uHot', 'uTrail', 'uMask', 'uInk', 'uRedC']) U[n] = gl.getUniformLocation(pr, n);
   const buf = gl.createBuffer(), vao = gl.createVertexArray();
   gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, seedGrains(count), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
@@ -125,7 +140,7 @@ function createGL(canvas, count) {
       gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform2f(U.uRes, p.res[0], p.res[1]); gl.uniform1f(U.uDpr, p.dpr); gl.uniform1f(U.uTime, p.time); gl.uniform1f(U.uJit, p.jit);
       gl.uniform1f(U.uGuessX, p.guessX); gl.uniform1f(U.uHaze, p.haze ? 1 : 0); gl.uniform1f(U.uTitleBg, p.titleBg || 0); gl.uniform1f(U.uHotAmp, p.hotAmp); gl.uniform1f(U.uQuiet, p.quiet); gl.uniform1f(U.uDark, p.dark ? 1 : 0);
-      gl.uniform4f(U.uW, ...p.w); gl.uniform4f(U.uR, ...p.rect); gl.uniform1fv(U.uColX, F32(p.colX)); gl.uniform1fv(U.uRowY, F32(p.rowY)); gl.uniform1fv(U.uPplX, F32(p.pplX));
+      gl.uniform4f(U.uW, ...p.w); gl.uniform4f(U.uVisualW, ...p.visualW); gl.uniform1f(U.uEnergy, p.energy); gl.uniform1f(U.uPulse, p.pulse); gl.uniform4f(U.uR, ...p.rect); gl.uniform1fv(U.uColX, F32(p.colX)); gl.uniform1fv(U.uRowY, F32(p.rowY)); gl.uniform1fv(U.uPplX, F32(p.pplX));
       gl.uniform4fv(U.uHot, F32(pad(p.hot, NHOT, 4))); gl.uniform3fv(U.uTrail, F32(pad(p.trail, NTRAIL, 3))); gl.uniform4fv(U.uMask, F32(pad(p.masks, NMASK, 4)));
       gl.uniform3f(U.uInk, ...INK(p.dark)); gl.uniform3f(U.uRedC, ...RED(p.dark));
       gl.bindVertexArray(vao); gl.drawArrays(gl.POINTS, 0, n); gl.bindVertexArray(null); gl.disable(gl.BLEND);
@@ -148,22 +163,35 @@ function create2D(canvas, count) {
     litIn() { return 0; },
     draw(p) {
       const W = canvas.width, H = canvas.height, k = W / p.res[0]; ctx.clearRect(0, 0, W, H);
-      const ink = INK(p.dark).map(c => Math.round(c * 255)), red = RED(p.dark).map(c => Math.round(c * 255)), R = p.rect, [wc, wr, wp, wt] = p.w, sz = Math.max(1.6, p.dpr * 1.5);
+      const ink = INK(p.dark).map(c => Math.round(c * 255)), red = RED(p.dark).map(c => Math.round(c * 255)), R = p.rect, sz = Math.max(1.6, p.dpr * 1.5);
       const buckets = new Map();
       for (let i = 0; i < n; i++) {
         const hu = g[i * 4], hv = g[i * 4 + 1], hw = g[i * 4 + 2], hz = g[i * 4 + 3], pe = hw + hz - 1, stray = fract(hu * 517.3 + hw * 91.7) >= 0.93 ? 4 : 0, off = pe * THICK * (1 + stray);
         const dust = fract(hv * 313.7 + hz * 71.3) >= 0.86, dx = fract(hv * 7.7 + hu * 3.1) * p.res[0], dy = fract(hw * 5.3 + hz * 9.7 + hu) * p.res[1];
-        const ly = R[1] + (R[3] - R[1]) * hv, jc = Math.min(6, Math.floor(hu * 6.5)), jr = Math.min(7, Math.floor(hu * 8)), hasT = tt[i * 2] > -1000;
+        const ly = R[1] + (R[3] - R[1]) * hv, jc = Math.min(p.haze ? 6 : 5, Math.floor(hu * (p.haze ? 6.5 : 6))), jr = Math.min(7, Math.floor(hu * 8)), hasT = tt[i * 2] > -1000;
         const cx = jc < 6 ? p.colX[jc] + off : p.guessX + (R[2] - p.guessX) * fract(hz * 3.7 + hu * 11);
-        let x, y;
-        if (dust) { x = wt && hasT ? wt * tt[i * 2] + (1 - wt) * dx : dx; y = wt && hasT ? wt * tt[i * 2 + 1] + (1 - wt) * dy : dy; }
-        else {
-          const tx = hasT ? tt[i * 2] : dx, ty = hasT ? tt[i * 2 + 1] : dy;
-          x = wc * cx + wr * (R[0] + (R[2] - R[0]) * hv) + wp * (p.pplX[jr] + off) + wt * tx; y = wc * ly + wr * (p.rowY[jr] + off) + wp * ly + wt * ty;
-        }
-        let r = 0; if (!dust) for (const h of p.hot) if (h[2] > h[0] && x >= h[0] - 3 && x <= h[2] + 3 && y >= h[1] - 3 && y <= h[3] + 3) { r = p.hotAmp; break; }
+        const memory = 0.18 + 0.68 * hw;
+        const w = p.w, v = p.visualW;
+        const wc = w[0] + (v[0]-w[0])*memory, wr = w[1] + (v[1]-w[1])*memory,
+              wp = w[2] + (v[2]-w[2])*memory, wt = w[3] + (v[3]-w[3])*memory;
+        const tx = hasT ? tt[i * 2] : dx, ty = hasT ? tt[i * 2 + 1] : dy;
+        const xc = dust ? dx : cx, yc = dust ? dy : ly,
+              xr = dust ? dx : R[0]+(R[2]-R[0])*hv, yr = dust ? dy : p.rowY[jr]+off,
+              xp = dust ? dx : p.pplX[jr]+off, yp = dust ? dy : ly;
+        let x = wc*xc+wr*xr+wp*xp+wt*tx, y = wc*yc+wr*yr+wp*yp+wt*ty;
+        const ex = w[0]*xc+w[1]*xr+w[2]*xp+w[3]*tx, ey = w[0]*yc+w[1]*yr+w[2]*yp+w[3]*ty;
+        const ddx = ex-x, ddy = ey-y, len = Math.hypot(ddx,ddy);
+        const curl = Math.sin(hu*37 + hv*19 + p.time*1.8) * Math.min(len*0.36,72) * p.energy / Math.max(len,1);
+        x -= ddy * curl; y += ddx * curl;
+        const bgk = (hasT && fract(hu*91.7 + hw*13.1) >= 0.4 ? 1 : 0) * p.titleBg * (1-p.w[3]);
+        x += (tx-x)*bgk; y += (ty-y)*bgk;
+        let r = 0; if (!dust) for (const h of p.hot) if (h[2] > h[0] && x >= h[0] - 3 && x <= h[2] + 3 && y >= h[1] - 3 && y <= h[3] + 3) { r = p.hotAmp * (1-bgk); break; }
+        const agitation = r*p.pulse*(4.5+9.5*hw), onTitle = hasT ? wt : 0;
+        const drift = Number(dust)*(1-onTitle)*(8+17*hw);
+        x += agitation*Math.sin(p.time*(5+hz*5)+hu*42) + p.jit*Math.sin(p.time*(0.7+hz)+hu*50)*(0.5+drift);
+        y += agitation*Math.cos(p.time*(4+hw*4)+hv*39) + p.jit*Math.cos(p.time*(0.6+hw)+hv*40)*(0.5+drift);
         for (const t of p.trail) if (t[2] > 0) { const ddx = x - t[0], ddy = y - t[1], r2 = ddx * ddx + ddy * ddy, kk = t[2] * Math.exp(-r2 / (TRAIL_R * TRAIL_R)), l = Math.sqrt(r2) + 1; x += ddx / l * kk * 30; y += ddy / l * kk * 30; }
-        let a = (0.34 + 0.5 * hz) * (dust && !(hasT && wt > 0.5) ? 0.5 : 1) * (r ? 1 : p.quiet);
+        let a = (0.34 + 0.5 * hz) * (dust && !(hasT && wt > 0.5) ? 0.5 : 1) * (r ? 1 : p.quiet) * (1 - 0.74 * bgk);
         for (const m of p.masks) if (m[2] > m[0] && x > m[0] && x < m[2] && y > m[1] && y < m[3]) a *= 0.04;
         a = Math.round(a * 10) / 10; if (a <= 0) continue;
         const key = (r ? 'r' : 'i') + a; (buckets.get(key) || buckets.set(key, []).get(key)).push(x * k, y * k);
