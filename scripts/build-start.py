@@ -33,21 +33,6 @@ TEMPLATE = r'''<!doctype html>
 <div class="raw" id="raw" aria-hidden="true"></div>
 <canvas id="sand" aria-hidden="true"></canvas>
 <a class="skip" id="skip" href="#doubt">{{skip}}</a>
-<header class="mast">
-  <span class="brand"><span class="mk">{{wordmark}}</span><span class="tagl" id="tagline">{{tagline}}</span></span>
-  <span class="sp"></span>
-  <button type="button" id="b-more" popovertarget="more" aria-expanded="false" aria-label="{{more}}">&middot;&middot;&middot;</button>
-  <div id="more" popover>
-    <button type="button" id="b-work" aria-haspopup="dialog">{{work}}</button>
-    <button type="button" id="b-why" aria-haspopup="dialog">{{why}}</button>
-    <button type="button" id="b-case" aria-haspopup="dialog">{{case}}</button>
-    <button type="button" id="b-research" aria-haspopup="dialog">{{research}}</button>
-    <button type="button" id="b-about" aria-haspopup="dialog">{{about}}</button>
-    <a class="gh" href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">{{github}}</a>
-    <a class="lang" href="{{other}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{lang_label}}</a>
-    <button type="button" id="b-theme"></button>
-  </div>
-</header>
 <main id="stage">
   <h1 id="title" class="sr">{{title}}</h1>
   <div class="marks" id="marks"><ol id="m-cols"></ol><ol id="m-rows"></ol><ol id="m-ppl"></ol><ol id="m-cells"></ol><ol id="m-guess"></ol></div>
@@ -72,6 +57,21 @@ TEMPLATE = r'''<!doctype html>
     <div class="ticks" id="ticks"></div>
   </div>
 </main>
+<header class="mast">
+  <span class="brand"><span class="mk">{{wordmark}}</span><span class="tagl" id="tagline">{{tagline}}</span></span>
+  <span class="sp"></span>
+  <button type="button" id="b-more" popovertarget="more" aria-expanded="false" aria-label="{{more}}">&middot;&middot;&middot;</button>
+  <div id="more" popover>
+    <button type="button" id="b-work" aria-haspopup="dialog">{{work}}</button>
+    <button type="button" id="b-why" aria-haspopup="dialog">{{why}}</button>
+    <button type="button" id="b-case" aria-haspopup="dialog">{{case}}</button>
+    <button type="button" id="b-research" aria-haspopup="dialog">{{research}}</button>
+    <button type="button" id="b-about" aria-haspopup="dialog">{{about}}</button>
+    <a class="gh" href="https://github.com/SpackiGabriel/onboarding-case" rel="noopener">{{github}}</a>
+    <a class="lang" href="{{other}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{lang_label}}</a>
+    <button type="button" id="b-theme"></button>
+  </div>
+</header>
 <div class="live sr" id="live" role="status" aria-live="polite"></div>
 <noscript>{{table}}</noscript>
 <dialog id="panel" aria-labelledby="panel-h" closedby="any"><div class="pbox">

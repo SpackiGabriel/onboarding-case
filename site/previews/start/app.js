@@ -41,10 +41,10 @@ const ease = u => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
 
 // ---------- state: everything the plate shows is derived from h and answers ----------
 const S = {
-  h: reduced ? STOPS.columns : STOPS.raw, answers: { birthday: null, city: null, person: null },
+  h: STOPS.raw, answers: { birthday: null, city: null, person: null },
   merge: 0, qReady: false, ack: '', handoff: 'offer', railOpen: false,
   auto: null, script: null, userMoved: false, userTook: 0, firstQuestionMs: null, readyMs: null,
-  trail: [], draws: 0, lastDraw: 0, titleN: 0, titleBg: 1, pointerSeen: false
+  trail: [], draws: 0, lastDraw: 0, titleN: 0, titleBg: 0, pointerSeen: false
 };
 const openQ = () => DOUBT_ORDER.find(k => !S.answers[k]) || null;
 let L = null, G = null, narrow = false, vlab = false, anchor = null;
@@ -152,8 +152,9 @@ function placeOver() {
   }
   if (show.doubt) {
     const w = L.wide ? L.zone - 40 : W - 2 * L.pad; setBox(els.doubt, 0, 0, w);
-    const h = els.doubt.offsetHeight, hot = hotRects(k, weights(STOPS[DOUBTS[k].struct])), bb = bbox(hot); let x, y, ly = null, near = null;
-    if (L.wide) {
+    const h = els.doubt.offsetHeight, poster = k === 'birthday' && weights(S.h)[3] > 0.5 && !Object.values(S.answers).some(Boolean), hot = poster ? [] : hotRects(k, weights(STOPS[DOUBTS[k].struct])), bb = bbox(hot); let x, y, ly = null, near = null;
+    if (poster && L.wide) { x = R.x1 + 40; y = R.y1 - h + 6; }
+    else if (L.wide) {
       x = R.x1 + 40;
       if (bb) {
         near = hot.reduce((a, r) => (Math.abs(r[2] - x) < Math.abs(a[2] - x) ? r : a));
@@ -161,6 +162,7 @@ function placeOver() {
         y = ly - 34;
       } else y = R.y0 + 40;
       y = clamp(y, MAST + 36, H - DIAL - 6 - h - 6);
+      if (poster) y = Math.max(y, MAST + 36);
     } else { x = L.pad; y = dialTop - h - 10; }
     setBox(els.doubt, x, y, w);
     if (bb) {
@@ -189,11 +191,13 @@ function updateMasks() {
   add(vis(els.doubt), 16); add(vis(els.ack), 12); add(vis(els.result), 16); add(vis(els.rail)?.height ? els.rail.getBoundingClientRect() : null, 8);
   if (!els.rawcap.hidden) add(els.rawcap.getBoundingClientRect(), 10);
   add(els.dial.getBoundingClientRect(), 4);
+  const base = out.slice();
+  for (const sp of $$('span.hl', els.raw)) { const r = sp.getBoundingClientRect(); if (out.length < 12) out.push([r.left - 3, r.top - 3, r.right + 3, r.bottom + 3]); }
   params.masks = out;
   S.maskRects = out;
   const over = ['doubt', 'ack', 'result'].map(k => vis(els[k])).filter(Boolean).map(r => [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6]);
   for (const li of $$('.marks li')) { const r = li.getBoundingClientRect(); li.classList.toggle('cl', over.some(m => r.left < m[2] && r.right > m[0] && r.top < m[3] && r.bottom > m[1])); }
-  for (const [sp, l, t0, r, b] of S.rawRects || []) sp.classList.toggle('cl', out.some((m, i) => i > 0 && l < m[2] && r > m[0] && t0 < m[3] && b > m[1]));
+  for (const [sp, l, t0, r, b] of S.rawRects || []) sp.classList.toggle('cl', sp.classList.contains('hl') ? over.some(m => l < m[2] && r > m[0] && t0 < m[3] && b > m[1]) : base.some((m, i) => i > 0 && l < m[2] && r > m[0] && t0 < m[3] && b > m[1]));
 }
 
 // ---------- handle ----------
@@ -225,7 +229,7 @@ function stepAuto(now) {
 // Space, Enter or a tap on a neutral area: jump to the settled state
 function skip() {
   if (!S.auto && !S.script && S.qReady) return;
-  const to = S.script ? STOPS.columns : (S.auto ? S.auto.to : S.h);
+  const to = S.script ? STOPS.raw : (S.auto ? S.auto.to : S.h);
   S.script = null; S.auto = null; S.h = to; settleReady(); requestDraw();
 }
 addEventListener('keydown', e => {
@@ -246,7 +250,7 @@ async function buildTitle() {
   try { await document.fonts.load('700 120px "Big Shoulders"'); } catch {}
   const R = L.T, W = L.W, H = L.H, key = [W, H, R.x0, R.y0, R.x1, R.y1, LANG].join();
   if (key === titleKey) return; titleKey = key;
-  const words = t('title').split(' '), boxW = (R.x1 - R.x0) * (L.wide ? 0.94 : 1), boxH = (R.y1 - R.y0) * 0.7;
+  const words = t('title').split(' '), boxW = (R.x1 - R.x0) * (L.wide ? 0.94 : 1), lowTop = L.wide ? R.y0 + (R.y1 - R.y0) * 0.64 : H - DIAL - 6 - (H < 700 ? 200 : 236) - 14, boxH = Math.min((R.y1 - R.y0) * 0.6, lowTop - R.y0 - 6);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d', { willReadFrequently: true });
   const split = n => { const per = Math.ceil(words.length / n), out = []; for (let i = 0; i < words.length; i += per) out.push(words.slice(i, i + per).join(' ')); return out; };
   let best = null;
@@ -257,11 +261,11 @@ async function buildTitle() {
   }
   ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.font = `700 ${best.fs}px "Big Shoulders", "Arial Narrow", sans-serif`;
-  const lh = best.fs * 0.9, top = R.y0 + ((R.y1 - R.y0) - best.lines.length * lh) / 2 + best.fs * 0.78 - (L.wide ? 10 : 0);
+  const lh = best.fs * 0.9, top = R.y0 + ((lowTop - R.y0) - best.lines.length * lh) / 2 + best.fs * 0.78 + 4;
   best.lines.forEach((l, i) => ctx.fillText(l, (R.x0 + R.x1) / 2, top + i * lh));
   const d = ctx.getImageData(0, 0, W, H).data, pts = []; let area = 0;
   for (let i = 3; i < d.length; i += 4) if (d[i] > 128) area++;
-  const target = Math.min(sim.count * 0.62, 30000), st = Math.max(1.5, Math.sqrt(area / target));
+  const target = Math.min(sim.count * 0.78, 34000), st = Math.max(1.5, Math.sqrt(area / target));
   for (let y = 0; y < H; y += st) for (let x = 0; x < W; x += st) { const jx = Math.min(W - 1, Math.floor(x + (((x * 7 + y * 13) % 5) - 2) * 0.3)), jy = Math.floor(y); if (d[(jy * W + jx) * 4 + 3] > 128) pts.push(x, y); }
   sim.setTitle(new Float32Array(pts)); S.titleN = pts.length / 2; requestDraw();
 }
@@ -282,7 +286,7 @@ function renderFlow() {
     if (S.firstQuestionMs == null) S.firstQuestionMs = Math.round(performance.now());
     fade(els.doubt, true); S.shownAt = performance.now();
     if (S.lastAnnounced !== k) { S.lastAnnounced = k; say(pre + t('live.question', { i: DOUBT_ORDER.indexOf(k) + 1, total: DOUBT_ORDER.length, prompt: d.prompt + ' ' + d.evidence })); }
-    if (prevFocusInFlow || S.focusNext || (!S.pointerSeen && document.activeElement === document.body && !S.autoFocused)) { S.autoFocused = true; $('button', els.opts)?.focus({ preventScroll: true }); S.focusNext = false; }
+    if ((prevFocusInFlow || S.focusNext) && document.body.classList.contains('kbd')) { $('button', els.opts)?.focus({ preventScroll: true }); } S.focusNext = false;
   }
   if (showR) {
     const r = reading(S.answers), n = r.people, LED = ledger();
@@ -295,7 +299,7 @@ function renderFlow() {
     const kept = S.handoff === 'kept'; $('#offer-t').textContent = kept ? t('handoff.kept') : t('handoff.text', { n }); $('#h-keep').hidden = kept;
     if (S.lastAnnounced !== 'result') { S.lastAnnounced = 'result'; say(pre + t('live.value', { n, sentence: `${places} ${march}` }) + ' ' + t('live.result', { counter: $('#res-c').textContent, line: $('#res-l').textContent })); }
     if (!wasR) fade(els.result, true);
-    if (prevFocusInFlow || S.focusNext) { $('#r-why').focus({ preventScroll: true }); S.focusNext = false; }
+    if ((prevFocusInFlow || S.focusNext) && document.body.classList.contains('kbd')) $('#r-why').focus({ preventScroll: true }); S.focusNext = false;
   }
   relayout();
 }
@@ -321,7 +325,7 @@ function answer(k, v) {
   S.answers[k] = v; S.focusNext = true; S.lastAnnounced = null;
   const r = reading(S.answers);
   S.ack = t('doubts.' + k + '.result.' + v, { n: r.people }); S.lastAnnounced = null; renderFlow(); 
-  glide(targetFor(), 480);
+  glide(targetFor(), S.h < STOPS.columns - 0.05 ? 700 : 480);
 }
 function undo(k) {
   S.answers[k] = null; S.focusNext = true; S.lastAnnounced = null; S.handoff = 'offer';
@@ -344,7 +348,7 @@ function syncParams(now) {
   Object.assign(params, {
     res: [L.W, L.H], dpr: Math.min(devicePixelRatio || 1, 2) * (L.W < 700 ? 1.1 : 1.15), time: reduced ? 0 : now / 1000, jit: reduced ? 0 : 1, w,
     rect: [L.R.x0, L.R.y0, L.R.x1, L.R.y1], colX: G.colX, guessX: G.guessX, rowY: LIVE_IDX.map(i => G.rowY[i]), pplX: pplX(),
-    hot: hotRects(k, w), hotAmp: k ? 1 : 0, quiet: k ? 0.62 : 1, dark: isDark(), trail: trailParams(now), haze: L.haze, titleBg: S.titleBg
+    hot: hotRects(k, w), hotAmp: k ? 1 : 0, quiet: k && w[3] < 0.5 ? 0.62 : 1, dark: isDark(), trail: trailParams(now), haze: L.haze, titleBg: S.titleBg
   });
   return w;
 }
@@ -355,7 +359,7 @@ const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u
 function frameDom(w) {
   const k = S.qReady && !dlgOpen() ? openQ() : null, d = dominant(S.h);
   const o = [smooth(0.2, 0.7, w[0]), smooth(0.3, 0.8, w[1]), smooth(0.3, 0.8, w[2]), 1 - smooth(0.2, 0.8, w[3])].map(v => v.toFixed(2));
-  const key = [o.join(), k, d, S.merge.toFixed(2), S.h.toFixed(3), els.result.hidden, S.strikeHide, !!anchor].join('|');
+  const key = [o.join(), k, d, w[3] > 0.5, S.merge.toFixed(2), S.h.toFixed(3), els.result.hidden, S.strikeHide, !!anchor].join('|');
   if (key === lastKey) return; lastKey = key;
   $$('li', els.mCols).forEach(li => li.style.setProperty('--o', o[0]));
   $$('li', els.mRows).forEach(li => { const i = +li.dataset.i, hot = k && DOUBTS[k].rows.includes(i); li.classList.toggle('hot', !!hot); li.style.setProperty('--o', o[1]); });
@@ -366,7 +370,10 @@ function frameDom(w) {
   els.gLine.style.opacity = (refuse * 0.9).toFixed(2); els.gX.style.opacity = refuse.toFixed(2); $('li', els.mGuess).style.setProperty('--o', refuse.toFixed(2));
   els.strike.style.opacity = S.strikeHide ? 0 : o[1];
   if (anchor && anchor.k) { const idx = { columns: 0, rows: 1, people: 2 }[DOUBTS[anchor.k].struct], lo = smooth(0.5, 0.9, w[idx]).toFixed(2); els.ring.style.opacity = lo; els.leader.style.opacity = lo; }
-  const base = (0.5 * (0.55 * w[3] + 0.9 * w[0]) + 0.22 * w[1] + 0.05 * w[2]) * (vlab ? 1.5 : 1); els.raw.style.setProperty('--ro', (k ? base * 0.55 : base).toFixed(2));
+  const base = (0.18 * w[3] + 0.45 * w[0] + 0.22 * w[1] + 0.05 * w[2]) * (vlab ? 1.4 : 1); els.raw.style.setProperty('--ra', ((k && w[3] < 0.5 ? base * 0.55 : base) * 52).toFixed(1));
+  const hlOn = k === 'birthday' && w[3] > 0.5; let hlChanged = false;
+  for (const sp of $$('span', els.raw)) { const on = hlOn && DOUBTS.birthday.rows.includes(+sp.dataset.i) && (+sp.dataset.c === 0 || +sp.dataset.c === 4); if (sp.classList.contains('hl') !== on) { sp.classList.toggle('hl', on); hlChanged = true; } }
+  if (hlChanged) updateMasks();
   root.style.setProperty('--to', o[3]);
   // the ticks name where the handle is; the sentence at the raw position is the only caption
   const state = d === 'raw' ? 'raw' : d;
@@ -380,7 +387,6 @@ let running = false, drawQ = 0, slow = 0, last = 0, frameN = 0;
 function renderFrame(now) {
   stepAuto(now);
   const tgt = S.answers.person === 'same' ? 1 : 0; S.merge = reduced ? tgt : S.merge + (tgt - S.merge) * 0.18; if (Math.abs(S.merge - tgt) < 0.004) S.merge = tgt;
-  const tb = Object.values(S.answers).some(Boolean) ? 0 : 1; S.titleBg = reduced ? tb : S.titleBg + (tb - S.titleBg) * 0.07; if (Math.abs(S.titleBg - tb) < 0.01) S.titleBg = tb;
   const w = syncParams(now); frameDom(w); renderKnob(); syncRange();
   sim.draw(params); S.draws++; S.lastDraw = performance.now();
 }
@@ -511,7 +517,7 @@ if (reduced) { S.qReady = true; renderFlow(); requestDraw(); }
 else {
   start(); renderKnob();
   // the page tunes itself: the handle moves, the title dissolves into columns, the first question arrives.
-  runScript([{ hold: 260 }, { to: STOPS.columns, ms: 560 }], () => { S.qReady = true; renderFlow(); });
+  runScript([{ hold: 380 }], () => { S.qReady = true; renderFlow(); });
 }
 rmQuery.addEventListener('change', () => { reduced = rmQuery.matches; if (reduced) { stop(); S.script = null; S.auto = null; settleReady(); requestDraw(); } else start(); });
 requestAnimationFrame(() => requestAnimationFrame(() => { root.dataset.ready = '1'; }));

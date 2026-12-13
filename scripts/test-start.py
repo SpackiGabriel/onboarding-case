@@ -70,19 +70,20 @@ def main():
             # ---------- zero input: first question fast, three presses, no dial ----------
             errs = []
             ctx, pg = new_page(browser, 1440, 900, base=base, errs=errs)
-            st0 = pg.evaluate('({h: __start.S.h, stops: __start.STOPS, titleN: __start.S.titleN, tag: +getComputedStyle(document.getElementById("tagline")).opacity})')
-            check(abs(st0['h'] - st0['stops']['raw']) < 0.01 and st0['titleN'] > 3000, f'first paint: title written in sand at the raw handle position {st0}')
+            st0 = pg.evaluate('({h: __start.S.h, stops: __start.STOPS, titleN: __start.S.titleN, w: __start.params.w, tag: +getComputedStyle(document.getElementById("tagline")).opacity, ra: +getComputedStyle(document.getElementById("raw")).getPropertyValue("--ra")})')
+            check(abs(st0['h'] - st0['stops']['raw']) < 0.01 and st0['titleN'] > 3000 and st0['w'][3] == 1 and sum(st0['w'][:3]) == 0, f'first paint: the sand title is the poster, no strands or columns over it {st0}')
+            check(st0['ra'] <= 11, f'first paint: raw list suppressed to about 10% beneath the title ({st0["ra"]})')
             check(st0['tag'] < 0.2, 'first paint: no permanent title or tagline competing with the sand title')
             until(pg, Q_VISIBLE)
             fq = pg.evaluate('[__start.S.readyMs, __start.S.firstQuestionMs]'); nums['first_question_ms_from_navigation'] = fq[1]; nums['first_question_ms_after_first_paint'] = fq[1] - fq[0]
             check(fq[1] - fq[0] <= 1500, f'first question within 1.5 s of first paint ({fq[1] - fq[0]} ms)')
             check(fq[1] <= 8000, 'first question within 8 s of navigation')
-            check(pg.evaluate('+getComputedStyle(document.getElementById("tagline")).opacity') > 0.8, 'after the title dissolves, wordmark and tagline remain')
-            # the refusal is a calm drawing at the seventh column, and the open question stays visible and enabled
+            # the title stays legible while the first question is open (event, not a timer)
             h0 = pg.evaluate('__start.S.h'); pg.wait_for_timeout(1800)
-            check(pg.evaluate('!document.querySelector("#doubt").hidden && [...document.querySelectorAll("#opts button")].every(b => !b.disabled)') and pg.evaluate('__start.S.h') == h0, 'no event hides the question or moves the handle while it is open')
-            check(pg.evaluate('+getComputedStyle(document.querySelector("#m-guess li")).opacity') > 0.5 and pg.evaluate('+document.getElementById("g-line").style.opacity') > 0.5, 'refusal drawn at the dashed seventh column, beside the open question')
-            check(pg.locator('#m-guess li').text_content() == COPY['en']['refusal'], 'refusal states its reason in one plain line')
+            chk = pg.evaluate('({h: __start.S.h, w: __start.params.w, open: !document.querySelector("#doubt").hidden && [...document.querySelectorAll("#opts button")].every(b => !b.disabled), hl: document.querySelectorAll(".raw span.hl").length, q: __start.params.quiet})')
+            check(chk['open'] and chk['h'] == h0 and chk['w'][3] == 1 and chk['q'] == 1, f'title poster legible and the question open after 1.8 s idle {chk}')
+            check(chk['hl'] == 4, 'the two Marina rows are highlighted in the faint list')
+            cb = pg.evaluate('(() => { const r = document.getElementById("doubt").getBoundingClientRect(); return [r.top, r.bottom, innerHeight]; })()'); check(cb[0] > 400, f'question card sits in the lower band, outside the title {cb}')
             # sand halo behind the question and no cell showing through
             hq = halo_ok(pg, '#doubt'); check(hq['lit'] <= 0.03 and hq['hit'] == 0 and hq['labels'] == 0, f'clearing halo behind the question {hq}')
             waits, texts = story(pg)
@@ -124,24 +125,29 @@ def main():
 
             # ---------- the handle: autopilot with instant override ----------
             ctx, pg = new_page(browser, 1440, 900, base=base)
-            until(pg, '__start.S.script && __start.S.h > __start.STOPS.raw + 0.02', 8000)
+            until(pg, Q_VISIBLE); pg.locator('#opts button').first.click(); until(pg, '__start.S.auto && __start.S.h > __start.STOPS.raw + 0.03', 8000)
+            check(pg.evaluate('+getComputedStyle(document.getElementById("tagline")).opacity') >= 0, '')
             pg.evaluate('''() => { const t = document.getElementById('track'); const r = t.getBoundingClientRect();
               t.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, clientX: r.left + r.width * 0.7, clientY: r.top + 30}));
               const i = document.getElementById('freq'); i.value = 70; i.dispatchEvent(new Event('input', {bubbles: true})); }''')
             pg.evaluate('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
             st = pg.evaluate('({auto: !!__start.S.auto, script: !!__start.S.script, h: __start.S.h})')
-            check(not st['auto'] and not st['script'] and abs(st['h'] - 0.7) < 0.011, f'autopilot cancelled by input within a frame {st}')
+            check(not st['auto'] and not st['script'] and abs(st['h'] - 0.7) < 0.011, f'autopilot (answer-driven glide) cancelled by input within a frame {st}')
+            check(pg.evaluate('+getComputedStyle(document.getElementById("tagline")).opacity') > 0.5, 'once the title dissolves, wordmark and tagline remain')
             pg.wait_for_timeout(600); check(abs(pg.evaluate('__start.S.h') - 0.7) < 0.011, 'handle stays where the visitor left it')
             check(pg.evaluate('__start.S.qReady'), 'a question is available after taking over'); ctx.close()
 
             # ---------- skip ----------
             ctx, pg = new_page(browser, 1440, 900, base=base)
             pg.keyboard.press('Space'); t = time.time(); until(pg, Q_VISIBLE, 3000)
-            check(time.time() - t < 1.0 and abs(pg.evaluate('__start.S.h') - pg.evaluate('__start.STOPS.columns')) < 0.01, 'Space skips to the settled state with the first question'); ctx.close()
+            check(time.time() - t < 1.0 and abs(pg.evaluate('__start.S.h') - pg.evaluate('__start.STOPS.raw')) < 0.01, 'Space skips the wait and shows the first question'); ctx.close()
 
             # ---------- pure function of handle position and answers; every position true ----------
             ctx, pg = new_page(browser, 1440, 900, base=base)
             pg.keyboard.press('Space'); until(pg, Q_VISIBLE)
+            pg.evaluate('__start.setH(__start.STOPS.columns)')
+            check(pg.evaluate('+getComputedStyle(document.querySelector("#m-guess li")).opacity') > 0.5 and pg.locator('#m-guess li').text_content() == COPY['en']['refusal'], 'at the columns the refusal is drawn at the dashed seventh column with its reason')
+            pg.evaluate('__start.setH(__start.STOPS.raw)')
             pg.evaluate('__start.setH(0.64)'); pg.wait_for_timeout(100); a = pg.evaluate('__start.state()'); pg.wait_for_timeout(2500)
             check(a == pg.evaluate('__start.state()'), 'plate state identical across 2.5 s at a fixed handle position')
             lit_min = 1e9
@@ -192,8 +198,8 @@ def main():
             # ---------- thesis legible at t=2 s; next question fast; keyboard-only completion ----------
             ctx, pg = new_page(browser, 1440, 900, base=base)
             pg.wait_for_timeout(2000)
-            th = pg.evaluate('({fs: parseFloat(getComputedStyle(document.getElementById("tagline")).fontSize), op: +getComputedStyle(document.getElementById("tagline")).opacity, bg: __start.S.titleBg, n: __start.S.titleN, q: !document.getElementById("doubt").hidden})')
-            check(th['fs'] >= 16 and th['op'] > 0.8 and th['bg'] > 0.5 and th['n'] > 3000 and th['q'], f'thesis legible at t=2 s without competing with the question: tagline {th["fs"]}px, sand title layer {th["bg"]:.2f} {th}')
+            th = pg.evaluate('({fs: parseFloat(getComputedStyle(document.getElementById("tagline")).fontSize), n: __start.S.titleN, w: __start.params.w, q: !document.getElementById("doubt").hidden, h: __start.S.h})')
+            check(th['fs'] >= 16 and th['n'] > 3000 and th['w'][3] == 1 and th['q'], f'thesis legible at t=2 s: full sand title with the first question open, tagline {th["fs"]}px {th}')
             nums['tagline_px'] = th['fs']
             lat = pg.evaluate('''() => new Promise(res => { const q0 = document.getElementById('doubt-q').textContent; const t0 = performance.now(); document.querySelector('#opts button').click();
               const tick = () => { const q = document.getElementById('doubt'); const changed = document.getElementById('doubt-q').textContent !== q0 && !q.hidden && +getComputedStyle(q).opacity >= 0.9; if (changed) res(performance.now() - t0); else if (performance.now() - t0 > 2000) res(-1); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); })''')
@@ -203,13 +209,14 @@ def main():
             errs = []
             ctx, pg = new_page(browser, 1440, 900, base=base, errs=errs)
             until(pg, Q_VISIBLE)
-            check(pg.evaluate('document.querySelector("#opts").contains(document.activeElement)'), 'keyboard: focus is already on the first answer option when the question appears')
+            check(pg.evaluate('document.activeElement === document.body'), 'keyboard: the page does not steal focus at load')
             presses = 0
             pg.keyboard.press('Tab'); presses += 1
-            check(pg.evaluate('document.querySelector("#opts").contains(document.activeElement)'), 'keyboard: the first Tab lands on a question option')
+            check(pg.evaluate('document.activeElement.id') == 'skip', 'keyboard: first Tab lands on the skip link')
+            pg.keyboard.press('Tab'); presses += 1
+            check(pg.evaluate('document.querySelector("#opts").contains(document.activeElement) && document.activeElement === document.querySelector("#opts button")'), 'keyboard: second Tab lands on the first answer option')
             ring = pg.evaluate('(() => { const cs = getComputedStyle(document.activeElement); return [cs.outlineStyle, parseFloat(cs.outlineWidth), cs.outlineColor]; })()')
             check(ring[0] != 'none' and ring[1] >= 2, f'keyboard: visible focus ring on that element {ring}')
-            pg.keyboard.press('Shift+Tab'); presses += 1
             for i in range(3):
                 pg.keyboard.press('Enter'); presses += 1
                 if i < 2:

@@ -85,9 +85,10 @@ body:not(.kbd) .opts button:focus{outline:none}
 .draw .leader{fill:none;stroke:var(--red);stroke-width:1}
 
 /* the list as it arrived, faint under the sand: offset from the strands, never colliding */
-.raw{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--ro,.5)}
+.raw{position:fixed;inset:0;z-index:0;pointer-events:none}
 .raw span.cl{visibility:hidden}
-.raw span{position:absolute;left:0;top:0;white-space:nowrap;overflow:hidden;font:400 clamp(9px,.9vw,12px)/1 var(--mono);color:color-mix(in srgb,var(--ink) 52%,transparent)}
+.raw span{position:absolute;left:0;top:0;white-space:nowrap;overflow:hidden;font:400 clamp(9px,.9vw,12px)/1 var(--mono);color:color-mix(in srgb,var(--ink) calc(var(--ra,26)*1%),transparent)}
+.raw span.hl{max-width:none!important;overflow:visible;color:var(--red);font-weight:600;font-size:clamp(12px,1.15vw,15px);text-shadow:0 0 6px var(--bg),0 0 12px var(--bg);z-index:3}
 .raw-cap{position:fixed;z-index:15;left:calc(var(--cx,0)*1px);top:calc(var(--cy,0)*1px);width:calc(var(--cw,300)*1px);margin:0;text-align:center;font:italic 450 clamp(17px,1.6vw,22px)/1.25 var(--serif);text-shadow:0 0 14px var(--bg),0 0 8px var(--bg);pointer-events:none}
 
 /* things that live over the sand, with a clearing behind them */
