@@ -1,0 +1,19 @@
+{
+ "first_question_ms_from_navigation": 707,
+ "first_question_ms_after_first_paint": 428,
+ "forced_waits_after_press_s": [
+  0.0,
+  0.06,
+  0.01
+ ],
+ "longest_forced_wait_s": 0.71,
+ "taps_to_finish": 3,
+ "min_lit_pixels_over_11_positions": 70420,
+ "input_to_changed_frame_ms_p50": 13.0,
+ "input_to_changed_frame_ms_p95": 27.4,
+ "handle_contrast": 16.7,
+ "tagline_px": 18,
+ "next_question_visible_ms_after_answer": 14,
+ "keyboard_presses_from_load_to_result": 5
+}
+Start tests passed

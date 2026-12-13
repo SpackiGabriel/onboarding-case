@@ -42,6 +42,7 @@ const mergePose = createPose([0], 75);
 const questionPose = createPose([0,0,0,0], 42);
 const pulsePose = createPose([1], 55);
 const pointerPose = createPose([0,0,0], 45);
+const manualPose = createPose([0], 55);
 let cardPose = null, cardTarget = 0, cardValue = 0, cardShift = 0, cardMax = Infinity;
 let clockOffset = 0, frameTrace = null;
 const maskLayers = new Map();
@@ -59,6 +60,8 @@ const S = {
 };
 const openQ = () => DOUBT_ORDER.find(k => !S.answers[k]) || null;
 let L = null, G = null, narrow = false, vlab = false, anchor = null;
+let markRects = [], cardBox = null, labelSafety = [], lastClipKey = '', lastAnnotationKey = '';
+const annotationLayers = new Map();
 const els = {
   rail: $('#rail'), doubt: $('#doubt'), q: $('#doubt-q'), ev: $('#doubt-ev'), opts: $('#opts'), ref: $('#doubt-ref'), ack: $('#ack'), result: $('#result'), rawcap: $('#rawcap'),
   dial: $('#dial'), track: $('#track'), knob: $('#knob'), freq: $('#freq'), ticks: $('#ticks'), raw: $('#raw'), tagline: $('#tagline'),
@@ -155,7 +158,7 @@ function placeStatic() {
   els.gridCols.setAttribute('d', colEdges.map(x => `M${x},${R.y0}V${R.y1}`).join(' '));
   els.gridRows.setAttribute('d', [R.y0, ...G.rowY].map(y => `M${R.x0},${y}H${L.haze ? G.guessX : R.x1}`).join(' '));
   const sy = G.rowY[DUP_IDX[0]]; els.strike.setAttribute('x1', R.x0); els.strike.setAttribute('x2', R.x1); els.strike.setAttribute('y1', sy); els.strike.setAttribute('y2', sy);
-  placeRaw(); renderKnob(); placeOver();
+  placeRaw(); cacheMarks(); renderKnob(); placeOver();
 }
 function placePeople() {
   const xs = pplX();
@@ -166,53 +169,77 @@ function placePeople() {
 // the card over the sand sits in clear sand beside its doubt, with a short hairline leader that touches both; one ring on the exact people
 function bbox(rs) { return rs.length ? [Math.min(...rs.map(r => r[0])), Math.min(...rs.map(r => r[1])), Math.max(...rs.map(r => r[2])), Math.max(...rs.map(r => r[3]))] : null; }
 function placeOver() {
-  const R = L.R, W = L.W, H = L.H, dialTop = H - DIAL - 6, k = S.qReady ? openQ() : null, show = { doubt: !els.doubt.hidden, result: !els.result.hidden };
-  els.ring.setAttribute('hidden', ''); els.leader.setAttribute('hidden', ''); anchor = null; S.strikeHide = false;
-  const setBox = (el, x, y, w) => { el.style.setProperty('--ox', Math.round(x)); el.style.setProperty('--oy', Math.round(y)); el.style.setProperty('--ow', Math.round(w)); };
-  if (show.result) {
-    const w = L.wide ? Math.min(640, W * 0.46) : W - 2 * L.pad; setBox(els.result, (W - w) / 2, 0, w);
-    const h = els.result.offsetHeight, y = L.wide ? R.y0 + ((R.y1 - R.y0) - h) / 2 - 6 : dialTop - h - 16; setBox(els.result, (W - w) / 2, Math.max(MAST + 40, y), w);
+  const R=L.R,W=L.W,H=L.H,dialTop=H-DIAL-6,k=S.qReady?openQ():null;
+  const setBox=(el,x,y,w)=>{el.style.setProperty('--ox',Math.round(x));el.style.setProperty('--oy',Math.round(y));el.style.setProperty('--ow',Math.round(w));};
+  anchor=null;
+  if(!els.result.hidden){
+    const w=L.wide?Math.min(640,W*.46):W-2*L.pad;
+    setBox(els.result,(W-w)/2,0,w);
+    const h=els.result.offsetHeight,y=L.wide?R.y0+((R.y1-R.y0)-h)/2-6:dialTop-h-16;
+    setBox(els.result,(W-w)/2,Math.max(MAST+40,y),w);
   }
-  if (show.doubt) {
-    const w = L.wide ? L.zone - 40 : W - 2 * L.pad; setBox(els.doubt, 0, 0, w);
-    const h = els.doubt.offsetHeight, poster = k === 'birthday' && weights(S.h)[3] > 0.5 && !Object.values(S.answers).some(Boolean), hot = poster ? [] : hotRects(k, weights(STOPS[DOUBTS[k].struct])), bb = bbox(hot); let x, y, ly = null, near = null;
-    // Keep the action region anchored at the bottom across all questions.
-    // The evidence moves around it; a visitor can answer again immediately.
-    if (L.wide) {
-      x=R.x1+40;
-      y=clamp(R.y1-h+6,MAST+36,H-DIAL-6-h-6);
-      if(bb) {
-        near=hot.reduce((a,r)=>Math.abs(r[2]-x)<Math.abs(a[2]-x)?r:a);
-        ly=(near[3]-near[1])>(R.y1-R.y0)*.5?R.y0+110:(near[1]+near[3])/2;
-      }
-    } else { x=L.pad; y=dialTop-h-10; }
-    setBox(els.doubt, x, y, w);
-    cardTarget = Math.round(y); cardMax=H-DIAL-6-h-6; S.cardPoster=poster;
-    if (!cardPose || !L.wide || reduced) { cardPose = createPose([cardTarget], 45); cardValue = cardTarget; }
-    cardShift = L.wide?clamp(cardValue,MAST+36,Math.max(MAST+36,cardMax))-cardTarget:0;
-    els.doubt.style.transform = `translateY(${cardShift}px)`;
-    if (bb) {
-      const pad = 12, small = (bb[3] - bb[1]) < (R.y1 - R.y0) * 0.5 && (bb[2] - bb[0]) < (R.x1 - R.x0) * 0.9;
-      if (small && hot.length > 0) { const r = els.ring; r.removeAttribute('hidden'); r.setAttribute('x', bb[0] - pad); r.setAttribute('y', bb[1] - pad); r.setAttribute('width', bb[2] - bb[0] + 2 * pad); r.setAttribute('height', bb[3] - bb[1] + 2 * pad); r.setAttribute('rx', 18); }
-      let d = '';
-      if (L.wide && ly != null) {
-        const yy=clamp(ly,y+16,y+h-16), sx=near[2]+(small?pad:3), ex=x-6;
-        if(Math.abs(yy-ly)<180&&ex>sx) {
-          const mx=(sx+ex)/2; d=`M${sx},${ly} C${mx},${ly} ${mx},${yy} ${ex},${yy}`;
-        }
-      }
-      else if (!L.wide) {
-        const cx = x + w / 2, topY = y, below = hot.filter(r => r[3] < topY - 8);
-        if (below.length) { const r0 = below[below.length - 1], lx = clamp(L.W / 2, r0[0], r0[2]); d = `M${lx},${r0[3] + (small ? pad : 4)} L${lx},${topY + 2}`; }
-      }
-      if (d) { els.leader.removeAttribute('hidden'); els.leader.setAttribute('d', d); }
-      anchor = { bb, box: [x, y, x + w, y + h], k };
-    } else anchor = { bb: null, box: [x, y, x + w, y + h], k };
+  if(!els.doubt.hidden){
+    const w=L.wide?L.zone-40:W-2*L.pad;
+    setBox(els.doubt,0,0,w);
+    const h=els.doubt.offsetHeight,poster=k==='birthday'&&weights(S.h)[3]>.5&&!Object.values(S.answers).some(Boolean);
+    const x=L.wide?R.x1+40:L.pad,y=L.wide?clamp(R.y1-h+6,MAST+36,H-DIAL-6-h-6):dialTop-h-10;
+    setBox(els.doubt,x,y,w);
+    cardTarget=Math.round(y);cardMax=H-DIAL-6-h-6;S.cardPoster=poster;
+    if(!cardPose||!L.wide||reduced){cardPose=createPose([cardTarget],45);cardValue=cardTarget;}
+    cardShift=L.wide?clamp(cardValue,MAST+36,Math.max(MAST+36,cardMax))-cardTarget:0;
+    els.doubt.style.transform=`translateY(${cardShift}px)`;
+    cardBox=[Math.round(x),cardTarget,Math.round(x)+w,cardTarget+h];
+    const hot=poster?[]:hotRects(k,weights(STOPS[DOUBTS[k].struct]));
+    anchor={bb:bbox(hot),box:cardBox.slice(),k};
   }
-  const sy = G.rowY[DUP_IDX[0]], bx = anchor ? anchor.box : null;
-  els.strike.setAttribute('x1', R.x0); els.strike.setAttribute('x2', R.x1);
-  if (bx && sy > bx[1] - 12 && sy < bx[3] + 12 && bx[0] < R.x1) { if (L.wide || bx[2] - bx[0] > (R.x1 - R.x0) * 0.8) S.strikeHide = true; }
   updateMasks();
+}
+
+// Each semantic referent owns a stable SVG layer. Outgoing evidence fades in
+// place; the incoming layer cannot borrow its geometry and jump.
+function annotationLayer(k){
+  if(annotationLayers.has(k))return annotationLayers.get(k);
+  const ring=els.ring.cloneNode(false),leader=els.leader.cloneNode(false);
+  for(const el of [ring,leader]){
+    el.removeAttribute('id');el.removeAttribute('hidden');el.dataset.question=k;
+    el.style.opacity=0;els.ring.parentNode.append(el);
+  }
+  const layer={ring,leader};annotationLayers.set(k,layer);return layer;
+}
+function syncAnnotations(){
+  if(!cardBox)return;
+  const [x,y0,x1,y1]=cardBox,y=y0+cardShift,h=y1-y0,R=L.R;
+  const vw=params.visualW,qw=params.questionW;
+  const key=[L.W,L.H,...cardBox,y.toFixed(2),S.merge.toFixed(4),...vw.map(v=>v.toFixed(4)),...qw.map(v=>v.toFixed(4))].join('|');
+  if(key===lastAnnotationKey)return;lastAnnotationKey=key;
+  for(let j=0;j<DOUBT_ORDER.length;j++){
+    const k=DOUBT_ORDER[j],idx={columns:0,rows:1,people:2}[DOUBTS[k].struct];
+    const layer=annotationLayer(k),hot=hotRects(k,weights(STOPS[DOUBTS[k].struct])),bb=bbox(hot);
+    const opacity=qw[j]*smooth(.5,.9,vw[idx]);
+    if(!bb){layer.ring.style.opacity=0;layer.leader.style.opacity=0;continue;}
+    const [l,t,r,b]=bb,pad=12;
+    // The ring scales continuously with the actual referent, including merge.
+    const small=(1-smooth(.45,.55,(b-t)/(R.y1-R.y0)))*(1-smooth(.85,.95,(r-l)/(R.x1-R.x0)));
+    for(const [a,v] of Object.entries({x:l-pad,y:t-pad,width:r-l+2*pad,height:b-t+2*pad,rx:18}))layer.ring.setAttribute(a,v);
+    layer.ring.style.opacity=opacity*small;
+    let sx,sy,ex,ey,allowed;
+    if(L.wide){
+      const near=hot.reduce((a,b)=>b[2]>a[2]||(b[2]===a[2]&&b[3]>a[3])?b:a);
+      // Connect at the closest point along the actual highlighted strand,
+      // so an anchored lower card can still have a short valid leader.
+      sy=clamp(y+h/2,near[1],near[3]);
+      sx=near[2]+3+9*small;ex=x-6;ey=clamp(sy,y+16,y+h-16);
+      allowed=(1-smooth(145,180,Math.abs(ey-sy)))*smooth(0,12,ex-sx);
+    }else{
+      // Stable referent for the question; fade rather than reselect on crossing.
+      const near=hot.reduce((a,b)=>b[3]>a[3]?b:a);
+      sx=clamp(L.W/2,near[0],near[2]);sy=near[3]+4+8*small;ex=sx;ey=y+2;
+      allowed=smooth(0,22,ey-sy);
+    }
+    const mx=(sx+ex)/2,my=(sy+ey)/2;
+    layer.leader.setAttribute('d',L.wide?`M${sx},${sy} C${mx},${sy} ${mx},${ey} ${ex},${ey}`:`M${sx},${sy} C${sx},${my} ${ex},${my} ${ex},${ey}`);
+    layer.leader.style.opacity=opacity*allowed;
+  }
 }
 // clearing halos behind type: the sand parts around everything that must be read
 function updateMasks() {
@@ -238,11 +265,55 @@ function updateMasks() {
     else maskLayers.set(key,{rect:r,rectPose:createPose(r,35),on:true,pose:createPose([key==='mast'||key==='dial'||(key==='doubt'&&!Object.values(S.answers).some(Boolean))?1:0],35)});
   }
   S.maskRects = out;
-  const over = ['doubt', 'ack', 'result'].map(k => vis(els[k])).filter(Boolean).map(r => [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6]);
-  for (const li of $$('.marks li')) { const r = li.getBoundingClientRect(); li.classList.toggle('cl', over.some(m => r.left < m[2] && r.right > m[0] && r.top < m[3] && r.bottom > m[1])); }
-  for (const [sp, l, t0, r, b] of S.rawRects || []) sp.classList.toggle('cl', base.some((m, i) => i > 0 && l < m[2] && r > m[0] && t0 < m[3] && b > m[1]));
+  // Immediate exclusion is only a readability safeguard. Visual fade/reveal
+  // uses the continuously moving presentation masks every draw.
+  labelSafety=[];
+  for(const [key,r] of targets){
+    if(key==='mast'||key==='dial'||key==='cap'||key==='rail'||key==='doubt'||key==='ack'||key==='result')
+      labelSafety.push({key,rect:r});
+  }
+  syncLabelClipping(true);
+
 }
 
+function cacheMarks(){
+  const xs=pplX();
+  markRects=$$('.marks li').map(el=>{
+    const r=el.getBoundingClientRect(),person=el.parentNode===els.mPpl?+el.dataset.k:null;
+    return {el,rect:[r.left,r.top,r.right,r.bottom],person,x:person===null?0:xs[person]};
+  });
+  lastClipKey='';
+}
+function gapBetween(a,b){
+  return Math.hypot(Math.max(b[0]-a[2],a[0]-b[2],0),Math.max(b[1]-a[3],a[1]-b[3],0));
+}
+function syncLabelClipping(force=false){
+  if(!L)return;
+  const y=cardTarget+cardShift,mask=params.masks, xs=pplX();
+  const key=[S.merge.toFixed(3),y.toFixed(2),...mask.flat().map(v=>v.toFixed(2))].join('|');
+  if(!force&&key===lastClipKey)return;lastClipKey=key;
+  const safe=labelSafety.map(({key,rect:r})=>key==='doubt'?[r[0],r[1]+y,r[2],r[3]+y]:r);
+  const apply=(el,r)=>{
+    if(el.hidden)return;
+    const blocked=safe.some(m=>gapBetween(r,m)===0);
+    let vis=1;
+    for(const m of mask){
+      const d=gapBetween(r,m);
+      vis*=1-m[4]*(1-smooth(0,22,d));
+    }
+    for(const m of safe)vis*=smooth(0,16,gapBetween(r,m));
+    el.classList.toggle('cl',blocked);el.style.setProperty('--clip',blocked?'0':vis.toFixed(3));
+  };
+  for(const m of markRects){
+    const dx=m.person===null?0:xs[m.person]-m.x;
+    apply(m.el,[m.rect[0]+dx,m.rect[1],m.rect[2]+dx,m.rect[3]]);
+  }
+  for(const [el,l,t,r,b] of S.rawRects||[])apply(el,[l,t,r,b]);
+  const sy=G.rowY[DUP_IDX[0]],sr=[L.R.x0,sy-1,L.R.x1,sy+1];
+  S.strikeHide=safe.some(m=>gapBetween(sr,m)===0);
+  let strike=1;for(const m of mask)strike*=1-m[4]*(1-smooth(0,16,gapBetween(sr,m)));
+  S.strikeAlpha=S.strikeHide?0:strike;
+}
 function syncOver(now) {
   if(cardPose) {
     cardValue=cardPose.sample([cardTarget],now,reduced).value[0];
@@ -258,6 +329,7 @@ function syncOver(now) {
       params.masks.push([r[0],r[1]+shift,r[2],r[3]+shift,amp]);params.maskKeys.push(key);
     }
   }
+  syncAnnotations(); syncLabelClipping();
 }
 
 // ---------- handle ----------
@@ -307,7 +379,7 @@ bindCanvas();
 function pushTrail(e) {
   if (reduced) return;
   const now=performance.now();
-  if(now-pointerAt>1800) pointerPose.reset([e.clientX,e.clientY,0],now);
+  if(now-pointerAt>1800&&(!params.trail.length||params.trail[0][2]<1e-6)) pointerPose.reset([e.clientX,e.clientY,0],now);
   S.motionAt=pointerAt=now; pointerTarget=[e.clientX,e.clientY,1]; requestDraw();
 }
 function trailParams(now) {
@@ -434,12 +506,12 @@ function syncParams(now) {
   const pulse=pulsePose.sample([pulseTarget],now,reduced).value[0];
   const motion = wake.sample(w, now, reduced), vw=motion.visualW;
   const questionW=questionPose.sample([...DOUBT_ORDER.map(q=>q===k?1:0),S.qReady&&!openQ()?1:0],now,reduced).value;
-  const hotAmp=questionW.slice(0,3).reduce((s,v)=>s+v,0);
+  const hotAmp=questionW.slice(0,3).reduce((s,v)=>s+v,0),manual=manualPose.sample([S.userMoved?1:0],now,reduced).value[0];
   Object.assign(params, motion, { pulse, questionW });
   Object.assign(params, {
     res: [L.W, L.H], dpr: Math.min(devicePixelRatio || 1, 2) * (L.W < 700 ? 1.1 : 1.15), time: reduced ? 0 : (now-clockOffset) / 1000, jit: pulse, w,
     rect: [L.R.x0, L.R.y0, L.R.x1, L.R.y1], colX: G.colX, guessX: G.guessX, rowY: LIVE_IDX.map(i => G.rowY[i]), pplX: pplX(),
-    hot: DOUBT_ORDER.flatMap((q,i)=>{const idx={columns:0,rows:1,people:2}[DOUBTS[q].struct];return hotRegions(q,S.userMoved?vw:vw.map((v,j)=>j===idx?v:0),questionW[i]);}), hotAmp, quiet: 1-.38*hotAmp*(1-vw[3]), dark: isDark(), trail: trailParams(now), haze: L.haze, titleBg: S.titleBg
+    hot: DOUBT_ORDER.flatMap((q,i)=>{const idx={columns:0,rows:1,people:2}[DOUBTS[q].struct];return hotRegions(q,vw.map((v,j)=>j===idx?v:v*manual),questionW[i]);}), hotAmp, quiet: 1-.38*hotAmp*(1-vw[3]), dark: isDark(), trail: trailParams(now), haze: L.haze, titleBg: S.titleBg
   });
   return w;
 }
@@ -450,7 +522,7 @@ const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u
 function frameDom(w) {
   const k = S.qReady && !dlgOpen() ? openQ() : null, d = dominant(S.h);
   const o = [smooth(0.2, 0.7, w[0]), smooth(0.3, 0.8, w[1]), smooth(0.3, 0.8, w[2]), 1 - smooth(0.2, 0.8, w[3])].map(v => v.toFixed(2));
-  const vw = params.visualW, qw=params.questionW, key = [o.join(), vw.map(v=>v.toFixed(2)).join(), qw.map(v=>v.toFixed(2)).join(), k, d, S.merge.toFixed(3), S.h.toFixed(3), cardShift.toFixed(1), els.result.hidden, S.strikeHide, !!anchor].join('|');
+  const vw = params.visualW, qw=params.questionW, key = [o.join(), vw.map(v=>v.toFixed(2)).join(), qw.map(v=>v.toFixed(2)).join(), k, d, S.merge.toFixed(3), S.h.toFixed(3), cardShift.toFixed(1), els.result.hidden, S.strikeHide, S.strikeAlpha?.toFixed(3), !!anchor].join('|');
   if (key === lastKey) return; lastKey = key;
   $$('li', els.mCols).forEach(li => li.style.setProperty('--o', o[0]));
   $$('li', els.mRows).forEach(li => { const i = +li.dataset.i, hot = DOUBT_ORDER.reduce((a,q,j)=>a+(DOUBTS[q].rows.includes(i)?qw[j]:0),0); li.classList.toggle('hot',hot>.5); li.style.setProperty('--hot',hot.toFixed(3)); li.style.setProperty('--o', o[1]); });
@@ -465,8 +537,7 @@ function frameDom(w) {
   els.gridRows.style.strokeDashoffset = (1 - gridR).toFixed(3);
   const refuse = +o[0] * (k === 'city' || k === 'person' ? 1 : 1);
   els.gLine.style.opacity = (refuse * 0.9).toFixed(2); els.gX.style.opacity = refuse.toFixed(2); $('li', els.mGuess).style.setProperty('--o', refuse.toFixed(2));
-  els.strike.style.opacity = S.strikeHide ? 0 : o[1];
-  if (anchor && anchor.k) { const idx = { columns: 0, rows: 1, people: 2 }[DOUBTS[anchor.k].struct], lo = smooth(.5,.9,w[idx])*qw[DOUBT_ORDER.indexOf(anchor.k)]; els.ring.style.opacity = lo; els.leader.style.opacity = lo*(1-smooth(0,60,Math.abs(cardShift))); }
+  els.strike.style.opacity = (+o[1]*(S.strikeAlpha??1)).toFixed(3);
   const base = (0.18 * w[3] + 0.64 * vw[0] + 0.52 * vw[1] + 0.07 * vw[2]) * (vlab ? 1.05 : 1);
   els.raw.style.setProperty('--ra', (base*(1-.25*params.hotAmp*(1-w[3]))*52).toFixed(1));
   // Keep the two source rows recognizable, but don't make them compete with the poster.
@@ -494,21 +565,22 @@ function renderFrame(now) {
     now,h:S.h,draw:S.draws,rawW:[...params.w],visualW:[...params.visualW],fastW:[...params.fastW],slowW:[...params.slowW],
     questionW:[...params.questionW],question:els.doubt.hidden?null:openQ(),result:!els.result.hidden,
     merge:S.merge,hot:params.hot.map(r=>[...r]),masks:params.masks.map((r,i)=>({key:params.maskKeys[i],rect:[...r]})),cardShift,
-    pulse:params.pulse,quiet:params.quiet,energy:params.energy,renderer:sim.kind,count:sim.count
+    pulse:params.pulse,quiet:params.quiet,trail:params.trail.map(r=>[...r]),energy:params.energy,renderer:sim.kind,count:sim.count,
+    annotations:[...annotationLayers].map(([key,{ring,leader}])=>({key,ring:+ring.style.opacity,leader:+leader.style.opacity,path:leader.getAttribute('d')}))
   });
 }
 function loop(now) { if (!running) return; loopId = requestAnimationFrame(loop); last=now; renderFrame(now);  }
-function start() { if (running || reduced || document.hidden || sim.lost.v) return; running = true; last = performance.now(); wake.rebaseTime(last); mergePose.rebaseTime(last); questionPose.rebaseTime(last); pulsePose.rebaseTime(last); pointerPose.rebaseTime(last); cardPose?.rebaseTime(last); for(const layer of maskLayers.values()){layer.pose.rebaseTime(last);layer.rectPose.rebaseTime(last);} loopId = requestAnimationFrame(loop); }
+function start() { if (running || reduced || document.hidden || sim.lost.v) return; running = true; last = performance.now(); wake.rebaseTime(last); mergePose.rebaseTime(last); questionPose.rebaseTime(last); pulsePose.rebaseTime(last); pointerPose.rebaseTime(last); manualPose.rebaseTime(last); cardPose?.rebaseTime(last); for(const layer of maskLayers.values()){layer.pose.rebaseTime(last);layer.rectPose.rebaseTime(last);} loopId = requestAnimationFrame(loop); }
 function stop() { running = false; cancelAnimationFrame(loopId); }
-function requestDraw() { if (running) return; if (drawQ) return; drawQ = requestAnimationFrame(() => { drawQ = 0; renderFrame(performance.now()); }); }
+function requestDraw() { if (running || document.hidden) return; if (drawQ) return; drawQ = requestAnimationFrame(() => { drawQ = 0; renderFrame(performance.now()); }); }
 let hiddenAt = null;
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { hiddenAt = performance.now(); stop(); }
+  if (document.hidden) { hiddenAt = performance.now(); stop(); if(drawQ){cancelAnimationFrame(drawQ);drawQ=0;} }
   else { if(hiddenAt!==null){
     const elapsed=performance.now()-hiddenAt;
     if(S.auto)S.auto.t0+=elapsed;
     S.motionAt+=elapsed; if(Number.isFinite(pointerAt))pointerAt+=elapsed; clockOffset+=elapsed;
-  } hiddenAt=null; start(); }
+  } hiddenAt=null; if(reduced)requestDraw();else start(); }
 });
 
 // ---------- resize / relayout ----------
@@ -629,6 +701,8 @@ applyCopy(); buildTabs();
 els.freq.value = Math.round(S.h * 100);
 resize();
 await buildTitle();
+// Font metrics may have changed while preparing the initial sand title.
+document.fonts.ready.then(()=>{if(L){placeRaw();cacheMarks();updateMasks();requestDraw();}});
 S.readyMs = Math.round(performance.now());
 S.motionAt = performance.now();
 if (reduced) { S.qReady = true; renderFlow(); requestDraw(); }

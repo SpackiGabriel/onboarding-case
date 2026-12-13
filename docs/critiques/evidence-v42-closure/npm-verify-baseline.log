@@ -1,0 +1,24 @@
+
+> unfold@0.1.0 verify
+> node scripts/check.mjs && node scripts/test-http.mjs && python3 scripts/test-browser.py && python3 scripts/test-previews.py
+
+Static links/assets, public surface and workflow guard smoke checks passed
+/ 200
+/onboarding-case/ 200
+/onboarding-case/pt.html 200
+/onboarding-case/style.css 200
+/onboarding-case/theme.js 200
+404 route passed
+12 browser combinations passed; no-JS navigation and root HTTP passed
+12 experimental browser combinations passed; no-JS summary passed
+12 experimental browser combinations passed; no-JS summary passed
+12 experimental browser combinations passed; no-JS summary passed
+FAIL rule 10: first settle in 5462 ms with zero inputs (limit 5000)
+plate test: 1 FAIL
+Public preview gallery and isolated progress passed
+Traceback (most recent call last):
+  File "/home/spacki/projects/unfold-motion/scripts/test-previews.py", line 45, in <module>
+    subprocess.run([sys.executable,'scripts/test-plate.py','--quick'],cwd=ROOT,check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/spacki/projects/unfold-motion/.venv/bin/python3', 'scripts/test-plate.py', '--quick']' returned non-zero exit status 1.
