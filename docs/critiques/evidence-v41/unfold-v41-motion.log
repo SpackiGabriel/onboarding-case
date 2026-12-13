@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/spacko/projects/unfold-wt/start/scripts/test-start-motion.py", line 95, in <module>
+    capture(browser,1440,900,'en','dark')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spacko/projects/unfold-wt/start/scripts/test-start-motion.py", line 56, in capture
+    check(max(f[1]['energy'] for f in frames)>0.05,'first transition must have a visible wake')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spacko/projects/unfold-wt/start/scripts/test-start-motion.py", line 18, in check
+    raise AssertionError(message)
+AssertionError: first transition must have a visible wake

@@ -1,0 +1,458 @@
+[
+  {
+    "scenario": "1440-en-dark",
+    "trace_frames": 46,
+    "peak_energy": 1,
+    "final_energy": 0,
+    "frames": [
+      {
+        "file": "00-opening.png",
+        "h": 0.12,
+        "w": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visualW": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "energy": 0,
+        "pulse": 0.9122821906927648,
+        "now": 3050.0999999940395,
+        "question": "Marina Duarte's birthday is 03/04. Which date?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "01-first-settled.png",
+        "h": 0.64,
+        "w": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "visualW": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "energy": 0,
+        "pulse": 0.7325881548789839,
+        "now": 6174.699999988079,
+        "question": "Caio, Lia and Beto have no city. What goes there?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "02-question-3.png",
+        "h": 0.9,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0.052797558884826,
+          0.947202441115174,
+          0
+        ],
+        "energy": 0.10031536188116935,
+        "pulse": 1,
+        "now": 7514.0999999940395,
+        "question": "Marina Duarte has two emails. Same person?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "03-result-arrival.png",
+        "h": 0.9,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "energy": 0,
+        "pulse": 1,
+        "now": 8375.59999999404,
+        "question": "Marina Duarte has two emails. Same person?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "04-result-settled.png",
+        "h": 0.9,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "energy": 0,
+        "pulse": 0.8277114879968417,
+        "now": 10181.899999976158,
+        "question": "Marina Duarte has two emails. Same person?",
+        "renderer": "webgl2"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "scenario": "390-pt-light",
+    "trace_frames": 126,
+    "peak_energy": 1,
+    "final_energy": 0,
+    "frames": [
+      {
+        "file": "00-opening.png",
+        "h": 0.12,
+        "w": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visualW": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "energy": 0,
+        "pulse": 1,
+        "now": 945.3999999761581,
+        "question": "Aniversário da Marina Duarte: 03/04. Qual data?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "01-first-settled.png",
+        "h": 0.64,
+        "w": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "visualW": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "energy": 0,
+        "pulse": 0.7857303999368921,
+        "now": 3538.7999999821186,
+        "question": "Caio, Lia e Beto estão sem cidade. Qual cidade?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "02-question-3.png",
+        "h": 0.6851394417111069,
+        "w": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "visualW": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "energy": 0,
+        "pulse": 1,
+        "now": 4050.199999988079,
+        "question": "Marina Duarte tem dois e-mails. Mesma pessoa?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "03-result-arrival.png",
+        "h": 0.8580161301613959,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0.09478092836931147,
+          0.9052190716306886,
+          0
+        ],
+        "energy": 0.1800837639016917,
+        "pulse": 1,
+        "now": 4506.299999982119,
+        "question": "Marina Duarte tem dois e-mails. Mesma pessoa?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "04-result-settled.png",
+        "h": 0.9,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "energy": 0,
+        "pulse": 1,
+        "now": 5893.5,
+        "question": "Marina Duarte tem dois e-mails. Mesma pessoa?",
+        "renderer": "webgl2"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "scenario": "320-pt-dark-rm",
+    "trace_frames": 133,
+    "peak_energy": 0,
+    "final_energy": 0,
+    "frames": [
+      {
+        "file": "00-opening.png",
+        "h": 0.12,
+        "w": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visualW": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "energy": 0,
+        "pulse": 0,
+        "now": 531.8000000119209,
+        "question": "Aniversário da Marina Duarte: 03/04. Qual data?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "01-first-settled.png",
+        "h": 0.64,
+        "w": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "visualW": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "energy": 0,
+        "pulse": 0,
+        "now": 2899.100000023842,
+        "question": "Caio, Lia e Beto estão sem cidade. Qual cidade?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "02-question-3.png",
+        "h": 0.9,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "energy": 0,
+        "pulse": 0,
+        "now": 3064.5,
+        "question": "Marina Duarte tem dois e-mails. Mesma pessoa?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "03-result-arrival.png",
+        "h": 0.9,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "energy": 0,
+        "pulse": 0,
+        "now": 3183.100000023842,
+        "question": "Marina Duarte tem dois e-mails. Mesma pessoa?",
+        "renderer": "webgl2"
+      },
+      {
+        "file": "04-result-settled.png",
+        "h": 0.9,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "energy": 0,
+        "pulse": 0,
+        "now": 4460.600000023842,
+        "question": "Marina Duarte tem dois e-mails. Mesma pessoa?",
+        "renderer": "webgl2"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "scenario": "390-en-dark-2d",
+    "trace_frames": 132,
+    "peak_energy": 1,
+    "final_energy": 0,
+    "frames": [
+      {
+        "file": "00-opening.png",
+        "h": 0.12,
+        "w": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visualW": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "energy": 0,
+        "pulse": 1,
+        "now": 929.0999999940395,
+        "question": "Marina Duarte's birthday is 03/04. Which date?",
+        "renderer": "canvas2d"
+      },
+      {
+        "file": "01-first-settled.png",
+        "h": 0.64,
+        "w": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "visualW": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "energy": 0,
+        "pulse": 0.7874334084210091,
+        "now": 3434.399999976158,
+        "question": "Caio, Lia and Beto have no city. What goes there?",
+        "renderer": "canvas2d"
+      },
+      {
+        "file": "02-question-3.png",
+        "h": 0.7079478079644035,
+        "w": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "visualW": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "energy": 0,
+        "pulse": 1,
+        "now": 3918.199999988079,
+        "question": "Marina Duarte has two emails. Same person?",
+        "renderer": "canvas2d"
+      },
+      {
+        "file": "03-result-arrival.png",
+        "h": 0.8065573310890173,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0.41369658095601364,
+          0.5863034190439863,
+          0
+        ],
+        "energy": 0.7860235038164259,
+        "pulse": 1,
+        "now": 4238,
+        "question": "Marina Duarte has two emails. Same person?",
+        "renderer": "canvas2d"
+      },
+      {
+        "file": "04-result-settled.png",
+        "h": 0.9,
+        "w": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "visualW": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "energy": 0,
+        "pulse": 1,
+        "now": 5603.5999999940395,
+        "question": "Marina Duarte has two emails. Same person?",
+        "renderer": "canvas2d"
+      }
+    ],
+    "errors": []
+  }
+]

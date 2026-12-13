@@ -1,0 +1,20 @@
+FAIL next question visible within 250 ms of an answer (261 ms)
+{
+ "first_question_ms_from_navigation": 1400,
+ "first_question_ms_after_first_paint": 613,
+ "forced_waits_after_press_s": [
+  0.27,
+  0.01,
+  0.09
+ ],
+ "longest_forced_wait_s": 1.4,
+ "taps_to_finish": 3,
+ "min_lit_pixels_over_11_positions": 68693,
+ "input_to_changed_frame_ms_p50": 52.9,
+ "input_to_changed_frame_ms_p95": 77.2,
+ "handle_contrast": 16.7,
+ "tagline_px": 18,
+ "next_question_visible_ms_after_answer": 261,
+ "keyboard_presses_from_load_to_result": 5
+}
+1 FAILED
