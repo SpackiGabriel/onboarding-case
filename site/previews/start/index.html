@@ -16,13 +16,13 @@
 <body data-view="plate">
 <div class="raw" id="raw" aria-hidden="true"></div>
 <canvas id="sand" aria-hidden="true"></canvas>
+<a class="skip" id="skip" href="#doubt">Skip to the question</a>
 <header class="mast">
   <span class="brand"><span class="mk">Unfold</span><span class="tagl" id="tagline">The psychology of getting started.</span></span>
   <span class="sp"></span>
-  <button type="button" id="b-work" aria-haspopup="dialog">Done without asking</button>
   <button type="button" id="b-more" popovertarget="more" aria-expanded="false" aria-label="Why it felt easy · Where it comes from · Research · About">&middot;&middot;&middot;</button>
   <div id="more" popover>
-    <button type="button" id="b-work2" class="only-narrow" aria-haspopup="dialog">Done without asking</button>
+    <button type="button" id="b-work" aria-haspopup="dialog">The work</button>
     <button type="button" id="b-why" aria-haspopup="dialog">Why it felt easy</button>
     <button type="button" id="b-case" aria-haspopup="dialog">Where it comes from</button>
     <button type="button" id="b-research" aria-haspopup="dialog">Research</button>
@@ -43,9 +43,8 @@
   <section class="result over" id="result" hidden aria-labelledby="res-n">
     <p class="big"><strong class="num" id="res-n"></strong> <span id="res-u"></span></p>
     <p class="sent" id="res-s"></p>
-    <p class="count" id="res-c"></p>
-    <p class="line" id="res-l"></p>
-    <div class="acts"><button type="button" class="primary" id="r-why"></button><button type="button" class="link" id="r-work"></button><button type="button" class="quiet" id="h-keep"></button></div>
+    <div class="principle"><p class="count" id="res-c"></p><p class="line" id="res-l"></p></div>
+    <div class="acts"><button type="button" class="primary" id="r-why"></button><div class="acts2"><button type="button" class="link" id="r-work"></button><button type="button" class="quiet" id="h-keep"></button></div></div>
     <p class="kept" id="offer-t"></p>
   </section>
   <div class="dial" id="dial">
@@ -60,7 +59,7 @@
 <div class="live sr" id="live" role="status" aria-live="polite"></div>
 <noscript><table class="nojs"><caption>Synthetic contact list, as exported.</caption><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">City</th><th scope="col">Birthday</th><th scope="col">Group</th></tr></thead><tbody><tr><td>Marina Duarte</td><td>marina@studio.com</td><td>+55 11 91234-5678</td><td>São Paulo</td><td>03/04</td><td>Work</td></tr><tr><td>Caio Mendes</td><td>caio.m@mail.com</td><td>+55 11 98765-4321</td><td></td><td>25/12</td><td>Friend</td></tr><tr><td>Lia Ferraz</td><td>lia@ferraz.net</td><td>+55 11 99876-1234</td><td></td><td>14/07</td><td>Family</td></tr><tr><td>Beto Reis</td><td>beto.reis@mail.com</td><td>+55 11 97654-3210</td><td></td><td>31/01</td><td>Friend</td></tr><tr><td>Marina Duarte</td><td>marina.d@mail.com</td><td>+55 11 91234-5678</td><td>São Paulo</td><td>03/04</td><td>Friend</td></tr><tr><td>Tomás Prado</td><td>tomas@prado.io</td><td>+55 11 93456-7890</td><td>São Paulo</td><td>18/09</td><td>Work</td></tr><tr><td>Tomás Prado</td><td>tomas@prado.io</td><td>+55 11 93456-7890</td><td>São Paulo</td><td>18/09</td><td>Work</td></tr><tr><td>Iris Costa</td><td>iris.costa@mail.com</td><td>+55 41 92345-6789</td><td>Curitiba</td><td>19/11</td><td>Family</td></tr><tr><td>Otto Klein</td><td>otto@klein.de</td><td>+49 30 1234567</td><td>Berlin</td><td>22/02</td><td>Work</td></tr></tbody></table></noscript>
 <dialog id="panel" aria-labelledby="panel-h" closedby="any"><div class="pbox">
-  <header class="phead"><h1 id="panel-h"></h1><form method="dialog"><button value="close" id="panel-close"></button></form></header>
+  <header class="phead"><h1 id="panel-h" class="sr"></h1><form method="dialog"><button value="close" id="panel-close"></button></form></header>
   <div role="tablist" id="tabs" aria-label="Start with what you have."></div>
   <div id="tp-work" role="tabpanel" aria-labelledby="tab-work" hidden></div>
   <div id="tp-why" role="tabpanel" aria-labelledby="tab-why" hidden></div>

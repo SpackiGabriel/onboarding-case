@@ -58,8 +58,8 @@ export function dominant(h) {
 
 // ---- geometry. R = { x0, y0, x1, y1 } grain rectangle in CSS px ----
 export const COL_N = 6, GUESS_FRAC = 0.4; // the refused seventh column is half a column wide
-export function geom(R) {
-  const rw = R.x1 - R.x0, rh = R.y1 - R.y0, colW = rw / (COL_N + GUESS_FRAC), rowH = rh / NROWS;
+export function geom(R, haze = true) {
+  const rw = R.x1 - R.x0, rh = R.y1 - R.y0, colW = rw / (COL_N + (haze ? GUESS_FRAC : 0)), rowH = rh / NROWS;
   const colX = Array.from({ length: COL_N }, (_, j) => R.x0 + j * colW + 1);
   const rowY = Array.from({ length: NROWS }, (_, i) => R.y0 + (i + 1) * rowH - 3); // lines sit under their row's text
   const rowMid = Array.from({ length: NROWS }, (_, i) => R.y0 + (i + 0.5) * rowH);
@@ -68,13 +68,14 @@ export function geom(R) {
 }
 // person lines. people = distinct persons in sheet order; Marina has two lines until the visitor says "one person".
 export const PERSON_LINES = Object.freeze([
-  { person: 'Marina Duarte', rows: [0] }, { person: 'Marina Duarte', rows: [4] }, { person: 'Caio Mendes', rows: [1] }, { person: 'Lia Ferraz', rows: [2] },
-  { person: 'Beto Reis', rows: [3] }, { person: 'Tomás Prado', rows: [5, 6] }, { person: 'Iris Costa', rows: [7] }, { person: 'Otto Klein', rows: [8] }
+  { person: 'Caio Mendes', rows: [1] }, { person: 'Lia Ferraz', rows: [2] }, { person: 'Beto Reis', rows: [3] }, { person: 'Tomás Prado', rows: [5, 6] },
+  { person: 'Iris Costa', rows: [7] }, { person: 'Otto Klein', rows: [8] }, { person: 'Marina Duarte', rows: [0] }, { person: 'Marina Duarte', rows: [4] }
 ]);
+export const MARINA_LINES = Object.freeze([6, 7]); // the pair that can merge, nearest the question card
 export function peopleX(R, merge) { // merge 0..1
   const rw = R.x1 - R.x0, n8 = PERSON_LINES.length, p8 = rw / n8, p7 = rw / (n8 - 1);
   const a = PERSON_LINES.map((_, k) => R.x0 + (k + 0.5) * p8);
-  const b = PERSON_LINES.map((_, k) => R.x0 + (Math.max(0, k - 1) + 0.5) * p7);
+  const b = PERSON_LINES.map((_, k) => R.x0 + (Math.min(k, 6) + 0.5) * p7);
   return a.map((x, k) => x + (b[k] - x) * merge);
 }
 

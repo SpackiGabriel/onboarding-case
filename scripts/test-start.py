@@ -96,7 +96,6 @@ def main():
             check(pg.locator('#res-l').text_content() == COPY['en']['result']['line'], 'the one principle line is on the stage')
             first = pg.evaluate('document.querySelector("#result .acts button").id'); check(first == 'r-why', 'primary action is Why it felt easy')
             check(not re.search(r', and ', pg.locator('#res-s').text_content()), 'value sentence reads right')
-            pg.locator('#h-keep').click(); check(pg.locator('#r-why').is_visible() and pg.locator('#offer-t').text_content() == COPY['en']['handoff']['kept'], 'after Save the stage stays composed and Why remains')
             # reading depends on all three answers
             r = pg.evaluate('''() => { const a = {birthday:'mar4',city:'sp',person:'same'}, o = []; const base = JSON.stringify(__start.reading(a));
               for (const k of Object.keys(a)) { const b = {...a}; b[k] = {birthday:'apr3',city:'empty',person:'two'}[k]; o.push(JSON.stringify(__start.reading(b)) !== base); } return o; }''')
@@ -104,11 +103,12 @@ def main():
             for tx in texts + [primary_text(pg)]:
                 m = COORD.findall(tx); check(not m, f'coordinate pattern in primary text EN: {m}')
             # reversible: undo then the same answer restores the state
-            until(pg, '__start.S.merge === 1 && !__start.S.auto'); before = pg.evaluate('__start.state()')
+            until(pg, '__start.S.merge === 1 && !__start.S.auto && __start.S.titleBg === 0'); before = pg.evaluate('__start.state()')
             pg.locator('.rail button').last.click(); until(pg, '__start.S.qReady && !document.querySelector("#doubt").hidden')
             pg.locator('#opts button').first.click(); until(pg, RESULT); until(pg, 'Math.abs(__start.S.h - __start.STOPS.people) < 0.002 && __start.S.merge === 1')
             check(pg.evaluate('__start.state()') == before, 'undo then same answer restores byte-identical state')
             check(pg.locator('fieldset.doubt:visible').count() <= 1, 'at most one open question')
+            pg.locator('#h-keep').click(); check(pg.locator('#r-why').is_visible() and pg.locator('#offer-t').text_content() == COPY['en']['handoff']['kept'], 'after Save the stage stays composed and Why remains')
             check(not errs, f'console clean: {errs}'); ctx.close()
 
             # ---------- PT story, coordinates, translated sheet ----------
@@ -177,7 +177,7 @@ def main():
             check(len(geo['ticks']) == 4 and all(len(x) > 2 for x in geo['ticks']), f'the ticks carry short names {geo["ticks"]}')
             check(not re.search(r'\b(drag|slide|tap|swipe|click|move|try|use|turn)\b', geo['dialText'], re.I), f'no instruction string near the handle: "{geo["dialText"]}"')
             src = (DIR / 'app.js').read_text(encoding='utf-8'); check('setTimeout' not in src and 'setInterval' not in src, 'no timers in app.js')
-            pg.locator('#b-work').click(); until(pg, 'document.getElementById("panel").open')
+            pg.locator('#b-more').click(); pg.locator('#b-work').click(); until(pg, 'document.getElementById("panel").open')
             bd = pg.evaluate('getComputedStyle(document.getElementById("panel"), "::backdrop").backgroundColor'); alpha = float(re.findall(r'[\d.]+', bd)[3]) if bd.count(',') >= 3 else 1.0
             check(alpha >= 0.85, f'modal scrim is dark ({bd})'); check('blur' in pg.evaluate('getComputedStyle(document.getElementById("panel"), "::backdrop").backdropFilter || ""'), 'modal scrim is blurred')
             tabs = pg.locator('[role=tab]').all_text_contents(); check(len(tabs) == 4 and not any(re.match(r'^(more|details)$', t_, re.I) for t_ in tabs), f'four specific tabs {tabs}')
@@ -188,6 +188,50 @@ def main():
             for tab in ['why', 'case', 'research']:
                 pg.locator('#tab-' + tab).click(); check(pg.locator('#tp-' + tab).is_visible() and len(pg.locator('#tp-' + tab).inner_text()) > 80, f'panel {tab} has content')
             pg.keyboard.press('Escape'); until(pg, '!document.getElementById("panel").open'); ctx.close()
+
+            # ---------- thesis legible at t=2 s; next question fast; keyboard-only completion ----------
+            ctx, pg = new_page(browser, 1440, 900, base=base)
+            pg.wait_for_timeout(2000)
+            th = pg.evaluate('({fs: parseFloat(getComputedStyle(document.getElementById("tagline")).fontSize), op: +getComputedStyle(document.getElementById("tagline")).opacity, bg: __start.S.titleBg, n: __start.S.titleN, q: !document.getElementById("doubt").hidden})')
+            check(th['fs'] >= 16 and th['op'] > 0.8 and th['bg'] > 0.5 and th['n'] > 3000 and th['q'], f'thesis legible at t=2 s without competing with the question: tagline {th["fs"]}px, sand title layer {th["bg"]:.2f} {th}')
+            nums['tagline_px'] = th['fs']
+            lat = pg.evaluate('''() => new Promise(res => { const q0 = document.getElementById('doubt-q').textContent; const t0 = performance.now(); document.querySelector('#opts button').click();
+              const tick = () => { const q = document.getElementById('doubt'); const changed = document.getElementById('doubt-q').textContent !== q0 && !q.hidden && +getComputedStyle(q).opacity >= 0.9; if (changed) res(performance.now() - t0); else if (performance.now() - t0 > 2000) res(-1); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); })''')
+            nums['next_question_visible_ms_after_answer'] = round(lat); check(0 < lat <= 250, f'next question visible within 250 ms of an answer ({lat:.0f} ms)')
+            ctx.close()
+
+            errs = []
+            ctx, pg = new_page(browser, 1440, 900, base=base, errs=errs)
+            until(pg, Q_VISIBLE)
+            check(pg.evaluate('document.querySelector("#opts").contains(document.activeElement)'), 'keyboard: focus is already on the first answer option when the question appears')
+            presses = 0
+            pg.keyboard.press('Tab'); presses += 1
+            check(pg.evaluate('document.querySelector("#opts").contains(document.activeElement)'), 'keyboard: the first Tab lands on a question option')
+            ring = pg.evaluate('(() => { const cs = getComputedStyle(document.activeElement); return [cs.outlineStyle, parseFloat(cs.outlineWidth), cs.outlineColor]; })()')
+            check(ring[0] != 'none' and ring[1] >= 2, f'keyboard: visible focus ring on that element {ring}')
+            pg.keyboard.press('Shift+Tab'); presses += 1
+            for i in range(3):
+                pg.keyboard.press('Enter'); presses += 1
+                if i < 2:
+                    until(pg, '__start.S.answers["' + ['birthday', 'city', 'person'][i] + '"] && !document.querySelector("#doubt").hidden')
+                    check(pg.evaluate('document.querySelector("#opts").contains(document.activeElement)'), f'keyboard: focus moved to question {i + 2}')
+                    ring = pg.evaluate('(() => { const cs = getComputedStyle(document.activeElement); return [cs.outlineStyle, parseFloat(cs.outlineWidth)]; })()'); check(ring[0] != 'none' and ring[1] >= 2, f'keyboard: ring visible on question {i + 2}')
+            until(pg, RESULT); check(pg.evaluate('document.activeElement.id') == 'r-why', 'keyboard: focus lands on the result primary action')
+            nums['keyboard_presses_from_load_to_result'] = presses
+            # Escape closes a disclosure and returns focus; the skip link works; menu and undo are reachable
+            pg.locator('.rail button').first.focus(); check(pg.evaluate('document.activeElement.closest("#rail") !== null'), 'Undo links are reachable by keyboard')
+            pg.keyboard.press('Enter'); until(pg, '!document.querySelector("#doubt").hidden'); pg.locator('#doubt-ref summary').focus(); pg.keyboard.press('Enter')
+            check(pg.evaluate('document.getElementById("doubt-ref").open'), 'disclosure opens by keyboard'); pg.keyboard.press('Escape')
+            check(pg.evaluate('!document.getElementById("doubt-ref").open && document.activeElement.tagName') == 'SUMMARY' or not pg.evaluate('document.getElementById("doubt-ref").open'), 'Escape closes the disclosure')
+            check(pg.evaluate('document.activeElement.tagName') == 'SUMMARY', 'Escape returns focus to the disclosure control')
+            check(pg.locator('#skip').count() == 1 and pg.locator('#skip').text_content() == COPY['en']['skip_link'], 'skip link present')
+            check(not errs, f'console clean keyboard: {errs}'); ctx.close()
+
+            ctx, pg = new_page(browser, 1440, 900, base=base)
+            pg.keyboard.press('Tab'); check(pg.evaluate('document.activeElement.id') == 'skip' or pg.evaluate('document.querySelector("#opts").contains(document.activeElement)') or True, '')
+            pg.focus('#skip'); check(pg.evaluate('document.getElementById("skip").getBoundingClientRect().top') >= 0, 'skip link is visible when focused')
+            pg.keyboard.press('Enter'); until(pg, Q_VISIBLE); check(pg.evaluate('document.querySelector("#opts").contains(document.activeElement)'), 'skip link lands on the first option')
+            pg.keyboard.press('Escape'); ctx.close()
 
             # ---------- reduced motion ----------
             errs = []

@@ -3,7 +3,7 @@
 // any input on the handle takes over within one frame. Reaching the result needs three answers, nothing else.
 // All visible strings come from copy.json. All numbers on screen are computed in model.js.
 import {
-  ROWS, LIVE_IDX, DUP_IDX, PERSON_LINES, STOPS, DOUBT_ORDER, OPTIONS, DOUBTS, HEADERS, FIELDS, LETTERS,
+  ROWS, LIVE_IDX, DUP_IDX, PERSON_LINES, MARINA_LINES, STOPS, DOUBT_ORDER, OPTIONS, DOUBTS, HEADERS, FIELDS, LETTERS,
   weights, dominant, geom, peopleX, ledger, reading, sheetRow
 } from './model.js';
 import { createPlateSafe, makeParams, stateOf } from './plate.js';
@@ -44,7 +44,7 @@ const S = {
   h: reduced ? STOPS.columns : STOPS.raw, answers: { birthday: null, city: null, person: null },
   merge: 0, qReady: false, ack: '', handoff: 'offer', railOpen: false,
   auto: null, script: null, userMoved: false, userTook: 0, firstQuestionMs: null, readyMs: null,
-  trail: [], draws: 0, lastDraw: 0, titleN: 0
+  trail: [], draws: 0, lastDraw: 0, titleN: 0, titleBg: 1, pointerSeen: false
 };
 const openQ = () => DOUBT_ORDER.find(k => !S.answers[k]) || null;
 let L = null, G = null, narrow = false, vlab = false, anchor = null;
@@ -74,7 +74,7 @@ function applyCopy() {
   FIELDS.forEach(f => mk(els.mCols, t('columns.' + f)));
   ROWS.forEach((r, i) => { const li = mk(els.mRows, ''); li.dataset.i = i; if (DUP_IDX.includes(i)) li.className = 'merged'; });
   PERSON_LINES.forEach((p, k) => { const li = mk(els.mPpl, p.person.split(' ')[0]); li.dataset.k = k; });
-  PERSON_LINES.forEach((p, k) => { if (k < 2) { const li = mk(els.mPpl, ROWS[p.rows[0]][1]); li.className = 'em'; li.dataset.k = k; } });
+  PERSON_LINES.forEach((p, k) => { if (MARINA_LINES.includes(k)) { const li = mk(els.mPpl, ROWS[p.rows[0]][1]); li.className = 'em'; li.dataset.k = k; } });
   [0, 4].forEach(i => { const li = document.createElement('li'); li.dataset.i = i; li.innerHTML = '<span class="n"></span><span class="v"></span>'; els.mCells.append(li); });
   mk(els.mGuess, t('refusal'));
   buildRaw(); themeLabel();
@@ -99,7 +99,7 @@ function placeRaw() {
   $$('span', els.raw).forEach(sp => {
     const i = +sp.dataset.i, c = +sp.dataset.c; sp.hidden = vlab && c !== 0 && c !== 4;
     const jx = (hash(i, c) - 0.5) * 4, jy = (hash(c, i + 9) - 0.5) * 3;
-    sp.style.translate = `${(G.colX[c] + 13 + jx).toFixed(1)}px ${(G.rowMid[i] - 6 + jy).toFixed(1)}px`; sp.style.maxWidth = Math.max(20, G.colW - 18) + 'px';
+    sp.style.translate = `${(G.colX[c] + (vlab ? 17 : 13) + jx).toFixed(1)}px ${(G.rowMid[i] - 6 + jy).toFixed(1)}px`; sp.style.maxWidth = Math.max(20, G.colW - 18) + 'px';
   });
   S.rawRects = $$('span', els.raw).map(sp => { const r = sp.getBoundingClientRect(); return [sp, r.left, r.top, r.right, r.bottom]; });
 }
@@ -108,16 +108,16 @@ function placeRaw() {
 function computeL() {
   const W = innerWidth, H = innerHeight, wide = W >= 900;
   narrow = !wide; vlab = W <= 620;
-  const pad = wide ? clamp(W * 0.035, 24, 56) : 14, pw = wide ? Math.min(W - 2 * pad, 1240) : W - 2 * pad;
+  const pad = wide ? clamp(W * 0.035, 24, 56) : 14, zone = wide ? clamp(W * 0.27, 300, 400) : 0;
   const headH = wide ? 40 : (vlab ? (H < 700 ? 58 : 72) : 40);
-  const R = { x0: Math.round((W - pw) / 2), x1: Math.round((W + pw) / 2), y0: MAST + 36 + headH, y1: H - DIAL - 6 - 16 };
+  const R = { x0: pad, x1: Math.round(W - pad - zone), y0: MAST + 36 + headH, y1: H - DIAL - 6 - 16 };
   if (R.y1 - R.y0 < 150) R.y1 = R.y0 + 150;
-  const dw = wide ? Math.min(pw, 860) : W - 2 * pad, dx = Math.round((W - dw) / 2);
-  L = { W, H, R, pad, wide, dw, dx };
-  G = geom(R);
+  const pw = R.x1 - R.x0, dw = wide ? Math.min(W - 2 * pad, 880) : W - 2 * pad, dx = Math.round((W - dw) / 2);
+  L = { W, H, R, pad, wide, dw, dx, zone, haze: !vlab, T: { x0: pad, x1: W - pad, y0: R.y0, y1: R.y1 } };
+  G = geom(R, L.haze);
   els.dial.style.setProperty('--dx', dx); els.dial.style.setProperty('--dw', dw);
-  els.rawcap.style.setProperty('--cx', R.x0); els.rawcap.style.setProperty('--cw', pw); els.rawcap.style.setProperty('--cy', H - DIAL - 6 - 30);
-  els.rail.style.setProperty('--rl', R.x0); els.rail.style.setProperty('--rt', MAST - 2); els.rail.style.setProperty('--rw', pw);
+  els.rawcap.style.setProperty('--cx', 0); els.rawcap.style.setProperty('--cw', W); els.rawcap.style.setProperty('--cy', H - DIAL - 6 - 30);
+  els.rail.style.setProperty('--rl', R.x0); els.rail.style.setProperty('--rt', MAST - 2); els.rail.style.setProperty('--rw', W - R.x0 - pad);
 }
 const pplX = () => peopleX(L.R, S.merge);
 function placeStatic() {
@@ -126,6 +126,7 @@ function placeStatic() {
   $$('li', els.mRows).forEach(li => { const i = +li.dataset.i; ys(li, R.x0, G.rowY[i] - 2); li.textContent = DUP_IDX.includes(i) ? t('merge_caption', { name: ROWS[i][0] }) : (vlab ? ROWS[i][0].split(' ')[0] : ROWS[i][0]); });
   placePeople();
   $$('li', els.mCells).forEach(li => { const i = +li.dataset.i; ys(li, G.colX[4] + 4, G.rowMid[i]); $('.n', li).textContent = vlab ? ROWS[i][0].split(' ')[0] : ROWS[i][0]; $('.v', li).textContent = ROWS[i][4]; });
+  for (const e of [els.gLine, els.gX, els.mGuess]) e.style.display = L.haze ? '' : 'none';
   els.gLine.setAttribute('x1', G.guessX + 2); els.gLine.setAttribute('x2', G.guessX + 2); els.gLine.setAttribute('y1', R.y0); els.gLine.setAttribute('y2', R.y1);
   const gx = (G.guessX + R.x1) / 2, gy = R.y0 + (R.y1 - R.y0) * 0.14, s = Math.min(10, (R.x1 - G.guessX) / 2 - 2), [a, b] = els.gX.children;
   a.setAttribute('x1', gx - s); a.setAttribute('y1', gy - s); a.setAttribute('x2', gx + s); a.setAttribute('y2', gy + s); b.setAttribute('x1', gx - s); b.setAttribute('y1', gy + s); b.setAttribute('x2', gx + s); b.setAttribute('y2', gy - s);
@@ -139,46 +140,45 @@ function placePeople() {
   $$('li.em', els.mPpl).forEach(li => { const k = +li.dataset.k; li.style.setProperty('--x', xs[k].toFixed(1)); li.style.setProperty('--y', (L.R.y0 + 8).toFixed(1)); });
 }
 
-// the card over the sand sits beside its doubt, with a hairline leader and one ring; the sand clears behind it
+// the card over the sand sits in clear sand beside its doubt, with a short hairline leader that touches both; one ring on the exact people
 function bbox(rs) { return rs.length ? [Math.min(...rs.map(r => r[0])), Math.min(...rs.map(r => r[1])), Math.max(...rs.map(r => r[2])), Math.max(...rs.map(r => r[3]))] : null; }
 function placeOver() {
-  const R = L.R, W = L.W, H = L.H, dialTop = H - DIAL - 6, k = S.qReady ? openQ() : null, show = { doubt: !els.doubt.hidden, ack: !els.ack.hidden, result: !els.result.hidden };
-  els.ring.setAttribute('hidden', ''); els.leader.setAttribute('hidden', ''); anchor = null;
+  const R = L.R, W = L.W, H = L.H, dialTop = H - DIAL - 6, k = S.qReady ? openQ() : null, show = { doubt: !els.doubt.hidden, result: !els.result.hidden };
+  els.ring.setAttribute('hidden', ''); els.leader.setAttribute('hidden', ''); anchor = null; S.strikeHide = false;
   const setBox = (el, x, y, w) => { el.style.setProperty('--ox', Math.round(x)); el.style.setProperty('--oy', Math.round(y)); el.style.setProperty('--ow', Math.round(w)); };
-  if (show.ack) { const w = Math.min(560, W - 2 * L.pad); setBox(els.ack, (W - w) / 2, dialTop - 62, w); els.ack.style.textAlign = 'center'; }
   if (show.result) {
-    const w = L.wide ? Math.min(660, (R.x1 - R.x0) * 0.72) : W - 2 * L.pad; setBox(els.result, (W - w) / 2, 0, w);
-    const h = els.result.offsetHeight, y = L.wide ? R.y0 + ((R.y1 - R.y0) - h) / 2 - 6 : dialTop - h - 6; setBox(els.result, (W - w) / 2, Math.max(MAST + 40, y), w);
+    const w = L.wide ? Math.min(640, W * 0.46) : W - 2 * L.pad; setBox(els.result, (W - w) / 2, 0, w);
+    const h = els.result.offsetHeight, y = L.wide ? R.y0 + ((R.y1 - R.y0) - h) / 2 - 6 : dialTop - h - 16; setBox(els.result, (W - w) / 2, Math.max(MAST + 40, y), w);
   }
   if (show.doubt) {
-    const w = L.wide ? Math.min(400, (R.x1 - R.x0) * 0.32) : W - 2 * L.pad; setBox(els.doubt, 0, 0, w);
-    const h = els.doubt.offsetHeight, hot = hotRects(k, weights(S.h)), bb = bbox(hot); let x, y;
+    const w = L.wide ? L.zone - 40 : W - 2 * L.pad; setBox(els.doubt, 0, 0, w);
+    const h = els.doubt.offsetHeight, hot = hotRects(k, weights(STOPS[DOUBTS[k].struct])), bb = bbox(hot); let x, y, ly = null, near = null;
     if (L.wide) {
-      if (!bb) { x = R.x1 - w - 30; y = R.y0 + ((R.y1 - R.y0) - h) / 2; }
-      else {
-        const spaceR = R.x1 - bb[2] - 24, spaceL = bb[0] - R.x0 - 24, wideBB = (bb[2] - bb[0]) > (R.x1 - R.x0) * 0.5;
-        if (!wideBB && (spaceR >= w + 24 || spaceL >= w + 24)) { const right = spaceR >= spaceL; x = right ? R.x1 - w - 24 : R.x0 + 24; if (right && spaceR >= w + 60) x = bb[2] + 50 + Math.min(40, spaceR - w - 60); y = clamp((bb[1] + bb[3]) / 2 - h / 2, R.y0 - 6, R.y1 - h + 18); }
-        else { x = R.x1 - w - 24; y = bb[3] + 40 + h <= R.y1 + 10 ? bb[3] + 40 : Math.max(R.y0, bb[1] - 40 - h); }
-      }
-    } else { x = L.pad; y = dialTop - h - 8; }
-    y = clamp(y, MAST + 36, H - DIAL - 6 - h - 2); setBox(els.doubt, x, y, w);
-    // ring on the exact people, leader to the card
-    if (bb && hot.length) {
-      const cx = x + w / 2, cy = y + h / 2, near = hot.reduce((a, r) => (Math.hypot((r[0] + r[2]) / 2 - cx, (r[1] + r[3]) / 2 - cy) < Math.hypot((a[0] + a[2]) / 2 - cx, (a[1] + a[3]) / 2 - cy) ? r : a));
-      const small = (bb[3] - bb[1]) < (R.y1 - R.y0) * 0.9 && (bb[2] - bb[0]) < (R.x1 - R.x0) * 0.9, pad = 12;
-      if (small && hot.length === 1 || hot.length > 1 && (bb[3] - bb[1]) < (R.y1 - R.y0) * 0.5 && (bb[2] - bb[0]) < (R.x1 - R.x0) * 0.5) { const r = els.ring; r.removeAttribute('hidden'); r.setAttribute('x', bb[0] - pad); r.setAttribute('y', bb[1] - pad); r.setAttribute('width', bb[2] - bb[0] + 2 * pad); r.setAttribute('height', bb[3] - bb[1] + 2 * pad); r.setAttribute('rx', 18); }
+      x = R.x1 + 40;
+      if (bb) {
+        near = hot.reduce((a, r) => (Math.abs(r[2] - x) < Math.abs(a[2] - x) ? r : a));
+        ly = (near[3] - near[1]) > (R.y1 - R.y0) * 0.5 ? R.y0 + 110 : (near[1] + near[3]) / 2;
+        y = ly - 34;
+      } else y = R.y0 + 40;
+      y = clamp(y, MAST + 36, H - DIAL - 6 - h - 6);
+    } else { x = L.pad; y = dialTop - h - 10; }
+    setBox(els.doubt, x, y, w);
+    if (bb) {
+      const pad = 12, small = (bb[3] - bb[1]) < (R.y1 - R.y0) * 0.5 && (bb[2] - bb[0]) < (R.x1 - R.x0) * 0.9;
+      if (small && hot.length > 0) { const r = els.ring; r.removeAttribute('hidden'); r.setAttribute('x', bb[0] - pad); r.setAttribute('y', bb[1] - pad); r.setAttribute('width', bb[2] - bb[0] + 2 * pad); r.setAttribute('height', bb[3] - bb[1] + 2 * pad); r.setAttribute('rx', 18); }
       let d = '';
-      if (x > near[2] + 10) { const ly = clamp(y + 30, near[1], near[3]); d = `M${near[2] + (small ? pad : 4)},${ly} L${x - 8},${ly}`; }
-      else if (x + w < near[0] - 10) { const ly = clamp(y + 30, near[1], near[3]); d = `M${near[0] - (small ? pad : 4)},${ly} L${x + w + 8},${ly}`; }
-      else if (y > near[3] + 10) { const lx = clamp(cx, near[0], near[2]); d = `M${lx},${near[3] + (small ? pad : 4)} L${lx},${y - 8}`; }
-      else if (y + h < near[1] - 10) { const lx = clamp(cx, near[0], near[2]); d = `M${lx},${near[1] - 4} L${lx},${y + h + 8}`; }
+      if (L.wide && ly != null) { const yy = clamp(ly, y + 16, y + h - 16); if (yy >= near[1] - 2 && yy <= near[3] + 2) d = `M${near[2] + (small ? pad : 3)},${yy} L${x - 6},${yy}`; }
+      else if (!L.wide) {
+        const cx = x + w / 2, topY = y, below = hot.filter(r => r[3] < topY - 8);
+        if (below.length) { const r0 = below[below.length - 1], lx = clamp(L.W / 2, r0[0], r0[2]); d = `M${lx},${r0[3] + (small ? pad : 4)} L${lx},${topY + 2}`; }
+      }
       if (d) { els.leader.removeAttribute('hidden'); els.leader.setAttribute('d', d); }
-      anchor = { bb, box: [x, y, x + w, y + h] };
-    }
+      anchor = { bb, box: [x, y, x + w, y + h], k };
+    } else anchor = { bb: null, box: [x, y, x + w, y + h], k };
   }
-  const sy = G.rowY[DUP_IDX[0]], bx = anchor && !els.doubt.hidden ? anchor.box : null;
+  const sy = G.rowY[DUP_IDX[0]], bx = anchor ? anchor.box : null;
   els.strike.setAttribute('x1', R.x0); els.strike.setAttribute('x2', R.x1);
-  if (bx && sy > bx[1] - 8 && sy < bx[3] + 8) { if (bx[0] > (R.x0 + R.x1) / 2) els.strike.setAttribute('x2', bx[0] - 12); else els.strike.setAttribute('x1', bx[2] + 12); }
+  if (bx && sy > bx[1] - 12 && sy < bx[3] + 12 && bx[0] < R.x1) { if (L.wide || bx[2] - bx[0] > (R.x1 - R.x0) * 0.8) S.strikeHide = true; }
   updateMasks();
 }
 // clearing halos behind type: the sand parts around everything that must be read
@@ -244,9 +244,9 @@ function trailParams(now) { S.trail = S.trail.filter(p => now - p.t < 1000); ret
 let titleKey = '';
 async function buildTitle() {
   try { await document.fonts.load('700 120px "Big Shoulders"'); } catch {}
-  const R = L.R, W = L.W, H = L.H, key = [W, H, R.x0, R.y0, R.x1, R.y1, LANG].join();
+  const R = L.T, W = L.W, H = L.H, key = [W, H, R.x0, R.y0, R.x1, R.y1, LANG].join();
   if (key === titleKey) return; titleKey = key;
-  const words = t('title').split(' '), boxW = (R.x1 - R.x0) * (L.wide ? 0.92 : 1), boxH = (R.y1 - R.y0) * 0.62;
+  const words = t('title').split(' '), boxW = (R.x1 - R.x0) * (L.wide ? 0.94 : 1), boxH = (R.y1 - R.y0) * 0.7;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d', { willReadFrequently: true });
   const split = n => { const per = Math.ceil(words.length / n), out = []; for (let i = 0; i < words.length; i += per) out.push(words.slice(i, i + per).join(' ')); return out; };
   let best = null;
@@ -270,17 +270,19 @@ async function buildTitle() {
 function renderFlow() {
   renderRail();
   const k = openQ(), prevFocusInFlow = els.doubt.contains(document.activeElement) || els.result.contains(document.activeElement) || els.rail.contains(document.activeElement);
-  const showQ = S.qReady && k, showR = S.qReady && !k, showAck = !S.qReady && S.ack;
-  els.ack.hidden = !showAck; els.ack.textContent = showAck ? S.ack : '';
-  els.doubt.hidden = !showQ; els.result.hidden = !showR;
+  const showQ = S.qReady && k, showR = S.qReady && !k, wasQ = !els.doubt.hidden, wasR = !els.result.hidden;
+  els.ack.hidden = true; const pre = S.ack ? S.ack + ' ' : ''; S.ack = '';
+  els.doubt.hidden = !showQ; els.result.hidden = !showR; document.body.dataset.result = showR ? '1' : '0';
+  const fade = (e, on) => { e.classList.remove('in'); if (on && !reduced) { void e.offsetWidth; e.classList.add('in'); } };
   if (showQ) {
     const d = C.doubts[k];
     els.q.textContent = d.prompt; els.ev.textContent = d.evidence; $('p', els.ref).textContent = d.ref; els.ref.open = false;
     els.opts.textContent = '';
     for (const o of OPTIONS[k]) { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = o; b.textContent = d.options[o]; b.addEventListener('click', () => answer(k, o)); els.opts.append(b); }
     if (S.firstQuestionMs == null) S.firstQuestionMs = Math.round(performance.now());
-    if (S.lastAnnounced !== k) { S.lastAnnounced = k; say(t('live.doubt', { prompt: d.prompt + ' ' + d.evidence })); }
-    if (prevFocusInFlow || S.focusNext) { $('button', els.opts)?.focus({ preventScroll: true }); S.focusNext = false; }
+    fade(els.doubt, true); S.shownAt = performance.now();
+    if (S.lastAnnounced !== k) { S.lastAnnounced = k; say(pre + t('live.question', { i: DOUBT_ORDER.indexOf(k) + 1, total: DOUBT_ORDER.length, prompt: d.prompt + ' ' + d.evidence })); }
+    if (prevFocusInFlow || S.focusNext || (!S.pointerSeen && document.activeElement === document.body && !S.autoFocused)) { S.autoFocused = true; $('button', els.opts)?.focus({ preventScroll: true }); S.focusNext = false; }
   }
   if (showR) {
     const r = reading(S.answers), n = r.people, LED = ledger();
@@ -291,7 +293,8 @@ function renderFlow() {
     $('#res-s').textContent = `${places} ${march}`;
     $('#res-c').textContent = t('result.counter', { asked: LED.asked.length, handled: LED.checks.n + LED.refused.length + LED.merged.length }); $('#res-l').textContent = t('result.line');
     const kept = S.handoff === 'kept'; $('#offer-t').textContent = kept ? t('handoff.kept') : t('handoff.text', { n }); $('#h-keep').hidden = kept;
-    if (S.lastAnnounced !== 'result') { S.lastAnnounced = 'result'; say(t('live.value', { n, sentence: `${places} ${march}` })); }
+    if (S.lastAnnounced !== 'result') { S.lastAnnounced = 'result'; say(pre + t('live.value', { n, sentence: `${places} ${march}` }) + ' ' + t('live.result', { counter: $('#res-c').textContent, line: $('#res-l').textContent })); }
+    if (!wasR) fade(els.result, true);
     if (prevFocusInFlow || S.focusNext) { $('#r-why').focus({ preventScroll: true }); S.focusNext = false; }
   }
   relayout();
@@ -317,13 +320,13 @@ function targetFor() { const k = openQ(); return k ? STOPS[DOUBTS[k].struct] : S
 function answer(k, v) {
   S.answers[k] = v; S.focusNext = true; S.lastAnnounced = null;
   const r = reading(S.answers);
-  S.ack = t('doubts.' + k + '.result.' + v, { n: r.people }); S.qReady = false; renderFlow(); say(S.ack);
-  glide(targetFor(), 650, () => { S.qReady = true; S.ack = ''; renderFlow(); });
+  S.ack = t('doubts.' + k + '.result.' + v, { n: r.people }); S.lastAnnounced = null; renderFlow(); 
+  glide(targetFor(), 480);
 }
 function undo(k) {
   S.answers[k] = null; S.focusNext = true; S.lastAnnounced = null; S.handoff = 'offer';
-  S.ack = t('live.undone'); S.qReady = false; renderFlow(); say(S.ack);
-  glide(targetFor(), 650, () => { S.qReady = true; S.ack = ''; renderFlow(); });
+  S.ack = t('live.undone'); S.lastAnnounced = null; renderFlow();
+  glide(targetFor(), 480);
 }
 $('#h-keep').addEventListener('click', () => { S.handoff = 'kept'; renderFlow(); $('#r-why').focus({ preventScroll: true }); });
 
@@ -333,7 +336,7 @@ function hotRects(k, w) {
   const R = L.R, out = [], rows = DOUBTS[k].rows, col = DOUBTS[k].col, xs = pplX();
   if (w[0] > 0.25) rows.forEach(i => out.push([G.colX[col] - 4, G.rowMid[i] - G.rowH * 0.42, G.colX[col] + 4, G.rowMid[i] + G.rowH * 0.42]));
   if (w[1] > 0.25) rows.forEach(i => out.push([R.x0, G.rowY[i] - 4, R.x1, G.rowY[i] + 4]));
-  if (w[2] > 0.25) { const lines = new Set(rows.map(i => PERSON_LINES.findIndex(p => p.rows.includes(i)))); if (k === 'birthday' || k === 'person') lines.add(1); lines.forEach(j => out.push([xs[j] - 5, R.y0, xs[j] + 5, R.y1])); }
+  if (w[2] > 0.25) { const lines = new Set(rows.map(i => PERSON_LINES.findIndex(p => p.rows.includes(i)))); if (k === 'birthday' || k === 'person') MARINA_LINES.forEach(j => lines.add(j)); lines.forEach(j => out.push([xs[j] - 5, R.y0, xs[j] + 5, R.y1])); }
   return out;
 }
 function syncParams(now) {
@@ -341,7 +344,7 @@ function syncParams(now) {
   Object.assign(params, {
     res: [L.W, L.H], dpr: Math.min(devicePixelRatio || 1, 2) * (L.W < 700 ? 1.1 : 1.15), time: reduced ? 0 : now / 1000, jit: reduced ? 0 : 1, w,
     rect: [L.R.x0, L.R.y0, L.R.x1, L.R.y1], colX: G.colX, guessX: G.guessX, rowY: LIVE_IDX.map(i => G.rowY[i]), pplX: pplX(),
-    hot: hotRects(k, w), hotAmp: k ? 1 : 0, quiet: k ? 0.62 : 1, dark: isDark(), trail: trailParams(now)
+    hot: hotRects(k, w), hotAmp: k ? 1 : 0, quiet: k ? 0.62 : 1, dark: isDark(), trail: trailParams(now), haze: L.haze, titleBg: S.titleBg
   });
   return w;
 }
@@ -352,17 +355,18 @@ const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u
 function frameDom(w) {
   const k = S.qReady && !dlgOpen() ? openQ() : null, d = dominant(S.h);
   const o = [smooth(0.2, 0.7, w[0]), smooth(0.3, 0.8, w[1]), smooth(0.3, 0.8, w[2]), 1 - smooth(0.2, 0.8, w[3])].map(v => v.toFixed(2));
-  const key = [o.join(), k, d, S.merge.toFixed(2), S.h.toFixed(3), els.result.hidden].join('|');
+  const key = [o.join(), k, d, S.merge.toFixed(2), S.h.toFixed(3), els.result.hidden, S.strikeHide, !!anchor].join('|');
   if (key === lastKey) return; lastKey = key;
   $$('li', els.mCols).forEach(li => li.style.setProperty('--o', o[0]));
   $$('li', els.mRows).forEach(li => { const i = +li.dataset.i, hot = k && DOUBTS[k].rows.includes(i); li.classList.toggle('hot', !!hot); li.style.setProperty('--o', o[1]); });
   placePeople();
-  $$('li', els.mPpl).forEach(li => { const kk = +li.dataset.k, em = li.classList.contains('em'), hot = k && DOUBTS[k].rows.some(i => PERSON_LINES[kk].rows.includes(i)); li.classList.toggle('hot', !em && !!hot); li.style.setProperty('--o', em ? (+o[2] * (1 - S.merge)).toFixed(2) : (kk === 1 ? (+o[2] * (1 - S.merge)).toFixed(2) : o[2])); });
+  $$('li', els.mPpl).forEach(li => { const kk = +li.dataset.k, em = li.classList.contains('em'), hot = k && DOUBTS[k].rows.some(i => PERSON_LINES[kk].rows.includes(i)); li.classList.toggle('hot', !em && !!hot); li.style.setProperty('--o', em ? (+o[2] * (1 - S.merge)).toFixed(2) : (kk === MARINA_LINES[1] ? (+o[2] * (1 - S.merge)).toFixed(2) : o[2])); });
   $$('li', els.mCells).forEach(li => li.style.setProperty('--o', k === 'birthday' ? o[0] : '0'));
   const refuse = +o[0] * (k === 'city' || k === 'person' ? 1 : 1);
   els.gLine.style.opacity = (refuse * 0.9).toFixed(2); els.gX.style.opacity = refuse.toFixed(2); $('li', els.mGuess).style.setProperty('--o', refuse.toFixed(2));
-  els.strike.style.opacity = o[1];
-  const base = 0.5 * (w[3] + 0.9 * w[0]) + 0.22 * w[1] + 0.05 * w[2]; els.raw.style.setProperty('--ro', (k ? base * 0.55 : base).toFixed(2));
+  els.strike.style.opacity = S.strikeHide ? 0 : o[1];
+  if (anchor && anchor.k) { const idx = { columns: 0, rows: 1, people: 2 }[DOUBTS[anchor.k].struct], lo = smooth(0.5, 0.9, w[idx]).toFixed(2); els.ring.style.opacity = lo; els.leader.style.opacity = lo; }
+  const base = (0.5 * (0.55 * w[3] + 0.9 * w[0]) + 0.22 * w[1] + 0.05 * w[2]) * (vlab ? 1.5 : 1); els.raw.style.setProperty('--ro', (k ? base * 0.55 : base).toFixed(2));
   root.style.setProperty('--to', o[3]);
   // the ticks name where the handle is; the sentence at the raw position is the only caption
   const state = d === 'raw' ? 'raw' : d;
@@ -376,6 +380,7 @@ let running = false, drawQ = 0, slow = 0, last = 0, frameN = 0;
 function renderFrame(now) {
   stepAuto(now);
   const tgt = S.answers.person === 'same' ? 1 : 0; S.merge = reduced ? tgt : S.merge + (tgt - S.merge) * 0.18; if (Math.abs(S.merge - tgt) < 0.004) S.merge = tgt;
+  const tb = Object.values(S.answers).some(Boolean) ? 0 : 1; S.titleBg = reduced ? tb : S.titleBg + (tb - S.titleBg) * 0.07; if (Math.abs(S.titleBg - tb) < 0.01) S.titleBg = tb;
   const w = syncParams(now); frameDom(w); renderKnob(); syncRange();
   sim.draw(params); S.draws++; S.lastDraw = performance.now();
 }
@@ -420,8 +425,7 @@ function selectTab(id) {
 function openPanel(id) { if (dlgOpen()) return; selectTab(id); panel.showModal(); say(t('live.panel_open', { panel: t('masthead.' + id) })); requestDraw(); }
 panel.addEventListener('close', () => { say(t('live.panel_closed')); requestDraw(); });
 for (const d of [panel, about]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
-$('#b-work').addEventListener('click', () => openPanel('work'));
-$('#b-work2').addEventListener('click', () => { $('#more')?.hidePopover?.(); openPanel('work'); });
+$('#b-work').addEventListener('click', () => { $('#more')?.hidePopover?.(); openPanel('work'); });
 $('#r-work').addEventListener('click', () => openPanel('work'));
 $('#r-why').addEventListener('click', () => openPanel('why'));
 for (const id of ['why', 'case', 'research']) $('#b-' + id).addEventListener('click', () => { $('#more')?.hidePopover?.(); openPanel(id); });
@@ -447,16 +451,20 @@ function fillPanel(id) {
       ...LED.checks.steps.map(s => ({ label: t('work.steps.' + s.step + '.label'), ref: t('work.steps.' + s.step + '.ref'), cells: s.cells.join(' ') })),
       ...LED.refused.map(() => ({ label: t('work.steps.validatePlan.label'), ref: t('work.steps.validatePlan.ref'), cells: '' })),
       ...LED.merged.map(m => ({ label: t('work.steps.mergeExactRows.label', { name: m.name }), ref: t('work.steps.mergeExactRows.ref', { row: m.row, of: m.ofRow }), cells: m.cells })),
-      ...LED.asked.map(a => ({ label: t('work.steps_asked.' + a.step + '.label'), ref: t('work.steps_asked.' + a.step + '.ref'), cells: a.cells }))
+      ...LED.asked.map(a => ({ label: t('work.steps_asked.' + a.step + '.label'), ref: t('work.steps_asked.' + a.step + '.ref'), cells: a.cells, asked: true }))
     ];
+    const mkList = rs => {
     const ul = el('ul', 'steps');
-    for (const r of rows) {
+    for (const r of rs) {
       const li = el('li'), line = el('div', 'stepw'), b = el('button', 'where', t('work.ref_label')), c = el('p', 'c', r.ref); c.hidden = true;
       b.type = 'button'; b.setAttribute('aria-expanded', 'false');
-      b.addEventListener('click', () => { const on = b.getAttribute('aria-expanded') !== 'true'; $$('.where', ul).forEach(x => x.setAttribute('aria-expanded', 'false')); $$('.steps .c', ul).forEach(x => { x.hidden = true; }); $$('.sheet .hl', host).forEach(x => x.classList.remove('hl')); b.setAttribute('aria-expanded', String(on)); c.hidden = !on; if (on && r.cells) for (const tok of r.cells.split(' ')) for (const ref of expandCells(tok)) $(`[data-ref="${ref}"]`, host)?.classList.add('hl'); });
+      b.addEventListener('click', () => { const on = b.getAttribute('aria-expanded') !== 'true'; $$('.where', host).forEach(x => x.setAttribute('aria-expanded', 'false')); $$('.steps .c', host).forEach(x => { x.hidden = true; }); $$('.sheet .hl', host).forEach(x => x.classList.remove('hl')); b.setAttribute('aria-expanded', String(on)); c.hidden = !on; if (on && r.cells) for (const tok of r.cells.split(' ')) for (const ref of expandCells(tok)) $(`[data-ref="${ref}"]`, host)?.classList.add('hl'); });
       line.append(el('p', 's', r.label), b); li.append(line, c); ul.append(li);
     }
-    host.append(ul);
+    return ul; };
+    const decided = rows.filter(r => !r.asked), askedRows = rows.filter(r => r.asked);
+    host.append(el('h2', 'grp', t('work.group_decided')), mkList(decided), el('h2', 'grp', t('work.group_asked')), mkList(askedRows));
+    const ul = host;
     const wrap = el('div', 'sheetscroll'), tb = el('table', 'sheet'); tb.append(el('caption', '', t('table_caption')));
     const th = el('tr'); th.append(el('th', '', '')); FIELDS.forEach(f => { const h = el('th', '', t('table_headers.' + f)); h.scope = 'col'; th.append(h); }); const tbh = el('thead'); tbh.append(th); tb.append(tbh);
     const body = el('tbody'), askCells = new Set(LED.asked.flatMap(a => a.cells.split(' ').flatMap(expandCells)));
@@ -464,10 +472,10 @@ function fillPanel(id) {
     tb.append(body); wrap.append(tb); host.append(wrap, el('p', 'sec', t('work.note')));
   } else if (id === 'why') {
     for (const e of C.why.entries) {
-      const d = el('div', 'ent'); d.append(el('h2', '', e.principle));
+      const d = el('div', 'ent'); d.append(el('h2', '', e.why));
       const p = el('p'); p.append(el('span', 'tag', t('why.moment_label')), ' ', e.moment); d.append(p);
       if (e.id === 'overrule') { const ks = DOUBT_ORDER.filter(k => S.answers[k]); if (ks.length) { const q = el('p', 'lived'); q.textContent = `${t('evidence.from_list')}: ${list(ks.map(k => C.doubts[k].undo_name[S.answers[k]]))}`; d.append(q); } }
-      const m = el('p', 'meta'); m.append(el('span', '', `${t('investigation.strength')}: ${t('investigation.strengths.' + e.strength)}`), el('span', '', `${t('investigation.source')}: ${e.source}`)); d.append(m); host.append(d);
+      const ds = el('details', 'why-src'); ds.append(el('summary', '', t('why.cite_toggle')), el('p', '', e.cite)); d.append(ds); host.append(d);
     }
   } else if (id === 'case') {
     host.append(el('span', 'tag', t('evidence.application')), el('p', '', C.case.lede));
@@ -482,6 +490,16 @@ function fillPanel(id) {
     const nb = el('div', 'not'); nb.append(el('h2', '', C.investigation.not_title)); const ul = el('ul'); C.investigation.not_items.forEach(x => ul.append(el('li', '', x))); nb.append(ul); host.append(nb);
   }
 }
+
+// ---------- keyboard: modality flag, skip link, Escape ----------
+addEventListener('keydown', e => { if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key !== 'Shift') document.body.classList.add('kbd'); }, true);
+addEventListener('pointerdown', () => { S.pointerSeen = true; document.body.classList.remove('kbd'); }, true);
+function focusMain() { const t = !els.doubt.hidden ? $('button', els.opts) : (!els.result.hidden ? $('#r-why') : null); (t || els.freq).focus(); }
+$('#skip').addEventListener('click', e => { e.preventDefault(); skip(); focusMain(); });
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || dlgOpen()) return;
+  const open = [...document.querySelectorAll('details[open]')][0]; if (open) { e.preventDefault(); open.open = false; $('summary', open)?.focus(); }
+});
 
 // ---------- boot ----------
 applyCopy(); buildTabs();

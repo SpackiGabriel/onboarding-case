@@ -17,13 +17,13 @@ export function makeParams() {
   return {
     res: [1, 1], dpr: 1, time: 0, jit: 0, w: [0, 0, 0, 1],
     rect: [0, 0, 1, 1], colX: new Array(6).fill(0), guessX: 0, rowY: new Array(8).fill(0), pplX: new Array(8).fill(0),
-    hot: [], hotAmp: 0, trail: [], quiet: 1, masks: [], dark: true
+    hot: [], hotAmp: 0, trail: [], quiet: 1, masks: [], dark: true, haze: true, titleBg: 0
   };
 }
 // the part of the parameters that defines the plate's state (no time, no pointer)
 export function stateOf(p) {
   const r = v => (Array.isArray(v) ? v.map(r) : typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);
-  return r({ w: p.w, rect: p.rect, colX: p.colX, guessX: p.guessX, rowY: p.rowY, pplX: p.pplX, hot: p.hot, hotAmp: p.hotAmp, quiet: p.quiet, masks: p.masks });
+  return r({ titleBg: p.titleBg, haze: p.haze, w: p.w, rect: p.rect, colX: p.colX, guessX: p.guessX, rowY: p.rowY, pplX: p.pplX, hot: p.hot, hotAmp: p.hotAmp, quiet: p.quiet, masks: p.masks });
 }
 
 function seedGrains(n) {
@@ -44,7 +44,7 @@ const VS = `#version 300 es
 precision highp float;
 layout(location=0) in vec4 aG;
 layout(location=1) in vec2 aT;
-uniform vec2 uRes; uniform float uDpr, uTime, uJit, uGuessX, uHotAmp, uQuiet, uDark;
+uniform vec2 uRes; uniform float uDpr, uTime, uJit, uGuessX, uHotAmp, uQuiet, uDark, uHaze, uTitleBg;
 uniform vec4 uW, uR; uniform float uColX[6]; uniform float uRowY[8]; uniform float uPplX[8];
 uniform vec4 uHot[${NHOT}]; uniform vec3 uTrail[${NTRAIL}]; uniform vec4 uMask[${NMASK}];
 uniform vec3 uInk, uRedC;
@@ -59,7 +59,7 @@ void main() {
   float dust = step(0.86, fr(hv * 313.7 + hz * 71.3));
   vec2 tDust = vec2(fr(hv * 7.7 + hu * 3.1) * uRes.x, fr(hw * 5.3 + hz * 9.7 + hu) * uRes.y);
   // columns: six lines and a narrow haze where the refused seventh column would be
-  int jc = int(min(6.0, floor(hu * 6.5)));
+  int jc = int(min(uHaze > 0.5 ? 6.0 : 5.0, floor(hu * (uHaze > 0.5 ? 6.5 : 6.0))));
   vec2 tCol = jc < 6 ? vec2(uColX[jc] + off, ly) : vec2(mix(uGuessX, uR.z, fr(hz * 3.7 + hu * 11.0)), ly);
   int jr = int(min(7.0, floor(hu * 8.0)));
   vec2 tRow = vec2(mix(uR.x, uR.z, hv), uRowY[jr] + off);
@@ -68,9 +68,12 @@ void main() {
   vec2 tTitle = hasT ? aT : tDust;
   if (dust > 0.5) { tCol = tDust; tRow = tDust; tPpl = tDust; }
   vec2 p = uW.x * tCol + uW.y * tRow + uW.z * tPpl + uW.w * tTitle;
+  // until the first answer a dim copy of the title stays behind the structure (half of the title grains)
+  float bgk = (hasT ? step(0.4, fr(hu * 91.7 + hw * 13.1)) : 0.0) * uTitleBg * (1.0 - uW.w);
+  p = mix(p, tTitle, bgk);
   float red = 0.0;
   for (int i = 0; i < ${NHOT}; i++) { vec4 h = uHot[i]; if (h.z > h.x) { vec2 d = max(max(h.xy - p, p - h.zw), vec2(0.0)); red = max(red, 1.0 - smoothstep(0.0, 5.0, length(d))); } }
-  red *= uHotAmp * (1.0 - dust);
+  red *= uHotAmp * (1.0 - dust) * (1.0 - bgk);
   float onTitle = (hasT ? 1.0 : 0.0) * uW.w;
   p += uJit * vec2(sin(uTime * (0.7 + hz) + hu * 50.0), cos(uTime * (0.6 + hw) + hv * 40.0)) * (0.5 + 3.0 * dust * (1.0 - onTitle));
   for (int i = 0; i < ${NTRAIL}; i++) {
@@ -81,7 +84,7 @@ void main() {
   }
   gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);
   float a = (0.34 + 0.5 * hz) * (uDark > 0.5 ? 0.92 : 1.0);
-  a *= mix(1.0, 0.5, dust * (1.0 - onTitle)) * (1.0 + 0.5 * onTitle);
+  a *= mix(1.0, 0.5, dust * (1.0 - onTitle)) * (1.0 + 0.5 * onTitle) * mix(1.0, 0.26, bgk);
   float clear = 1.0;
   for (int i = 0; i < ${NMASK}; i++) { vec4 m = uMask[i]; if (m.z > m.x) { vec2 d = max(max(m.xy - p, p - m.zw), vec2(0.0)); clear *= mix(0.04, 1.0, smoothstep(0.0, 26.0, length(d))); } }
   a = mix(a, 1.0, red) * clear * mix(uQuiet, 1.0, red);
@@ -105,7 +108,7 @@ function createGL(canvas, count) {
   if (!gl) throw new Error('no webgl2');
   const pr = gl.createProgram(); gl.attachShader(pr, compile(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(pr, compile(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  const U = {}; for (const n of ['uRes', 'uDpr', 'uTime', 'uJit', 'uGuessX', 'uHotAmp', 'uQuiet', 'uDark', 'uW', 'uR', 'uColX', 'uRowY', 'uPplX', 'uHot', 'uTrail', 'uMask', 'uInk', 'uRedC']) U[n] = gl.getUniformLocation(pr, n);
+  const U = {}; for (const n of ['uRes', 'uDpr', 'uTime', 'uJit', 'uGuessX', 'uHotAmp', 'uQuiet', 'uDark', 'uHaze', 'uTitleBg', 'uW', 'uR', 'uColX', 'uRowY', 'uPplX', 'uHot', 'uTrail', 'uMask', 'uInk', 'uRedC']) U[n] = gl.getUniformLocation(pr, n);
   const buf = gl.createBuffer(), vao = gl.createVertexArray();
   gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, seedGrains(count), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
@@ -121,7 +124,7 @@ function createGL(canvas, count) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform2f(U.uRes, p.res[0], p.res[1]); gl.uniform1f(U.uDpr, p.dpr); gl.uniform1f(U.uTime, p.time); gl.uniform1f(U.uJit, p.jit);
-      gl.uniform1f(U.uGuessX, p.guessX); gl.uniform1f(U.uHotAmp, p.hotAmp); gl.uniform1f(U.uQuiet, p.quiet); gl.uniform1f(U.uDark, p.dark ? 1 : 0);
+      gl.uniform1f(U.uGuessX, p.guessX); gl.uniform1f(U.uHaze, p.haze ? 1 : 0); gl.uniform1f(U.uTitleBg, p.titleBg || 0); gl.uniform1f(U.uHotAmp, p.hotAmp); gl.uniform1f(U.uQuiet, p.quiet); gl.uniform1f(U.uDark, p.dark ? 1 : 0);
       gl.uniform4f(U.uW, ...p.w); gl.uniform4f(U.uR, ...p.rect); gl.uniform1fv(U.uColX, F32(p.colX)); gl.uniform1fv(U.uRowY, F32(p.rowY)); gl.uniform1fv(U.uPplX, F32(p.pplX));
       gl.uniform4fv(U.uHot, F32(pad(p.hot, NHOT, 4))); gl.uniform3fv(U.uTrail, F32(pad(p.trail, NTRAIL, 3))); gl.uniform4fv(U.uMask, F32(pad(p.masks, NMASK, 4)));
       gl.uniform3f(U.uInk, ...INK(p.dark)); gl.uniform3f(U.uRedC, ...RED(p.dark));
