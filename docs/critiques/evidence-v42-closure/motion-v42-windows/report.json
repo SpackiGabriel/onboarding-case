@@ -1,0 +1,122 @@
+[
+  {
+    "scenario": "1440-en",
+    "renderer": {
+      "kind": "webgl2",
+      "vendor": "Google Inc. (NVIDIA)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F82) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "frames": 284,
+    "median_ms": 3.599999999999909,
+    "p95_ms": 10.800000000000182,
+    "max_normalized_weight_step": 0.08899990478771226,
+    "max_normalized_trail_amp_step": 0.1361729702306472,
+    "max_normalized_trail_position_step": 0.08399378343931929,
+    "visibility": {
+      "observed_hidden": true,
+      "before": {
+        "draw": 267,
+        "w": [
+          0,
+          0,
+          0.7283564239304434,
+          0.27164357606955664
+        ],
+        "time": 4.1795
+      },
+      "after": {
+        "draw": 267,
+        "w": [
+          0,
+          0,
+          0.7283564239304434,
+          0.27164357606955664
+        ],
+        "time": 4.1795
+      },
+      "resumed": {
+        "draw": 270,
+        "w": [
+          0,
+          0,
+          0.6571150876731392,
+          0.3428849123268609
+        ],
+        "time": 4.2121
+      },
+      "events": [
+        {
+          "state": "hidden",
+          "t": 4198.69999999553,
+          "draw": 267
+        },
+        {
+          "state": "visible",
+          "t": 4837.60000000149,
+          "draw": 267
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "scenario": "390-pt",
+    "renderer": {
+      "kind": "webgl2",
+      "vendor": "Google Inc. (NVIDIA)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F82) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "frames": 347,
+    "median_ms": 3.699999999999818,
+    "p95_ms": 14.400000000000091,
+    "max_normalized_weight_step": 0.08909564366478968,
+    "max_normalized_trail_amp_step": 0.13526187474760068,
+    "max_normalized_trail_position_step": 0.04030320623010357,
+    "visibility": {
+      "observed_hidden": true,
+      "before": {
+        "draw": 362,
+        "w": [
+          0,
+          0,
+          0.7657252817592846,
+          0.23427471824071538
+        ],
+        "time": 2.8409
+      },
+      "after": {
+        "draw": 362,
+        "w": [
+          0,
+          0,
+          0.7657252817592846,
+          0.23427471824071538
+        ],
+        "time": 2.8409
+      },
+      "resumed": {
+        "draw": 365,
+        "w": [
+          0,
+          0,
+          0.6929348925954626,
+          0.30706510740453735
+        ],
+        "time": 2.8745
+      },
+      "events": [
+        {
+          "state": "hidden",
+          "t": 2860.7999999970198,
+          "draw": 362
+        },
+        {
+          "state": "visible",
+          "t": 3505.7999999970198,
+          "draw": 362
+        }
+      ]
+    },
+    "errors": []
+  }
+]

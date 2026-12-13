@@ -13,3 +13,7 @@ No new commercial or usability claims. Document gaps honestly.
 - P0 complete and pushed as fc6d796.
 - P1 complete for the main particle, question, merge, highlight, pointer, mask, card and label channels; stable action region chosen after the first capture showed a 321px moving card.
 - P2 targeted checks and four recorded scenarios passed. See v42-results.md and evidence-v42/. Real-device performance and independent perceptual approval remain open.
+
+## Technical closure follow-up
+
+See v42-closure.md for exact full-suite outcomes, remaining legacy Plate failure, native GPU renderer verification, lifecycle stress and residual overlay fixes.

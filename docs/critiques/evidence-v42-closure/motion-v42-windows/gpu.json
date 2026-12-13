@@ -1,0 +1,48 @@
+{
+  "devices": [
+    {
+      "vendorId": 4318,
+      "deviceId": 8066,
+      "subSysId": 2272464963,
+      "revision": 161,
+      "vendorString": "",
+      "deviceString": "NVIDIA GeForce GTX 1650",
+      "driverVendor": "NVIDIA",
+      "driverVersion": "32.0.16.1088"
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "subSysId": 0,
+      "revision": 0,
+      "vendorString": "",
+      "deviceString": "Microsoft Basic Render Driver",
+      "driverVendor": "Microsoft",
+      "driverVersion": "10.0.22621.5415"
+    }
+  ],
+  "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+  },
+  "auxAttributes": {
+    "directRenderingVersion": "",
+    "displayType": "ANGLE_D3D11",
+    "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F82) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1088)",
+    "glVendor": "Google Inc. (NVIDIA)",
+    "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.29420 git hash: 2ec7b6db14f2)",
+    "sandboxed": true
+  }
+}
