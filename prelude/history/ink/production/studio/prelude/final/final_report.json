@@ -1,0 +1,96 @@
+{
+  "schema": "final_report/0.1",
+  "generated_at": "2026-12-15T03:36:42.899978+00:00",
+  "task_id": "prelude",
+  "brief": "A continuous engraved braid of ink filaments in three dimensions for an editorial study of onboarding continuity",
+  "output_mode": "interactive_web",
+  "quality_profile": "safe_laptop",
+  "passed": true,
+  "best_score": 89,
+  "iterations_run": 1,
+  "artifacts": {
+    "final": [
+      "final/export_final.glb",
+      "final/scene.blend"
+    ],
+    ".": [
+      "hardware_report.json",
+      "scene_manifest.json"
+    ],
+    "iterations": [
+      "iterations/iter_01_eval.json",
+      "iterations/iter_01_inspect.json",
+      "iterations/iter_01_preview.png"
+    ],
+    "logs": [
+      "logs/job_full_pipeline_20261215_003617.json",
+      "logs/job_inspect_20261215_003641.json",
+      "logs/result_full_pipeline_20261215_003617.json",
+      "logs/result_inspect_20261215_003641.json",
+      "logs/stdout_full_pipeline_20261215_003617.log",
+      "logs/stdout_inspect_20261215_003641.log"
+    ]
+  },
+  "acceptance": {
+    "has_preview": true,
+    "has_render": true,
+    "has_glb": true,
+    "web_validation": {
+      "ok": true,
+      "info": {
+        "size_bytes": 1888592,
+        "size_mb": 1.801,
+        "nodes": 81,
+        "meshes": 81,
+        "materials": 3,
+        "animations": 0,
+        "animation_names": [],
+        "cameras": 0,
+        "images": 0,
+        "external_images": [],
+        "extensions_used": [],
+        "generator": "Khronos glTF Blender I/O v4.5.51"
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "scores": {
+    "composition": 20,
+    "lighting": 15,
+    "materials": 12,
+    "geometry_detail": 8,
+    "camera": 10,
+    "technical": 10,
+    "performance": 5,
+    "reference_fidelity": 9,
+    "total": 89
+  },
+  "failures": [],
+  "limitations": [],
+  "render_budget": {
+    "quality_profile": "safe_laptop",
+    "selected_engine": "EEVEE",
+    "preview_engine": "EEVEE",
+    "device": "CPU",
+    "preview_resolution": [
+      540,
+      540
+    ],
+    "final_resolution": [
+      1200,
+      1200
+    ],
+    "samples": 64,
+    "texture_cap": 1024,
+    "volumetrics_allowed": false,
+    "ram_guard_ok": true,
+    "reasoning": [
+      "Detected 8GB RAM",
+      "GPU available",
+      "Detected 4GB VRAM",
+      "auto -> safe_laptop (hardware capability tier)"
+    ]
+  },
+  "hardware_warnings": []
+}

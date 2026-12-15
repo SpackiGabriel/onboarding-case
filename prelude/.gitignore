@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.blend1
+*.zip
+__pycache__/
+
+deliverables/
+logs/
+hardware_report.json
+*.log

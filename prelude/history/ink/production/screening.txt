@@ -1,0 +1,62 @@
+
+tells-check  http://localhost:4173  (site, 1440x900, 7 headings)
+
+[ok] stylesheet-font-load  active stylesheets and used fonts checked
+[info   ] sandwich-above       2 of 7 headings carry a label above them (29 %)
+          - "Engineering case study / 002"  div.kicker  (uppercase+tracked+mono+caps above h1.tfx.tfx-blur-resolve)
+          - "Independent test · Python + SQLite"  figcaption  (uppercase+tracked+mono+caps above h3)
+[ok     ] sandwich-below       1 of 6 h2/h3 headings are followed by one short paragraph (17 %); judge by hand whether each restates its heading
+[ok     ] numbered             0 numbered labels before headings
+[ok     ] centred              0 of 21 headings and paragraphs are centred (0 %)
+[info   ] fonts                3 families in use (display: instrument serif, body: dm sans variable); default list: Instrument Serif
+          - "dm sans variable"  64 % of characters
+          - "ibm plex mono"  8 % of characters
+          - "instrument serif"  28 % of characters
+[ok     ] scale                largest type 234 px over body 20 px = 11.6 : 1 (no extreme below 4 : 1)
+[ok     ] uniform-sections     1 of 5 top-level sections share the same padding and a height within 15 %
+[ok     ] equal-cards          0 groups of 3 or more equal boxes, each opening on a small icon
+[ok     ] card-nesting         0 bordered or shadowed rounded boxes sit inside another
+[ok     ] gradient-text        0 elements with gradient-filled text
+[ok     ] purple-gradient      0 elements with a gradient through hues 240-290 deg
+[ok     ] glass                0 elements use backdrop-filter (one is a choice, several is a style)
+[ok     ] glow                 0 elements with a coloured box-shadow of 40 px blur or more
+[ok     ] radius               75 % of 4 rounded boxes use one radius (full)
+[ok     ] gpu                  0 elements with backdrop-filter, blend modes or large blur, 0.00 viewports of painted area (0 larger than 40 % of the viewport); costs frames on ordinary hardware
+[ok     ] hover-scale          0 :hover rules scale an element by 1.0x
+[ok     ] fade-up              no repeated reveal recipe found (best effort)
+[ok     ] bento-sprawl         0 multi-column grids of 5+ tiles with no dominant surface
+[ok     ] fake-metrics         0 stock-looking metric claims without a nearby source; verify provenance
+[ok     ] dark-low-contrast    0 text elements below AA contrast on a solid dark ground
+[ok     ] iconless-equal-cards 0 groups of 3+ same-size cards without visual cues
+2 of 21 scored checks flagged.
+
+tells-check  http://localhost:4173  (site, 390x844, 7 headings)
+
+[ok] stylesheet-font-load  active stylesheets and used fonts checked
+[info   ] sandwich-above       2 of 7 headings carry a label above them (29 %)
+          - "Engineering case study / 002"  div.kicker  (uppercase+tracked+mono+caps above h1.tfx.tfx-blur-resolve)
+          - "Independent test · Python + SQLite"  figcaption  (uppercase+tracked+mono+caps above h3)
+[ok     ] sandwich-below       1 of 6 h2/h3 headings are followed by one short paragraph (17 %); judge by hand whether each restates its heading
+[ok     ] numbered             0 numbered labels before headings
+[ok     ] centred              0 of 21 headings and paragraphs are centred (0 %)
+[info   ] fonts                3 families in use (display: instrument serif, body: dm sans variable); default list: Instrument Serif
+          - "dm sans variable"  64 % of characters
+          - "ibm plex mono"  8 % of characters
+          - "instrument serif"  28 % of characters
+[ok     ] scale                largest type 125 px over body 17 px = 7.3 : 1 (no extreme below 4 : 1)
+[ok     ] uniform-sections     1 of 5 top-level sections share the same padding and a height within 15 %
+[ok     ] equal-cards          0 groups of 3 or more equal boxes, each opening on a small icon
+[ok     ] card-nesting         0 bordered or shadowed rounded boxes sit inside another
+[ok     ] gradient-text        0 elements with gradient-filled text
+[ok     ] purple-gradient      0 elements with a gradient through hues 240-290 deg
+[ok     ] glass                0 elements use backdrop-filter (one is a choice, several is a style)
+[ok     ] glow                 0 elements with a coloured box-shadow of 40 px blur or more
+[ok     ] radius               100 % of 4 rounded boxes use one radius (full)
+[ok     ] gpu                  0 elements with backdrop-filter, blend modes or large blur, 0.00 viewports of painted area (0 larger than 40 % of the viewport); costs frames on ordinary hardware
+[ok     ] hover-scale          0 :hover rules scale an element by 1.0x
+[ok     ] fade-up              no repeated reveal recipe found (best effort)
+[ok     ] bento-sprawl         0 multi-column grids of 5+ tiles with no dominant surface
+[ok     ] fake-metrics         0 stock-looking metric claims without a nearby source; verify provenance
+[ok     ] dark-low-contrast    0 text elements below AA contrast on a solid dark ground
+[ok     ] iconless-equal-cards 0 groups of 3+ same-size cards without visual cues
+2 of 21 scored checks flagged.

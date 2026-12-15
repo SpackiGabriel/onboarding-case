@@ -1,0 +1,9 @@
+test_expiry_boundary (__main__.ClaimTest.test_expiry_boundary) ... ok
+test_rollback_then_retry (__main__.ClaimTest.test_rollback_then_retry) ... ok
+test_two_requests (__main__.ClaimTest.test_two_requests) ... ok
+test_wrong_token (__main__.ClaimTest.test_wrong_token) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.267s
+
+OK

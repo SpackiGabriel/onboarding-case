@@ -1,0 +1,19 @@
+prune: Removed types... Primitive (321), Accessor (1)
+prune: Removed types... Mesh (363), Node (363), Primitive (370), Accessor (1110)
+prune: Removed types... Accessor (115)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (76)
+{ size: 1376060, meshes: 38, actions: 33, errors: 0, warnings: 0 } [
+  {
+    code: 'UNSUPPORTED_EXTENSION',
+    message: "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+    severity: 2,
+    pointer: '/extensionsUsed/0'
+  },
+  {
+    code: 'IMAGE_NPOT_DIMENSIONS',
+    message: 'Image has non-power-of-two dimensions: 768x1024.',
+    severity: 2,
+    pointer: '/images/0'
+  }
+]

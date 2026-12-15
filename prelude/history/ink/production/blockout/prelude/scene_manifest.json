@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1",
+  "task_id": "prelude",
+  "brief": "A continuous engraved braid of ink filaments in three dimensions for an editorial study of onboarding continuity",
+  "output_mode": "interactive_web",
+  "quality_profile": "auto",
+  "max_iterations": 6,
+  "user_override_max_iterations": false,
+  "target": {
+    "render_resolution": [
+      1200,
+      1200
+    ],
+    "preview_resolution": [
+      540,
+      540
+    ],
+    "final_format": [
+      "blend",
+      "png",
+      "glb"
+    ],
+    "web_runtime": "react-three-fiber"
+  },
+  "style": {
+    "mood": "graphic, warm, tactile",
+    "palette": [
+      "graphite",
+      "soot",
+      "carbon"
+    ],
+    "camera_language": "front projection",
+    "lighting_language": "studio softbox"
+  },
+  "constraints": {
+    "no_paid_apis": true,
+    "no_unlicensed_assets": true,
+    "safe_hardware_budget": true,
+    "max_glb_mb": 20.0,
+    "max_texture_resolution": 2048
+  },
+  "references": [],
+  "success_criteria": {
+    "scene_not_empty": true,
+    "subject_visible": true,
+    "camera_framed": true,
+    "lighting_valid": true,
+    "web_export_loads": true,
+    "visual_score_min": 80
+  },
+  "seed": 42
+}

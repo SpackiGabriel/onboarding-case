@@ -1,0 +1,3336 @@
+{
+  "schema": "scene_inspection/0.1",
+  "collections": [
+    "CAMERAS",
+    "Collection",
+    "ENVIRONMENT",
+    "EXPORT",
+    "FX",
+    "HELPERS",
+    "LIGHTS",
+    "SUBJECT"
+  ],
+  "objects": [
+    {
+      "name": "camera_hero_macro",
+      "type": "CAMERA",
+      "collection": "CAMERAS",
+      "faces": 0,
+      "verts": 0,
+      "materials": [],
+      "modifiers": [],
+      "location": [
+        0.0,
+        -15.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.0,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": null,
+      "craft_group": null,
+      "craft_source": null
+    },
+    {
+      "name": "key_softbox_left",
+      "type": "LIGHT",
+      "collection": "LIGHTS",
+      "faces": 0,
+      "verts": 0,
+      "materials": [],
+      "modifiers": [],
+      "location": [
+        -4.0,
+        -4.0,
+        5.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.0,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": null,
+      "craft_group": null,
+      "craft_source": null
+    },
+    {
+      "name": "rim_blue_right",
+      "type": "LIGHT",
+      "collection": "LIGHTS",
+      "faces": 0,
+      "verts": 0,
+      "materials": [],
+      "modifiers": [],
+      "location": [
+        0.0,
+        4.0,
+        3.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.0,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": null,
+      "craft_group": null,
+      "craft_source": null
+    },
+    {
+      "name": "Trace_000",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.369589805603027,
+        2.01235294342041,
+        4.474924087524414
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4353,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_000",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_001",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.3536834716796875,
+        2.0123496055603027,
+        4.473625183105469
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4327,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_001",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_002",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.337594985961914,
+        2.012345314025879,
+        4.472064018249512
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.43,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_002",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_003",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.321332931518555,
+        2.012340784072876,
+        4.470271110534668
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4273,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_003",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_004",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.304898738861084,
+        2.012335777282715,
+        4.468236923217773
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4245,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_004",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_005",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.288302898406982,
+        2.0123307704925537,
+        4.4659624099731445
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4217,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_005",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_006",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.2715349197387695,
+        2.0123257637023926,
+        4.463436126708984
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4189,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_006",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_007",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.254606246948242,
+        2.0123209953308105,
+        4.46066951751709
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4161,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_007",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_008",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.237505912780762,
+        2.0123162269592285,
+        4.457672119140625
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4132,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_008",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_009",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.220244884490967,
+        2.0123119354248047,
+        4.4544243812561035
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4104,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_009",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_010",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.217731475830078,
+        2.012308120727539,
+        4.450945854187012
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4089,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_010",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_011",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.229569911956787,
+        2.0123047828674316,
+        4.4472174644470215
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4088,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_011",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_012",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.241207599639893,
+        2.0123019218444824,
+        4.443248271942139
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4087,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_012",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_013",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.2526350021362305,
+        2.0122997760772705,
+        4.43903923034668
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4085,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_013",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_014",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.26410436630249,
+        2.012298107147217,
+        4.434589385986328
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4083,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_014",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_015",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.275984764099121,
+        2.0122969150543213,
+        4.429900646209717
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4081,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_015",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_016",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.287624835968018,
+        2.012296438217163,
+        4.424981117248535
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4079,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_016",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_017",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.299045085906982,
+        2.012296676635742,
+        4.419821262359619
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4076,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_017",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_018",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.310245037078857,
+        2.0122973918914795,
+        4.414421558380127
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4073,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_018",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_019",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.321205139160156,
+        2.012298583984375,
+        4.408782005310059
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.407,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_019",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_020",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.331955432891846,
+        2.012300491333008,
+        4.402902603149414
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4065,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_020",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_021",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.342465877532959,
+        2.0123026371002197,
+        4.39680290222168
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4061,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_021",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_022",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.352756500244141,
+        2.012305736541748,
+        4.390453338623047
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4056,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_022",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_023",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.36281681060791,
+        2.0123088359832764,
+        4.383863925933838
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4051,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_023",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_024",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.372647762298584,
+        2.012312650680542,
+        4.377044677734375
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4045,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_024",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_025",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.382238388061523,
+        2.0123167037963867,
+        4.369985103607178
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4038,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_025",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_026",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.391609191894531,
+        2.0123209953308105,
+        4.362705707550049
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4032,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_026",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_027",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.400740146636963,
+        2.0123255252838135,
+        4.3551764488220215
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4024,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_027",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_028",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.409640789031982,
+        2.0123305320739746,
+        4.347416877746582
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4017,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_028",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_029",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.418311595916748,
+        2.0123353004455566,
+        4.339427947998047
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4009,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_029",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_030",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.426752090454102,
+        2.012340545654297,
+        4.331208229064941
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_030",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_031",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.434943199157715,
+        2.012345552444458,
+        4.322758674621582
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3991,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_031",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_032",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.442913055419922,
+        2.012350559234619,
+        4.3140692710876465
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3982,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_032",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_033",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.450643062591553,
+        2.012355327606201,
+        4.305150032043457
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3972,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_033",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_034",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.458132743835449,
+        2.012359857559204,
+        4.2960004806518555
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3962,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_034",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_035",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.465382099151611,
+        2.012363910675049,
+        4.286620140075684
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3951,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_035",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_036",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.472410202026367,
+        2.0123679637908936,
+        4.277009963989258
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.394,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_036",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_037",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.479188442230225,
+        2.012371063232422,
+        4.281039237976074
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3942,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_037",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_038",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.4857354164123535,
+        2.012373924255371,
+        4.300577640533447
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3957,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_038",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_039",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.492031574249268,
+        2.012375831604004,
+        4.319945812225342
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3972,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_039",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_040",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.498086929321289,
+        2.0123767852783203,
+        4.339173793792725
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.3987,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_040",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_041",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.503900527954102,
+        2.0123770236968994,
+        4.358221054077148
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4001,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_041",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_042",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.509483337402344,
+        2.012376070022583,
+        4.377119064331055
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4015,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_042",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_043",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.514823913574219,
+        2.012373685836792,
+        4.395846366882324
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4028,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_043",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_044",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.5199127197265625,
+        2.0123701095581055,
+        4.414423942565918
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4041,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_044",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_045",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.524759769439697,
+        2.0123648643493652,
+        4.4328203201293945
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4054,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_045",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_046",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.529364585876465,
+        2.012357711791992,
+        4.451057434082031
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4066,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_046",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_047",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.533717155456543,
+        2.0123486518859863,
+        4.469133377075195
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4078,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_047",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_048",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.537837505340576,
+        2.0123376846313477,
+        4.487029552459717
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.409,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_048",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_049",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.541704177856445,
+        2.012324094772339,
+        4.50475549697876
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4101,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_049",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_050",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.545317649841309,
+        2.01230788230896,
+        4.522320747375488
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4112,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_050",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_051",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.548697471618652,
+        2.0122885704040527,
+        4.539695739746094
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4122,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_051",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_052",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.551833152770996,
+        2.0122921466827393,
+        4.556910514831543
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4132,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_052",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_053",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.554695129394531,
+        2.0122973918914795,
+        4.573945045471191
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4141,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_053",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_054",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.5573320388793945,
+        2.0123026371002197,
+        4.590798377990723
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.415,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_054",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_055",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.559703350067139,
+        2.012307643890381,
+        4.607471466064453
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4159,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_055",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_056",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.561829090118408,
+        2.0123119354248047,
+        4.623974323272705
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4167,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_056",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_057",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.563698768615723,
+        2.0123159885406494,
+        4.640296459197998
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4175,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_057",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_058",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.56532096862793,
+        2.012319564819336,
+        4.656427383422852
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4182,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_058",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_059",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.566695690155029,
+        2.012326717376709,
+        4.672388553619385
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4189,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_059",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_060",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.567846298217773,
+        2.012338161468506,
+        4.6881585121154785
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4195,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_060",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_061",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.568771839141846,
+        2.012347936630249,
+        4.703747749328613
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4202,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_061",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_062",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.569460391998291,
+        2.0123560428619385,
+        4.719156265258789
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4207,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_062",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_063",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.569984436035156,
+        2.012362241744995,
+        4.734363555908203
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4213,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_063",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_064",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.570290565490723,
+        2.01236629486084,
+        4.7493896484375
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4218,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_064",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_065",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.570343017578125,
+        2.0123677253723145,
+        4.764224052429199
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4222,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_065",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_066",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.570151329040527,
+        2.012366533279419,
+        4.778867721557617
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4226,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_066",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_067",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.5696940422058105,
+        2.0123727321624756,
+        4.793331146240234
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.423,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_067",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_068",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.5689897537231445,
+        2.012373208999634,
+        4.807591915130615
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4233,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_068",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_069",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.568028450012207,
+        2.0123660564422607,
+        4.821650981903076
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4236,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_069",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_070",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.566817283630371,
+        2.01235032081604,
+        4.835528373718262
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4238,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_070",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_071",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.565336227416992,
+        2.0123276710510254,
+        4.849214553833008
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.424,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_071",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_072",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.563602447509766,
+        2.0122923851013184,
+        4.862678050994873
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4242,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_072",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_073",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.5616044998168945,
+        2.012251138687134,
+        4.875968933105469
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4243,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_073",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_074",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.559350490570068,
+        2.0122318267822266,
+        4.889047622680664
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4244,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_074",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_075",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.556817531585693,
+        2.012209177017212,
+        4.9019341468811035
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4244,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_075",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_076",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.554013252258301,
+        2.01218318939209,
+        4.914617538452148
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4243,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_076",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_077",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.564995288848877,
+        2.012153148651123,
+        4.927097320556641
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4256,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_077",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_078",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Ink"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.585449695587158,
+        2.0121185779571533,
+        4.939373016357422
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4277,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_078",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_079",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Carbon"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.605833053588867,
+        2.0120797157287598,
+        4.951496124267578
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4298,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_079",
+      "craft_source": null
+    },
+    {
+      "name": "Trace_080",
+      "type": "CURVE",
+      "collection": "SUBJECT",
+      "faces": 0,
+      "verts": 0,
+      "materials": [
+        "Graphite"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        4.627264976501465,
+        2.0121054649353027,
+        4.963435173034668
+      ],
+      "visible": true,
+      "smooth": false,
+      "in_camera_frame": true,
+      "screen_coverage": 0.4319,
+      "non_manifold": false,
+      "flipped_normals": false,
+      "gn_recipe": null,
+      "gn_role": null,
+      "gn_source": null,
+      "craft_role": "curve_tube",
+      "craft_group": "Trace_080",
+      "craft_source": null
+    }
+  ],
+  "materials": [
+    {
+      "name": "Carbon",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "node_count": 2,
+      "link_count": 1,
+      "node_names": [
+        "Material Output",
+        "Principled BSDF"
+      ],
+      "users": 27,
+      "has_emission": false,
+      "has_transmission": false,
+      "web_unsafe": false,
+      "has_fallback": false,
+      "is_default": false,
+      "max_texture_resolution": null,
+      "procedural_features": "",
+      "image_texture_roles": ""
+    },
+    {
+      "name": "Graphite",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "node_count": 2,
+      "link_count": 1,
+      "node_names": [
+        "Material Output",
+        "Principled BSDF"
+      ],
+      "users": 27,
+      "has_emission": false,
+      "has_transmission": false,
+      "web_unsafe": false,
+      "has_fallback": false,
+      "is_default": false,
+      "max_texture_resolution": null,
+      "procedural_features": "",
+      "image_texture_roles": ""
+    },
+    {
+      "name": "Ink",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "node_count": 2,
+      "link_count": 1,
+      "node_names": [
+        "Material Output",
+        "Principled BSDF"
+      ],
+      "users": 27,
+      "has_emission": false,
+      "has_transmission": false,
+      "web_unsafe": false,
+      "has_fallback": false,
+      "is_default": false,
+      "max_texture_resolution": null,
+      "procedural_features": "",
+      "image_texture_roles": ""
+    }
+  ],
+  "lights": [
+    {
+      "name": "key_softbox_left",
+      "type": "AREA",
+      "energy": 700.0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "rim_blue_right",
+      "type": "AREA",
+      "energy": 240.0,
+      "color": [
+        0.3499999940395355,
+        0.550000011920929,
+        1.0
+      ]
+    }
+  ],
+  "active_camera": {
+    "name": "camera_hero_macro",
+    "lens_mm": 72.0,
+    "dof": false,
+    "focus_target": null,
+    "inside_geometry": false,
+    "clip_end": 1000.0
+  },
+  "cameras": [
+    "camera_hero_macro"
+  ],
+  "node_groups": [],
+  "geometry_nodes": [],
+  "particles": [],
+  "animation": {
+    "has_action": false,
+    "frame_start": 1,
+    "frame_end": 250,
+    "fps": 24,
+    "keyframed_objects": [],
+    "markers": [],
+    "camera_animated": false,
+    "sampled_objects": [],
+    "moving_object_count": 0
+  },
+  "compositor": {
+    "use_nodes": false,
+    "node_names": [],
+    "raw_render_saved": true
+  },
+  "render": {
+    "engine": "BLENDER_EEVEE_NEXT",
+    "resolution": [
+      540,
+      540
+    ],
+    "samples": 32,
+    "volumetric": false,
+    "view_transform": "AgX"
+  },
+  "metadata": {
+    "blender_cinematic_skill_version": "0.1",
+    "task_id": "prelude",
+    "quality_profile": "safe_laptop",
+    "final_camera": "camera_hero_macro",
+    "camera_preset": "macro_product",
+    "camera_subject_screen_coverage": 0.68,
+    "camera_safe_margin": 0.12
+  },
+  "camera_path_json": null,
+  "missing_files": []
+}

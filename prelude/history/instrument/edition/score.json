@@ -1,0 +1,41 @@
+{
+  "metrics": {
+    "width": 720,
+    "height": 630,
+    "file_size": 563738,
+    "mean_brightness": 0.2132485955953598,
+    "contrast": 0.25926586985588074,
+    "pct_near_black": 0.49396604938271604,
+    "pct_near_white": 0.0022310405643738975,
+    "edge_density": 0.08069444444444444,
+    "mean_alpha": 0.5562843680381775,
+    "empty_alpha": false,
+    "channel_means": [
+      0.2550676763057709,
+      0.20651063323020935,
+      0.15685302019119263
+    ]
+  },
+  "sanity_issues": [],
+  "evaluation": {
+    "iteration": 1,
+    "hard_fail": false,
+    "passed": true,
+    "scores": {
+      "composition": 20,
+      "lighting": 15,
+      "materials": 15,
+      "geometry_detail": 15,
+      "camera": 7,
+      "technical": 10,
+      "performance": 5,
+      "reference_fidelity": 10,
+      "total": 97
+    },
+    "defects": [
+      "262 tiny objects; consider instancing/merging"
+    ],
+    "next_actions": [],
+    "hard_fail_reasons": []
+  }
+}

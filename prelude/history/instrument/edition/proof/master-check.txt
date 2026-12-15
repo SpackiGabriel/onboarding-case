@@ -1,0 +1,13 @@
+POSE 1 -7.3 -0.975 0.0
+POSE 42 -3.325 -1.018 0.0
+POSE 83 -0.664 -1.187 0.0
+POSE 125 -5.661 -0.975 0.0
+POSE 153 1.682 -1.12 0.0
+POSE 154 3.6 -1.12 1.0
+POSE 204 0.231 -1.12 1.0
+POSE 240 5.6 -0.62 1.0
+packed [('rents.png', (768, 1024)), ('routes.png', (768, 1024))]
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:31:19)
+Read blend: "/home/spacki/projects/onboarding-case/edition/Prelude-Master.blend"
+
+Blender quit

@@ -1,0 +1,11 @@
+const {chromium}=require('playwright')
+;(async()=>{const b=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+for(const [w,h,lang] of [[1440,900,''],[390,844,'pt.html'],[1280,720,''],[768,1024,'pt.html']]){
+const p=await b.newPage({viewport:{width:w,height:h}})
+p.on('pageerror',e=>console.log('error',e.message))
+await p.goto((process.env.BASE||'http://localhost:5173/')+lang)
+await p.evaluate(()=>document.fonts.ready)
+await p.waitForTimeout(1250)
+await p.screenshot({path:'/tmp/h'+w+'.jpg',quality:90})
+await p.close()
+}await b.close()})()
